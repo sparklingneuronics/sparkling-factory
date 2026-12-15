@@ -6,7 +6,7 @@
 
 ## Browser recording
 
-In [GitHub Actions](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=event%3Apush), open a successful **push** run and download **booking-walkthrough** from Artifacts. Each recording lasts about 50 seconds and is retained for 14 days. It shows Chrome running the HTML simulation, including Undo and both answers to PHONE-1.
+In [GitHub Actions](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=event%3Apush), open a successful **push** run and download **booking-walkthrough** from Artifacts. Each recording lasts about a minute and is retained for 14 days. It shows Chrome running the HTML simulation, including Undo, interactive review, optional Night Shift and both answers to PHONE-1.
 
 To reproduce it with Google Chrome installed, run the following from the repository root in a Python virtual environment.
 
@@ -50,6 +50,6 @@ For the stable release, set the final version in the plugin manifest. Switch the
 
 After review, merge the approved release and verify installation from the default branch. The demo is self-contained in `docs/index.html`. If publishing with GitHub Pages, select the approved branch and its `/docs` directory. Verify the resulting URL before replacing the download link. Use [the social preview](assets/social-preview.png) for repository settings.
 
-Suggested description — A lightweight AI software factory for Claude Code. Turn ideas into clickable prototypes, coordinate coding agents, independently review their work and run approved tasks overnight.
+Repository description — An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.
 
-Suggested topics — `claude-code`, `dark-factory`, `software-factory`, `ai-agents`, `agent-skills`, `claude-code-plugin`, `multi-agent`, `autonomous-coding`, `developer-tools`, `codex`, `prototyping`.
+Repository topics — `claude-code`, `software-factory`, `ai-agents`, `agent-skills`, `claude-code-plugin`, `multi-agent`, `developer-tools`, `codex`, `prototyping`.

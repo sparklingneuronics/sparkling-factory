@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Try Night Shift · Sparkling Factory</title>
+<title>Try a clickable mock · Sparkling Factory</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 60%,#203973,#080f28 70%);color:#f7faff;font:18px/1.5 system-ui,sans-serif;min-height:100vh}
 main{width:min(100%,1080px);margin:auto;padding:clamp(18px,5vw,64px)}
@@ -23,7 +23,7 @@ a{color:#54f5ec}progress{width:100%;height:7px;accent-color:#54f5ec;margin:12px 
 @media(max-width:480px){body{font-size:16px}header{gap:4px}small,b{font-size:12px}h1{font-size:31px}h2{font-size:26px}article{gap:18px}aside p{margin-bottom:14px}#state{margin-bottom:14px}strong{font-size:16px}}
 </style>
 <main>
-<header><b>✦ Sparkling Factory</b><small>Interactive example</small></header>
+<header><b>✦ Sparkling Factory</b><small>Example project · Restaurant app</small></header>
 <article>
 <section aria-live="polite">
 <small id="count"></small><progress max="8" value="1" aria-label="Walkthrough progress"></progress>
@@ -48,8 +48,14 @@ const steps = [
  ['One tap too far.','The table is available again. Lina’s booking has vanished from the host view. The owner caught this in the mock, before the build.','Ask for a way to undo the mistake.','Friday · Host','Table 08','19:30 · No booking','Available','Add Undo to the mock'],
  ['Try the revision.','Undo is in the revised mock. Repeat the same mistake and check what the host can do this time.','Release the table again.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Reserved','Release table'],
  ['A way back.','The table is free, but the host can still recover the booking.','Undo the release and check the guest details.','Friday · Revised mock','Table 08','19:30 · No booking','Available','Undo release'],
- ['Check the result.','Lina, four guests, 19:30. You can now hand this flow to a builder and ask a separate reviewer to try it.','Preview the plan before leaving.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Booking restored','Preview Night Shift'],
- ['Set the limits.','“Build and check the approved booking fixes. Leave the merge for me.” The factory records reversible decisions and leaves open questions for you.','No merge without your approval.','Night Shift · Shift Plan','Booking fixes','Stop by 07:00 · Up to 8 agents, 2 at once','Merges and pushes wait','See the trial report'],
+ ['How do you want to work?','Lina, four guests, 19:30. You’ve just turned a mistake into a requirement. A reviewer can now check that Undo restores all three details.','Stay in the conversation or preview an optional shift.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Booking restored','Build and review together']
+];
+const together = [
+ ['Try the build.','You ask Claude to build the revised flow. A separate reviewer tries Undo and reloads the page. You can try the same branch and ask for another change.','What else should a host be able to do?','Example · Review','Undo after reload','19:30 · Lina · 4 guests','Booking still present · No merge','Discuss the next feature'],
+ ['One question at a time.','You mention that guests often call the restaurant. Claude checks with you before adding another way to create a booking.','Should hosts enter bookings taken by phone?','Example · Your chat','Phone bookings','Your answer shapes the next brief.','PHONE-1 · Waiting for you','Allow phone bookings']
+];
+const overnight = [
+ ['Set the limits.','“Build and check the approved booking fixes. Leave the merge for me.” Claude records reversible decisions and leaves open questions for you.','Night Shift starts only when you ask.','Night Shift · Shift Plan','Booking fixes','Stop by 07:00 · Up to 8 agents, 2 at once','Merges and pushes wait','See the trial report'],
  ['Your call.','The trial ended at 05:37. The owner could try the branch and revisit six decisions. One of the open questions was about phone bookings.','Should hosts enter bookings taken by phone?','Morning Report · Trial','213 tests passed','6 decisions logged · 0 merges overnight','PHONE-1 · Waiting for you','Allow phone bookings']
 ];
 const el = id => document.getElementById(id);
@@ -59,14 +65,19 @@ const outcomes = [
  ['Plan the next mock.','A host takes a call while a guest books the last table online. Who gets the table?','This new question comes before any code.','Example · Decision Log','PHONE-1 · Phone entry','Next mock · Show the host what happens if the last table is already gone.','Mock requested · No merge','Start again']
 ];
 let index=0;
-const question=steps.length-1;
+const chooseMode=steps.length-1;
+const question=steps.length+together.length-1;
+const total=question+2;
+let route=together;
 let answer=0;
 function show(n){
- index=Math.max(0,n%(steps.length+1));
- const row=index===steps.length ? outcomes[answer] : steps[index];
- el('later').hidden=index!==question;
+ index=Math.max(0,n%total);
+ if(index<=chooseMode) route=together;
+ const row=index===total-1 ? outcomes[answer] : (steps[index] ?? route[index-steps.length]);
+ el('later').hidden=index!==chooseMode && index!==question;
+ el('later').textContent=index===chooseMode ? 'Preview Night Shift' : 'Keep online bookings only';
  ['title','copy','hint','label','name','details','state','next'].forEach((key,i)=>el(key).textContent=row[i]);
- el('count').textContent='Step '+(index+1)+' / '+(steps.length+1);
+ el('count').textContent='Step '+(index+1)+' / '+total;
  document.querySelector('progress').value=index+1;
  el('state').classList.toggle('open',index===1||index===3);
  el('back').disabled=index===0;
@@ -76,8 +87,9 @@ el('next').onclick=()=>{
  show(index+1);
 };
 el('later').onclick=()=>{
- if(index!==question) return;
- answer=0;
+ if(index===chooseMode) route=overnight;
+ else if(index===question) answer=0;
+ else return;
  show(index+1);
  el('next').focus();
 };

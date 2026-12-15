@@ -4,7 +4,7 @@
 
 ## Can I try it without installing anything?
 
-Start with [Release table 08](README.md#try-the-demo) right in the README. Expand **Undo release** and try both answers about phone bookings. For the full walkthrough, open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file**, then open the downloaded HTML in a browser. Try releasing table 08 twice. The revised mock lets you restore the original reservation. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
+Start with [Release table 08](README.md#try-the-demo) right in the README. Expand **Undo release** and try both answers about phone bookings. For the full walkthrough, open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file**, then open the downloaded HTML in a browser. Try releasing table 08 twice. The revised mock lets you restore the original reservation. Choose **Build and review together** to stay in the conversation. Go back and choose **Preview Night Shift** to compare the optional handover. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
 
 ## Is this right for a small fix?
 

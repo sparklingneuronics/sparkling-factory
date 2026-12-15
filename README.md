@@ -5,36 +5,36 @@
 
 [![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=docs%2Fgraphical-launch)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Adocs%2Fgraphical-launch)
 
-**Sparkling Factory is a lightweight Claude Code plugin that coordinates a team of AI agents for you.** Use it to build a new app from an idea or improve software you already have.
+**Sparkling Factory is an interactive Claude Code plugin for people building software on their own.** Start a new app or improve an existing one. You work with Claude in one conversation, from the first product decision to the final review.
 
-Describe a feature in plain language. Claude helps you decide how it should work and makes a clickable prototype. Once you approve the plan, agents build it and separate reviewers check it. **You try the result and decide what ships.**
+Describe what you want. Claude asks one question at a time and makes a **clickable mock** you can try in a browser. Tell Claude what feels wrong and try the revision. When you’re happy with it, approve the build. Agents write the code, separate reviewers check it and **you decide what ships**.
 
-[Inside the factory](#inside-the-factory) · [Install](#quick-start) · [Night Shift](#night-shift) · [Plugins and skills](#your-skills-one-factory) · [Try the demo](#try-the-demo)
+[How it works](#inside-the-factory) · [Install](#quick-start) · [Try the demo](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Optional Night Shift](#night-shift)
 
 ## Why Sparkling Factory?
 
-When you’re building a product on your own, you can make the decisions without managing every agent. The factory keeps track of what you agreed, who is working on it and what still needs checking.
+You guide the product without managing each agent. Sparkling Factory keeps track of what you agreed, assigns each job and brings the result back for you to try.
 
-| What you ask for | How the factory helps |
+| What you ask for | What happens next |
 |---|---|
-| **New app** · “Build a podcast planner.” | You try creating and scheduling an episode in a prototype before anyone builds the app. |
-| **New feature** · “Add an export button to our dashboard.” | Claude checks the project rules, clarifies what to export and gives a builder a separate workspace. |
-| **Bug fix** · “My draft disappears when I go offline.” | One agent finds the cause. Another checks that the fixed app keeps the draft after you reconnect. |
+| **New app** · “Build a podcast planner.” | Try scheduling an episode on a clickable calendar. Ask Claude to change how rescheduling works. |
+| **New feature** · “Add an export button to our dashboard.” | Claude checks how your dashboard works and asks which rows the export should include. |
+| **Bug fix** · “My draft disappears when I go offline.” | One agent investigates. A separate reviewer tries going offline and reconnecting after the fix. |
 
 ## Inside the factory
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/factory-flow-mobile.svg">
-  <img src="assets/factory-flow.svg" alt="You describe an idea in Claude Code. Your skills and project notes inform decisions. You try the prototype and approve the plan. Builders and separate reviewers repeat fixes and checks, optionally on Night Shift. You try the result and decide whether to merge.">
+  <img src="assets/factory-flow.svg" alt="You and Claude discuss a change and refine a clickable mock together. Your feedback loops back into the design. Once you approve the plan, builders and independent reviewers repeat fixes and checks. You try the result and decide whether to merge. Night Shift is optional.">
 </picture>
 
-A reviewer can send a fault back for a fix and another check. Builders can work in parallel in separate Git worktrees. **Night Shift** can keep that loop running while you’re away. Merges into your main branch wait for your approval.
+**Before the build**, your feedback changes the mock. **After the build**, a reviewer can send a fault back for a fix and another check. At either point you can ask for a different approach.
 
 **How it stays lean**
 
-- Small fixes can skip the prototype. You set the agent limits.
+- Small fixes can skip the mock. Parallel jobs use separate Git worktrees. You set the agent limits.
 - Decisions, briefs and open questions stay in readable files for the next chat.
-- The factory runs inside Claude Code. Codex and specialist skills are optional.
+- Claude Code runs the workflow without a separate service. Codex and specialist skills are optional.
 
 [Full workflow](REFERENCE.md#how-it-goes) · [Operating principles](WAY-OF-WORKING.md) · [Project files](REFERENCE.md#what-lands-in-your-project)
 
@@ -49,32 +49,21 @@ To install the **Sparkling Factory preview**, run these lines separately in Clau
 
 Run `/sparkling-factory:setup` once per project, then `/sparkling-factory:start` at the start of each chat. An empty folder works. Setup shows you the proposed files first.
 
-For example, here’s how you might add a feature to an existing app.
+Here’s how the dashboard example might sound.
 
 > **You** — Add an export button to the reports page.
 >
-> **Claude** — When someone filters the report, should the export include every row or just the filtered results?
+> **Claude** — Should the file include every row or only the filtered results?
 >
-> **You** — Just the filtered results. Show me the screen first.
+> **You** — Only the filtered rows. Mock it first.
 >
-> **Claude** — Here’s a clickable prototype. Try changing the filter before exporting.
+> **Claude** — Try changing the filter in this mock, then tap Export.
 >
-> **You** — Build it. Have someone else check the exported file. Leave the merge to me.
-
-## Night Shift
-
-A *dark software factory* can keep working without someone watching each step. With Night Shift, you choose the jobs, the agent limits and the stopping point.
-
-> Start Night Shift on the approved fixes. Stop by 7 am. Start at most eight agents in total, two at once. Leave the merge for me.
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/shift-timeline-mobile.svg">
-  <img src="assets/shift-timeline.svg" alt="Illustrative shift. You approve the work, agents build it, a reviewer finds a fault, a fresh reviewer checks the fix and the factory leaves a report.">
-</picture>
-
-The **Shift Plan** records your limits. The **Decision Log** explains reversible choices. The **Morning Report** tells you which branch to try, what passed, what remains unverified and what needs your decision. Merges, pushes, real payments and customer messages wait.
-
-Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause work. [See a sample handover](examples/decision-log.md) · [How to resume](FAQ.md#what-if-a-shift-stops)
+> **You** — I can’t tell how many rows I’m about to download. Put the count on the button.
+>
+> **Claude** — Updated. Change the filter again and watch the count.
+>
+> **You** — That works. Build it and have someone else check that the file matches the count.
 
 ## Your skills. One factory.
 
@@ -93,7 +82,7 @@ Keep Claude Code open and the computer awake. A permission prompt or usage limit
 | [Superpowers](https://github.com/obra/superpowers) | Finish brainstorming there, then bring the spec here for review. |
 | Your own skill | Check the work against your design system or business rules. |
 
-The second-opinion skill supports Dispatch. [All four plugins installed together](COMPATIBILITY.md#what-the-release-checks-cover). Live workflows still need checking. [Copy a sample request](examples/workflows/README.md)
+Dispatch is optional. We [verified installation together](COMPATIBILITY.md#what-the-release-checks-cover). The sample workflows still need live testing. [Try a pairing](examples/workflows/README.md)
 
 <details>
 <summary><strong>Add Dispatch for Codex second opinions</strong></summary>
@@ -122,9 +111,24 @@ Install the Codex CLI, run `codex login` and ask **“Get a second opinion on th
 
 [Walker](agents/walker.md) tries the app. [Blind reviewer](agents/blind-reviewer.md) checks consequential changes. [Debug](agents/debug.md) finds causes. [Ops](agents/ops.md) handles previews and integration. Builders use Claude Code’s general-purpose agent.
 
+## Night Shift
+
+**Night Shift is optional.** Normally you stay in the conversation, try changes and steer the next step. If you want agents to keep working while you’re away, explicitly start a shift and tell Claude which approved jobs to continue.
+
+> Start Night Shift on the approved export fix only. Check that the row count matches the file. Stop by 7 am. Use at most four agents in total, two at once. Leave the merge for me.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/shift-timeline-mobile.svg">
+  <img src="assets/shift-timeline.svg" alt="Illustrative shift. You approve the work, agents build it, a reviewer finds a fault, a fresh reviewer checks the fix and the factory leaves a report.">
+</picture>
+
+The **Shift Plan** records your limits. The **Decision Log** explains reversible choices. The **Morning Report** tells you which branch to try, what passed, what remains unverified and what needs your decision. Merges, pushes, real payments and customer messages wait.
+
+Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause work. [See a sample handover](examples/decision-log.md) · [How to resume](FAQ.md#what-if-a-shift-stops)
+
 ## Try the demo
 
-**From a prototype to a test.** In this short simulation you’re reviewing a restaurant app. Try a mistake, ask for a change and see what the reviewer should check.
+**Example project · Restaurant app.** In this simulation, try the host’s screen, ask for a change and see how your feedback becomes a test.
 
 Friday evening. Lina booked table 08 for four at 19:30. You meant to release the table next to hers.
 
@@ -146,7 +150,7 @@ This time you can bring the booking back.
 **Restored · Lina · 4 guests · 19:30**<br>
 Now the builder knows what Undo must restore. A separate reviewer can reload the app and check all three details.
 
-**The next morning** · Night Shift leaves a product decision for you. Can hosts take bookings by phone?
+**Your next decision** · Can hosts take bookings by phone?
 
 <details>
 <summary>Allow phone bookings</summary>

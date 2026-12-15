@@ -9,7 +9,7 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 | [Review findings](review.svg) and [phone version](review-mobile.svg) | Four faults in the [shortened trial conversation](../GUIDE.md#from-the-mock-to-a-build). |
 | [Specialist skills](specialists.svg) and [phone version](specialists-mobile.svg) | Examples of optional specialist assignments. See [pairing notes](../COMPATIBILITY.md). |
 | [Morning Report](night-shift.svg) and [phone version](night-shift-mobile.svg) | Illustrative schedule above the reported results of the [booking trial](../GUIDE.md#night-shift) |
-| [Factory flow](factory-flow.svg) and [phone version](factory-flow-mobile.svg) | Decisions, prototypes, the build and review loop, optional Night Shift and owner approval. |
+| [Factory flow](factory-flow.svg) and [phone version](factory-flow-mobile.svg) | Feedback on the mock, the independent review loop, optional Night Shift and owner approval. |
 | [Example shift](shift-timeline.svg) and [phone version](shift-timeline-mobile.svg) | Illustrative timeline for any project. The booking trial results live in the guide. |
 | [Workflow](two-modes.svg) and [phone version](workflow-mobile.svg) | Four consecutive stages. Night Shift covers building and checking. |
 | [Claude Code](claude-code.svg), [optional Codex](codex-optional.svg) and [MIT](license-mit.svg) | Linked metadata labels in the README. These describe the package and its license. |

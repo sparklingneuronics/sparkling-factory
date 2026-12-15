@@ -1,12 +1,12 @@
 {
   "name": "sparkling-factory",
-  "description": "Sparkling Factory for Claude Code. You decide. Agents build. Night Shift continues approved work.",
+  "description": "Build software interactively with Claude Code. Try clickable mocks, guide the build and review the result.",
   "owner": { "name": "Dimitar Stoyanov" },
   "plugins": [
     {
       "name": "sparkling-factory",
       "source": "./",
-      "description": "A lightweight AI software factory for Claude Code. Try a clickable prototype, let agents build and independently check your changes, and use Night Shift to continue approved work while you're away.",
+      "description": "An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.",
       "category": "development"
     }
   ]

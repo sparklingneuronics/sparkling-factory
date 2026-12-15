@@ -4,8 +4,8 @@
   "displayName": "Sparkling Factory",
   "icon": "./assets/logo.svg",
   "documentationUrl": "https://github.com/sparklingneuronics/sparkling-factory#readme",
-  "description": "A lightweight AI software factory for Claude Code. Try a clickable prototype, let agents build and independently check your changes, and use Night Shift to continue approved work while you're away.",
+  "description": "An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.",
   "author": { "name": "Dimitar Stoyanov" },
   "license": "MIT",
-  "keywords": ["night-shift", "dark-factory", "workflow", "agents", "mocks", "second-opinion", "code-review", "codex"]
+  "keywords": ["night-shift", "prototyping", "workflow", "agents", "mocks", "second-opinion", "code-review", "codex"]
 }

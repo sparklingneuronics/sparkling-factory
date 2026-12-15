@@ -34,9 +34,9 @@ def record(browser, folder):
     size = {"width": 1280, "height": 900}
     page = browser.new_page(viewport=size, record_video_dir=folder, record_video_size=size)
     page.goto(url)
-    for button in ["next"] * 7 + ["back", "later"]:
+    for button in ["next"] * 7 + ["back", "back", "back", "later", "next", "later"]:
         control = page.locator("#" + button)
-        page.wait_for_timeout(4350)
+        page.wait_for_timeout(1500 if button == "back" else 4800)
         control.hover()
         page.wait_for_timeout(650)
         control.click()
@@ -69,6 +69,8 @@ def check(browser, width, height):
             assert page.locator("#next").inner_text() == "Undo release"
         if step == 5:
             assert "Lina · 4 guests" in page.locator("#details").inner_text()
+        if step == 6:
+            assert page.locator("#name").inner_text() == "Undo after reload"
         if step == 7:
             assert page.locator("#later").is_visible()
         if step < 8:
@@ -79,7 +81,15 @@ def check(browser, width, height):
     assert "Online only" in page.locator("#name").inner_text()
     page.keyboard.press("Enter")
     assert page.locator("#back").is_disabled()
-    page.locator("#next").click()
+    for _ in range(4):
+        page.locator("#next").click()
+    page.locator("#later").click()
+    assert "Merges and pushes wait" in page.locator("#state").inner_text()
+    page.keyboard.press("Enter")
+    assert "0 merges" in page.locator("#details").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#later").click()
+    assert "Online only" in page.locator("#name").inner_text()
     page.locator("#reset").click()
     assert page.locator("#state").inner_text() == "Reserved"
     assert not errors, errors
