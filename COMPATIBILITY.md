@@ -13,6 +13,15 @@ Give each specialist a specific task and an output you can inspect. Keep one coo
 
 ## What the release checks cover
 
+[Verified together on Claude Code 2.1.347](https://github.com/sparklingneuronics/sparkling-factory/actions/runs/49524388745/job/152472035974) in a clean environment.
+
+| Installed plugin | Version or revision | Skills checked on disk |
+|---|---|---|
+| Sparkling Factory | 0.2.0-rc.1 | Night Shift, Second opinion |
+| Dispatch | 1.4.0 | Codex |
+| Anthropic example skills | [c82f95bc9d46](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0) | Frontend Design, Webapp Testing |
+| Superpowers | 7.1.0 | Brainstorming |
+
 The [installation test](tests/pairings.py) runs on a disposable GitHub runner. It installs the factory alongside Dispatch, Anthropic’s example skills and Superpowers. It checks that Claude Code lists all four plugins as enabled without load errors and that the expected skill files exist. The job logs show the versions tested.
 
 The test uses fixed revisions of [Dispatch](https://github.com/sparklingneuronics/sparkling-skills/tree/4e55709fc0f0c650eb6abc16054baa5aec3aae1d) and [Superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195). Claude Code requires Anthropic’s official marketplace to use its GitHub source and a branch or tag. The test follows `anthropics/skills#main`. That marketplace’s `example-skills` bundle includes skills beyond the two in the table.

@@ -124,7 +124,7 @@ A wording fix can go straight to a builder. A risky change gets extra checks. Yo
 | [Superpowers](https://github.com/obra/superpowers) | Finish brainstorming there, then bring the spec here for review. |
 | Your own skill | Supply a domain rule or check, such as a restaurant’s late-arrival policy. |
 
-The second-opinion skill supports Dispatch. The other pairings are suggestions. [Compatibility and verification](COMPATIBILITY.md) · [Copy a sample request](examples/workflows/README.md)
+The second-opinion skill supports Dispatch. [All four plugins installed together](COMPATIBILITY.md#what-the-release-checks-cover). Live workflows still need checking. · [Copy a sample request](examples/workflows/README.md)
 
 <details>
 <summary><strong>Add Dispatch for Codex second opinions</strong></summary>

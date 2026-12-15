@@ -43,7 +43,16 @@ def record(browser, folder):
     assert "Online only" in page.locator("#name").inner_text()
     page.wait_for_timeout(5000)
     page.close()
-    page.video.path().rename(Path(folder) / "booking-walkthrough.webm")
+    target = Path(folder).resolve() / "booking-walkthrough.webm"
+    page.video.save_as(str(target))
+    assert target.stat().st_size > 0
+    playback = browser.new_page()
+    playback.goto(url)
+    playback.set_content(f'<video autoplay muted src="{target.as_uri()}"></video>')
+    playback.wait_for_function("document.querySelector('video').currentTime > 0")
+    assert playback.locator("video").evaluate("v => [v.videoWidth,v.videoHeight]") == [1280, 900]
+    playback.close()
+    print("Verified playback at 1280 × 900")
 
 
 def check(browser, width, height):
