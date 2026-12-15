@@ -54,6 +54,6 @@
 - 22:40 Builder for the checkout started (Opus, xhigh, because it's about money). Done at 00:30, 38 checks passed.
 - 00:35 The walker walked A1 to C2 on a phone and on a desktop, and the blind reviewer read the branch. **Back to the builder, twice:** after a declined card the postcode was empty again (B1), and a reload during "Checking your payment" brought the pay button back (B2).
 - 01:20 Both fixed. A fresh walker and a fresh blind reviewer found nothing more.
-- 01:40 Ops prepared the merge: 7 files, all in the checkout, as expected. **It waits for you.**
-- 02:00 `debug`, then a small builder for RCP-1, whose test makes an order at 23:30. A small fix, so no walker. Merge prepared, waits as well.
+- 01:40 The branch is ready: 7 files, all in the checkout, as expected. **Its merge waits for you.**
+- 02:00 `debug`, then a small builder for RCP-1, whose test makes an order at 23:30. A small fix, so no walker. Ready, and waits as well.
 - 03:10 Both jobs are ready, and CHK-5 waits for you. Ended.

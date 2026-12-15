@@ -12,7 +12,7 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 1. Read `AGENTS.md`. If it has no `sparkling-factory` part, say that the project isn't set up yet, suggest `/sparkling-factory:setup`, and stop.
 2. Read `${CLAUDE_PLUGIN_ROOT}/WAY-OF-WORKING.md`. Where it and `AGENTS.md` disagree, `AGENTS.md` wins.
 3. Read `docs/factory/decisions.md` (what's open, what was decided lately), `docs/factory/backlog.md`, and the newest page in `docs/factory/nights/`.
-4. Look at the facts: `git status --short`, `git worktree list`, and the branches that aren't merged yet. Where the records and git disagree, git is right. Say so.
+4. Look at the facts: `git status --short`, `git worktree list`, and the branches that aren't merged yet. Where the records and git disagree, git is right. Say so. No commit yet? Say so, with (a) to (c): the first commit is the first step of any build.
 5. Tell the owner in at most eight lines: where things stand, what waits for a decision (with codes), what's ready to look at and where, and the next step you suggest.
 
 **Start no agents yet.** Looking isn't a reason to begin.
@@ -28,10 +28,10 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 | "ask both", "what does Codex think?", or a choice that's hard to undo | `second-opinion` |
 | A document from outside (a brief, a spec, a report), or real users' feedback | `second-opinion`, "A document from outside" |
 | A bug | The `debug` agent, unless the cause is obvious and proven. Then a builder |
-| "build it" | After a mock, its seven steps first (`mock` part 5); otherwise a plan page where a mistake would be expensive (WAY-OF-WORKING rule 8). Then say what would start: jobs, models, a rough time. Wait for the go, then `brief`. No app yet? One job creates it first, and nothing runs beside it |
+| "build it" | After a mock, its seven steps first (`mock` part 5); otherwise a plan page where a mistake would be expensive (WAY-OF-WORKING rule 8). Then say what would start: jobs, models, a rough time. Wait for the go, asked with (a) go, (b) change the plan, (c) not now; then `brief`. No app yet? One job creates it first, and nothing runs beside it |
 | "I don't like it" | Back to the decision or the mock, not a patch |
 | "merge?", "is it ready?" | An answer from the records and git: what's ready and what's missing. Then ask, with (a) to (c), whether `ops` should prepare the merge. Start no agent: a question merges nothing, and `ops` prepares a merge only on the owner's word |
-| A yes to a merge question | Write the yes into `docs/factory/decisions.md` word for word, then the `ops` agent, with those words and the tip |
+| A yes to a merge question | Write the yes into `docs/factory/decisions.md` word for word, then the `ops` agent, with those words and the tip; the records stay uncommitted until the merge is done |
 | "I'm going to sleep, go on", "carry on without me" | `dark-mode`, at once |
 | A correction that will come up again | Write it into `docs/factory/decisions.md` at once, and put it into every brief from now on. Then it becomes a rule in `AGENTS.md`, with the date, the reason and the owner's words, as narrow as they said it (could it reach further? ask). It replaces any rule on the same subject. Broken twice although it's written? Then it needs a command, a setting or a line in the brief, not a louder sentence. Writing the rule is a small job like any other, merged together with the next one |
 

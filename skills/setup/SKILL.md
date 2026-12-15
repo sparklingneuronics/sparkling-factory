@@ -10,7 +10,7 @@ Do this yourself, in the main chat. It's the only time you write files in the ma
 
 ## 1. Look before you ask
 
-Find out, without changing anything: the main branch; whether git has a commit and a remote; how the project is started and checked (`README`, `package.json`, `Makefile` and the like); what `AGENTS.md`, `CLAUDE.md` and `.gitignore` already say; whether the skill `dispatch:codex` is available.
+Find out, without changing anything: the main branch; whether git has a commit and a remote; how the project is started and checked (`README`, `package.json`, `Makefile` and the like); what `AGENTS.md`, `CLAUDE.md` and `.gitignore` already say; whether `dispatch:codex` is in this session's skill list (look there, never in the user's folders).
 
 **No git, or no commit yet?** Say plainly that a first commit is needed: agents build in git worktrees, and a worktree starts from a commit. Offer to make it (`git init` first, if there's no git). Show which files would go in, and leave out anything that looks like a password or a key. In an empty folder, the files from this setup are the first commit (part 4).
 
@@ -41,10 +41,10 @@ List every file you'd add or change, and wait for a yes. Then:
 
 ### The guards
 
-Add the rules in `${CLAUDE_PLUGIN_ROOT}/templates/settings.json` to the project's `.claude/settings.json`: Claude Code then asks the person before a merge in the main folder and before every push, and refuses a forced push, `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. The plugin manifest has no field for permission rules, so setup copies them.
+Add the rules in `${CLAUDE_PLUGIN_ROOT}/templates/settings.json` to the project's `.claude/settings.json`: Claude Code then asks the person before a `git merge` written the usual way or with `-C <root>`, and before every push, and refuses a forced push, `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. The plugin manifest has no field for permission rules, so setup copies them.
 
 - **`<root>`** in the rules is the full path of the main folder: write that path in its place. Merges into a feature branch, in its own worktree, then go without a question, as `ops` says.
-- **Keep what's there.** Read the file first. Add each rule to the matching list (`ask`, `deny`) only if it isn't in it already, and touch nothing else: not other keys, not other rules, not the order. If the file is missing, create it. If it isn't valid JSON, don't write it; show it and ask. If Claude Code refuses the write (it does in print mode), say so and give the lines to paste; never write them another way.
+- **Keep what's there.** Read the file first. Add each rule to the matching list (`ask`, `deny`) only if it isn't in it already, and touch nothing else: not other keys, not other rules, not the order. If the file is missing, create it. Write it with the Write tool, nothing else. If it isn't valid JSON, don't write it; show it and ask. If Claude Code refuses the write (it does in print mode), say so and give the lines to paste; never write them another way.
 - **Show the result** as the lines added, with the list in the plan before you write. Say afterwards, in one sentence, that these rules were added and to which file.
 - **Running setup again** adds only what is missing, and never removes a rule the project added or changed. One exception: the merge lines an earlier setup wrote, in exactly this form, `"Bash(git -* merge)"` and `"Bash(git -* merge *)"`, are replaced by the `git -C <root> merge *` line. List what was replaced, and touch nothing else.
 - **If the project wants a merge's push without a question,** it removes the `git push` lines in `ask`; the force-push lines stay.
@@ -53,4 +53,4 @@ Add the rules in `${CLAUDE_PLUGIN_ROOT}/templates/settings.json` to the project'
 
 ## 4. Commit and close
 
-Offer to commit these files, because agents' worktrees start from commits. If it's the first commit and the owner says no, say that decisions and mocks work, but nothing can be built until it's there. Then say, in at most six lines: what was added; whether Codex is there (if not, the two install lines are in the plugin's README, and a second Claude agent stands in); that Claude Code now asks you at each merge into the main branch and at each push, and refuses the dangerous commands (rules in `.claude/settings.json`; they stop the usual way of writing a command, not every way); and the next step, `/sparkling-factory:start`.
+Offer to commit these files, because agents' worktrees start from commits. If it's the first commit and the owner says no, say that decisions and mocks work, but nothing can be built until it's there. Then say, in at most six lines: what was added; whether Codex is there (if not, the two install lines are in the plugin's README, and a second Claude agent stands in); that Claude Code now asks you at each `git merge` written the usual way or into the main folder, and at each push, and refuses the dangerous commands (rules in `.claude/settings.json`; they stop the usual way of writing a command, not every way); and the next step, `/sparkling-factory:start`.

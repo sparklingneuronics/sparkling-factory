@@ -40,12 +40,13 @@ One agent, Opus at high effort, no worktree: the mock is a record, not app code.
 ```text
 Build a clickable mock of <flow>.
 Spec: <path>/spec.md. The app's look: <files with the colours, the screenshot>.
-Copy ${CLAUDE_SKILL_DIR}/template.html to <path>/index.html and change the copy.
-(Or, for an existing mock: change <path>/index.html and keep its look.)
+Read ${CLAUDE_SKILL_DIR}/template.html: <path>/index.html is that file with parts 1 to 4
+replaced. (Or, for an existing mock: change <path>/index.html with Edit and keep its look.)
 ${CLAUDE_SKILL_DIR}/example.html shows how far a mock can go. Look at it, never copy from it.
 
-- Replace parts 1 to 4 in the file completely, with Edit and Write. Leave part 5, the
-  floating window, alone.
+- Write <path>/index.html with Write: your parts 1 to 4, and part 5, the floating window,
+  copied word for word. If it's long, write it in parts: Write for the first, Edit to add
+  each part after it. Never a script.
 - Give each person their device in `DEVICES`; on a wide screen the view follows the person.
 - It should look like the real app at first sight: its colours, type, shapes and its
   usual places for things. It's one file, with no network and no libraries. Put small
@@ -97,7 +98,7 @@ Then be quiet. Let the owner tap.
 ## 4. After that
 
 - **"That's not what I meant"** is the mock doing its job. Change the same file and show it again. If the owner draws a variant of their own, it goes on the switch beside the others.
-- **When it's right,** ask the question through `decide`: which variant, and what's left out. Write the answer into the spec. In questions, the decision log, briefs and reports, name a path by its code and name ("B1, the card is declined").
+- **When it's right,** ask the question through `decide`: which variant, and what's left out. Write the answer into the spec, then go on at once with part 5: the plan page first, with the open choices settled before the go, never after it. In questions, the decision log, briefs and reports, name a path by its code and name ("B1, the card is declined").
 
 ## 5. From the mock to the app
 

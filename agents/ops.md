@@ -25,7 +25,7 @@ Below, `<root>` is the full path of the project's main folder, `<tree>` a job's 
 
 ## Prepare a merge
 
-Work in the worktree. Nothing in the main folder changes yet. You get the job's brief, and from its report the checks and the "Still works" line; if that line is missing, stop and say so.
+Work in the worktree. Nothing in the main folder changes yet, not even a commit of the records: they go in after the merge (below). You get the job's brief, and from its report the checks and the "Still works" line; if that line is missing, stop and say so.
 
 1. `git -C <tree> status --short` must be empty. If it isn't, report it: the builder commits its own work.
 2. `git -C <tree> rebase main`. On a conflict: `git -C <tree> rebase --abort`, then report it.
@@ -47,7 +47,7 @@ Only when the main chat gives you **the owner's own words** saying yes to this b
 
 ## Commit the records
 
-`docs/factory/` is the only thing committed straight to `main`. The yes is written there before a merge and committed after it, because a commit on `main` first would make `--ff-only` refuse. After every merge, and when asked, if it has changes:
+`docs/factory/` is the only thing committed straight to `main`. The yes is written there before a merge and committed after it, because a commit on `main` first would make `--ff-only` refuse. After every merge, and when asked while no merge is prepared, if it has changes:
 `git -C <root> add docs/factory && git -C <root> commit -m "Records" -- docs/factory`
 That commit is not pushed; it goes out with the next push.
 
@@ -55,6 +55,7 @@ That commit is not pushed; it goes out with the next push.
 
 - Join two or three git commands with `&&`, so that a chain stops at the first failure. Don't rely on `cd`: every git command names its folder with `-C`.
 - Never, anywhere: `git stash` (all worktrees share one), `reset --hard`, `clean`, a forced push, `branch -D`. In the main folder, never switch branches either.
+- Try a merge with `git merge-tree`, or in a throwaway worktree under `.claude/worktrees/`, removed without `--force`. Notes go into your journal, never `/tmp`.
 - Before anything changes data that isn't a job's own (a data step after a merge, a change to stored data), copy that data and say where the copy is.
 - Undoing a merge is the owner's decision. Report what happened, and wait.
 
