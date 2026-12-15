@@ -138,14 +138,14 @@ Run Setup and Start yourself. Claude selects the other skills as you work.
 
 | You want to | Skill |
 |---|---|
-| Set up a project or resume work | [Setup](skills/setup/SKILL.md) · [Start](skills/start/SKILL.md) |
-| Make a product decision | [Decide](skills/decide/SKILL.md) |
-| Try a flow before building | [Mock](skills/mock/SKILL.md) |
-| Assign a build | [Brief](skills/brief/SKILL.md) |
-| Compare independent answers | [Second opinion](skills/second-opinion/SKILL.md) |
-| Continue approved work while away | [Night Shift](skills/night-shift/SKILL.md) |
+| Set up a project or resume work | [Setup](plugins/sparkling-factory/skills/setup/SKILL.md) · [Start](plugins/sparkling-factory/skills/start/SKILL.md) |
+| Make a product decision | [Decide](plugins/sparkling-factory/skills/decide/SKILL.md) |
+| Try a flow before building | [Mock](plugins/sparkling-factory/skills/mock/SKILL.md) |
+| Assign a build | [Brief](plugins/sparkling-factory/skills/brief/SKILL.md) |
+| Compare independent answers | [Second opinion](plugins/sparkling-factory/skills/second-opinion/SKILL.md) |
+| Continue approved work while away | [Night Shift](plugins/sparkling-factory/skills/night-shift/SKILL.md) |
 
-[Walker](agents/walker.md) tries the app. [Blind reviewer](agents/blind-reviewer.md) checks consequential changes. [Debug](agents/debug.md) finds causes. [Ops](agents/ops.md) handles previews and integration. Builders use Claude Code’s general-purpose agent.
+[Walker](plugins/sparkling-factory/agents/walker.md) tries the app. [Blind reviewer](plugins/sparkling-factory/agents/blind-reviewer.md) checks consequential changes. [Debug](plugins/sparkling-factory/agents/debug.md) finds causes. [Ops](plugins/sparkling-factory/agents/ops.md) handles previews and integration. Builders use Claude Code’s general-purpose agent.
 
 ## Night Shift
 

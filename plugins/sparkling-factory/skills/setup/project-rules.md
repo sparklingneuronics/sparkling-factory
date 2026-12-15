@@ -8,8 +8,8 @@
 - **Start it:** `<command>`, then open <an address the owner's own device can open>
 - **Check it:** quick: `<command>` (the tests of what changed, types, style); full: `<command>`, once, before something big is merged
 - **A job's own database:** `<command that makes one and points the job's settings at it>`, `<command that drops it>`
-- **A job's settings:** `sh <worktree>/scripts/job-settings.sh <worktree>` (a file setup wrote: it takes the worktree's path, works from any folder, and writes its settings with timers and sending to real people switched off, without printing the main folder's), or "copy whole: nothing acts by itself"
-- **How people use it:** <phone or desktop, size, browser>. **How an agent can use it:** <browser tool, test account, where its password is kept>
+- **A job’s settings:** <approved test profile or none needed>. Disable timers, outbound messages and real payments. If the safe profile is missing, stop and ask the owner to configure it.
+- **How people use it:** <phone or desktop, size, browser>. **How an agent can use it:** <browser tool and test role>
 - **Off limits without a yes:** <running servers, real data, folders>
 - **A mistake really hurts in:** <money, people's data, privacy: the parts and folders>
 - **After a merge:** <nothing, or push, deploy, a data step>
@@ -26,7 +26,7 @@ We use the Sparkling Factory plugin. The main chat starts every session with `/s
 6. Evidence before a fix. "Should work" means it wasn't checked.
 7. Who built it doesn't judge it.
 8. Reports: ten lines at most, ending with **See it:** where to look and what to tap.
-9. Passwords, keys and people's private data are never printed, sent to another service, or copied, except in a job's settings, copied into its worktree as above.
+9. Passwords, keys and people's private data are never printed, sent to another service, or copied into a worktree.
 
 <!-- sparkling-factory:end -->
 

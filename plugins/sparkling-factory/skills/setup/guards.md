@@ -1,3 +1,8 @@
+# Proposed permission rules
+
+Show the owner these additions before changing the project. Substitute the absolute main folder path for `<root>`. Keep unrelated rules and settings. These patterns cover common command forms only.
+
+```json
 {
   "permissions": {
     "ask": [
@@ -41,3 +46,4 @@
     ]
   }
 }
+```

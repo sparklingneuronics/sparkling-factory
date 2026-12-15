@@ -17,19 +17,12 @@ Write `docs/factory/minds/<date>-<topic>/brief.md`: the question, what's already
 
 Start both at the same time.
 
-- **Claude:** a fresh agent on Opus, at high effort (xhigh for data, money or sign-in, as the table in WAY-OF-WORKING rule 11 says), with the brief's path and "answer in your report, write no file".
+- **Claude:** a fresh agent on Opus, at high effort (xhigh for data, money or sign-in, as the table in factory rule 11 says), with the brief's path and "answer in your report, write no file".
 - **Codex:** the skill `dispatch:codex`, from the separate plugin [dispatch](https://github.com/sparklingneuronics/sparkling-skills). It knows the commands, keeps Codex read-only, and remembers the conversation for later questions. Ask it, in the project's folder: *"Read <path of the brief> and answer it. Form your own view from the files. Don't read anything else in docs/factory/minds/."* Because the question is hard, ask for high effort.
 
 **Save neither answer before both are finished.** Codex can read the folder, and an answer lying there is no longer a second opinion. Then save them as they came: `answer-claude.md` and `answer-codex.md`.
 
-**No `dispatch:codex`?** Say so once, with the two lines that install it:
-
-```
-/plugin marketplace add sparklingneuronics/sparkling-skills
-/plugin install dispatch@sparkling-skills
-```
-
-It also needs the Codex CLI and `codex login`. Until then, a second fresh Claude agent gets the same brief. Name its file `answer-claude-2.md`, and write in the note that both answers come from the same maker's model, so they may share the same mistakes.
+**No `dispatch:codex`?** Say so once and offer the [optional installation instructions](https://github.com/sparklingneuronics/sparkling-factory/blob/main/COMPATIBILITY.md#install-a-specialist). Until then, a second fresh Claude agent gets the same brief. Name its file `answer-claude-2.md`, and write in the note that both answers come from the same maker's model, so they may share the same mistakes.
 
 ## 3. One note
 

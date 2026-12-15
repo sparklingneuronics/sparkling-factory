@@ -25,12 +25,7 @@ If you installed an earlier preview, check the marketplace source in `/plugin`. 
 <details>
 <summary>Optional browser tool setup</summary>
 
-If your project already has a working browser tool, keep it. To install agent-browser globally with npm, run the following in a terminal.
-
-```sh
-npm i -g agent-browser
-agent-browser install
-```
+Keep your existing browser tool if it works. Otherwise, follow the [agent-browser installation instructions](https://github.com/vercel-labs/agent-browser#installation).
 
 </details>
 
@@ -121,14 +116,15 @@ A permission request or interruption can pause the shift before a report is writ
 
 ## What lands in your project
 
-**Setup shows the proposed edits before writing.** Existing project instructions and unrelated settings should stay intact. Review the [setup instructions](skills/setup/SKILL.md) before approving changes.
+**Setup shows the proposed edits before writing.** Existing project instructions and unrelated settings should stay intact. Review the [setup instructions](plugins/sparkling-factory/skills/setup/SKILL.md) before approving changes.
 
 | Location | Purpose |
 |---|---|
 | `AGENTS.md` and `CLAUDE.md` | Project facts, checks and rules. Claude reads the reference to `AGENTS.md`. |
-| `.claude/settings.json` | Permission prompts and denials from [the template](templates/settings.json). |
+| `.claude/settings.json` | Permission prompts and denials from [the proposed rules](plugins/sparkling-factory/skills/setup/guards.md). |
 | `.gitignore` | Excludes `.claude/worktrees/`, the working copies builders use. |
-| `scripts/job-settings.sh` | For projects with automatic side effects, prepares a job’s settings with those effects disabled. |
+
+**Worktree settings.** Setup records how to use a safe test profile in `AGENTS.md`. Jobs leave local credentials alone and keep timers, outbound messages and real payments disabled. If a necessary profile is missing, the job waits for you to configure it.
 
 Inside **`docs/factory/`**, the files grow as you work.
 

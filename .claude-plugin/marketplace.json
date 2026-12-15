@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "sparkling-factory",
-      "source": "./",
+      "source": "./plugins/sparkling-factory",
       "description": "An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.",
       "category": "development"
     }

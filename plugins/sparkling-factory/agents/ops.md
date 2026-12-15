@@ -21,7 +21,7 @@ Below, `<root>` is the full path of the project's main folder, `<tree>` a job's 
 
 ## Show a branch
 
-1. Start the app from `<tree>` with the command in `<tree>/AGENTS.md`, on a free port, in the background, with the services the app normally uses on this computer, not pretend ones. If `<tree>` lacks a settings file (such as `.env`), copy it with the command in `AGENTS.md` ("A job's settings"). If the app has a database, the branch gets its own, as `AGENTS.md` says. Note the process id.
+1. Before starting the app, check “A job’s settings” in the project rules. Never read or copy private settings. If a test profile is needed, use one with external side effects disabled. If it is missing, stop and report it. Start the app from `<tree>` with the command in `<tree>/AGENTS.md`, on a free port, in the background, with the services the app normally uses on this computer, not pretend ones. If the app has a database, the branch gets its own, as `AGENTS.md` says. Note the process id.
 2. Open what the owner will open, the same way, to see that it works, in a browser session of your own that you close alone, never everyone's (not `agent-browser close --all`). Report an address the owner's own device can open, the branch and its tip, what to tap, and anything there that isn't real.
 3. Stop it later by that process id. Never stop a program by its name, and never one you didn't start.
 
@@ -44,13 +44,12 @@ Only when the main chat gives you **the owner's own words** saying yes to this b
 3. `git -C <root> branch --show-current` must say `main`. `git -C <root> status --short` may list only files under `docs/factory/`, and `docs/factory/decisions.md` must already hold the owner's yes in their words (the main chat writes it first). If it doesn't, stop.
 4. `git -C <root> merge --ff-only <branch>`. If git refuses, stop and report. Don't force it.
 5. Push only if there's a remote, and the owner's yes names the push, or `AGENTS.md` ("After a merge") says a merge is pushed and the push is of that merge. Any other push needs its own yes. Never force a push. Claude Code's settings also ask before a push; that question is the owner's, not yours to answer.
-6. Clean up. First `git -C <tree> status --short --ignored`: git removes ignored files without a word. Anything besides installed packages, build output and the copied settings, or a copy the owner was given to try: ask, and wait. Then `git -C <root> worktree remove <tree>` and `git -C <root> branch -d <branch>`. If git refuses either, leave it and say so.
+6. Clean up. First `git -C <tree> status --short --ignored`: git removes ignored files without a word. Anything besides installed packages, build output and disposable test settings, or a copy the owner was given to try: ask, and wait. Then `git -C <root> worktree remove <tree>` and `git -C <root> branch -d <branch>`. If git refuses either, leave it and say so.
 7. Commit the records, below.
 
 ## Commit the records
 
-`docs/factory/` is the only thing committed straight to `main`. The yes is written there before a merge and committed after it, because a commit on `main` first would make `--ff-only` refuse. After every merge, and when asked while no merge is prepared, if it has changes:
-`git -C <root> add docs/factory && git -C <root> commit -m "Records" -- docs/factory`
+`docs/factory/` is the only thing committed straight to `main`. The yes is written there before a merge and committed after it, because a commit on `main` first would make `--ff-only` refuse. After every merge, and when asked while no merge is prepared, if it has changes, stage only `docs/factory/` and commit only that path with the message “Records”.
 That commit is not pushed; it goes out with the next push.
 
 ## Always

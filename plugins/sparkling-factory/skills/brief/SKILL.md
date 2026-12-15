@@ -19,7 +19,7 @@ The agent knows only what the brief says. It hasn't read this chat.
 
 **No app yet?** (`AGENTS.md` says "nothing yet".) The first job creates it, alone. What it's built with is hard to change later, so ask the owner first, through `decide`. Then add to the brief: create the smallest app that starts, opens at the owner's address from `AGENTS.md` (not only on `localhost`), and shows the first thing from the goal, with one test; write the exact start, check and database commands into `AGENTS.md`, instead of "nothing yet"; put installed packages and build output into `.gitignore`. Both files belong to this job.
 
-**Start it** with the Agent tool: the model and the effort for its difficulty (WAY-OF-WORKING rule 11), both named every time, `isolation: "worktree"`, and this brief. Leave out what doesn't apply.
+**Start it** with the Agent tool: the model and the effort for its difficulty (factory rule 11), both named every time, `isolation: "worktree"`, and this brief. Leave out what doesn't apply.
 
 ```text
 # <code or short name>: <title>
@@ -42,9 +42,10 @@ How you work:
 - You're in your own git worktree. Check with `git rev-parse --show-toplevel` that it
   isn't the main folder. Then run `git rebase <main branch, or the feature's branch>`,
   because a new worktree may start from an older state, and install what the project needs.
-- Your worktree has no settings file (such as `.env`). Copy it with the command in
-  `AGENTS.md` ("A job's settings"), only if the job needs it. A job that needs a database makes its own
-  with the command in `AGENTS.md` and drops it at the end. No such command? Stop and report.
+- Follow “A job’s settings” in AGENTS.md. If a profile is needed, use a test profile
+  with external side effects disabled. Never read or copy private settings. If a required profile
+  is missing, stop and report it. A job that needs a database makes its own with the
+  command in AGENTS.md and drops it at the end. No such command? Stop and report.
 - Take the simplest design that works and can be extended. Add no filter, limit, step or
   extra nobody asked for: that, and what only a bigger scale needs, is a "later" line in
   your report, not code. "Like X" means X's own parts, never a look-alike:
@@ -75,8 +76,8 @@ yourself, what isn't real or wasn't checked, what needs a decision. Last line, S
 ## When the report comes
 
 1. Read it against the goal, not against its tone. "Should work" means it wasn't checked. Before you call anything ready, tell the owner first where it differs from what they asked for or from the mock, then what was removed, what is only pretended, what wasn't checked and what was decided without them.
-2. Have `ops` show the branch running. A new or changed screen or flow? The `walker` gets that address, the goal and the roles. Does it touch money, data or privacy? The `blind-reviewer`, with the branch, the spec and the risks. **Neither gets this report.** They can run at the same time. A small thing gets neither (WAY-OF-WORKING rule 13): `ops` shows it and the owner looks.
-3. Fixes go back to the same agent, with the findings word for word. A fix that adds something new is a question for the owner. If the job as a whole came back wrong, its fix goes one step up (WAY-OF-WORKING rule 11), to a fresh agent, because a resumed one keeps its model and effort. After a review, a small fix goes to a fresh, cheaper agent that reads the journal and the diff, even if an Opus agent built the job; if it comes back wrong, one step up, never two. A fault that got past the checks is fixed with the test that would have caught it. The third fix in the same place isn't a fix: look at the whole area and bring one proposal.
+2. Have `ops` show the branch running. A new or changed screen or flow? The `walker` gets that address, the goal and the roles. Does it touch money, data or privacy? The `blind-reviewer`, with the branch, the spec and the risks. **Neither gets this report.** They can run at the same time. A small thing gets neither (factory rule 13): `ops` shows it and the owner looks.
+3. Fixes go back to the same agent, with the findings word for word. A fix that adds something new is a question for the owner. If the job as a whole came back wrong, its fix goes one step up (factory rule 11), to a fresh agent, because a resumed one keeps its model and effort. After a review, a small fix goes to a fresh, cheaper agent that reads the journal and the diff, even if an Opus agent built the job; if it comes back wrong, one step up, never two. A fault that got past the checks is fixed with the test that would have caught it. The third fix in the same place isn't a fix: look at the whole area and bring one proposal.
 4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge. Only then comes the merge question, with ops' tip, files and checks. Several branches ready? One question can hold them, each with its name, files and checks:
 
 > **MRG-4: merge "checkout on one page"?** Customers now fill in delivery and payment on one page, with the total on the button. Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Checks: 41 passed. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing found. After the merge: nothing else to do.

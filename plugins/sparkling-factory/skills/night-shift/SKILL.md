@@ -55,7 +55,7 @@ Write under `## Decision Log` on the same page as each decision happens. An inde
 | Code | Question | Decision | Who |
 |---|---|---|---|
 
-**Background**, **Options** with their cost, **Decided** with the reason. A bare answer without reasons is useless in the morning. The plugin has an example: `${CLAUDE_PLUGIN_ROOT}/examples/decision-log.md`.
+**Background**, **Options** with their cost, **Decided** with the reason. A bare answer without reasons is useless in the morning. See the [sample shift](decision-log.md).
 
 ## 4. Morning Report
 

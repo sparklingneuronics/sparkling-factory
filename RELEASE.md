@@ -33,6 +33,19 @@ Omit the environment variable to run the browser checks without recording. The R
 - Run `node tests/examples.mjs` with Node 18+. It runs nine booking paths and six checkout paths in both layouts.
 - Run the browser checks above. Confirm C3 restores the original time and table, C2 removes Undo after seating Priya, and B1 in checkout recovers from a decline.
 
+## Claude plugin directory
+
+Keep the marketplace at the repository root. Submit the folder `plugins/sparkling-factory` on the intended revision. A scan of the repository root would include the browser demos, developer tools and release tests. The plugin generates new mocks from the spec and includes its setup references as Markdown.
+
+Run these from the checkout with Claude Code 2.1.347.
+
+```sh
+claude plugin validate . --strict
+claude plugin validate plugins/sparkling-factory --profile directory --strict
+```
+
+Check the directory’s hosted validation result for the same folder and revision before submission. The CLI omits the hosted safety scan and policy review.
+
 ## Live Claude Code check
 
 Use a clean project and a local checkout of the candidate. Record CLI and plugin versions. Add the checkout's absolute path with `/plugin marketplace add`, then install `sparkling-factory@sparkling-factory`. Check the local source before testing.
@@ -66,7 +79,7 @@ The factory repository contains both browser demos. The booking project is a sep
 | Pages file | Source |
 |---|---|
 | `docs/index.html` and `docs/spec.md` | [Original booking mock and spec at 0589803](https://github.com/sparklingneuronics/sparkling-factory-booking-example/tree/058980358c18550a8308c64900c02f47bae689f1/docs/factory/mocks/booking) |
-| `docs/checkout.html` | The factory’s `skills/mock/example.html` |
+| `docs/checkout.html` | The factory’s `examples/mock/example.html` |
 | `docs/.nojekyll` and the two license notices | Serve the unchanged files with attribution |
 
 **Keep Pages disabled until publication is approved.** The README works on GitHub in the meantime. At launch, follow [GitHub’s publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
