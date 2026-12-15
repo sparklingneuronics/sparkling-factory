@@ -55,11 +55,11 @@ Now the builder knows what Undo must restore. A separate reviewer can reload the
 
 ![Illustrated example of the host losing a booking, requesting Undo, restoring the reservation and leaving approved fixes for Night Shift.](assets/booking.gif)
 
-*Illustration based on the trial.* For the full eight-step walkthrough, [download the HTML](docs/index.html) with **Download raw file** and open it locally. Try both answers to the morning question and compare the next brief.
+*Illustration based on the trial.* For the full eight-step walkthrough, [download the HTML](docs/index.html) with **Download raw file** and open it locally. [Browser recording](RELEASE.md#browser-recording)
 
 ## Quick start
 
-In Claude Code, run these lines separately to install the **Night Shift preview** from this branch. You need repository access, Git and Claude Code. [Requirements and other install options](REFERENCE.md#install)
+With Git and repository access, run these lines separately in Claude Code to install the **Night Shift preview**. [Requirements and other install options](REFERENCE.md#install)
 
 ```text
 /plugin marketplace add sparklingneuronics/sparkling-factory#docs/graphical-launch
