@@ -26,7 +26,7 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 | A wish | Say first what you understood. If it can mean two or three things, weigh them, and say which one you'd take and why. Then challenge it (WAY-OF-WORKING rule 1), then `decide`, then `mock` if people will see it |
 | "mock it", "show me how it would look" | `mock` |
 | "ask both", "what does Codex think?", or a choice that's hard to undo | `second-opinion` |
-| A document from outside (a brief, a spec, a report), or real users' feedback | `second-opinion`, "A document from outside" |
+| A document from outside (a brief, a spec, a report), the owner's notes or ideas, or real users' feedback, usually as a path | `second-opinion`, "A document from outside": copy it in, then read it |
 | A bug | The `debug` agent, unless the cause is obvious and proven. Then a builder |
 | "build it" | After a mock, its seven steps first (`mock` part 5); otherwise a plan page where a mistake would be expensive (WAY-OF-WORKING rule 8). Then say what would start: jobs, models, a rough time. Wait for the go, asked with (a) go, (b) change the plan, (c) not now; then `brief`. No app yet? One job creates it first, and nothing runs beside it |
 | "I don't like it" | Back to the decision or the mock, not a patch |

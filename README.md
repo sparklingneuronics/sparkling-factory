@@ -4,14 +4,14 @@
 
 It suits you if you build a product with Claude Code, you make the decisions, and you'd rather tap a screen than read a diff. It's too much for a script or a one-off fix.
 
-**New here?** [The guide](GUIDE.md) follows a working day, from a wish to a merge, with real examples.
+**New here?** [The guide](GUIDE.md) is one restaurant's booking app, told as the chat that built it, with the skill behind each line.
 
 ```mermaid
 flowchart TD
   SU["setup<br/>once"] -.-> ST["start<br/>every chat"]
   ST --> I["Idea<br/>challenged, researched"]
   I --> T["TWO MINDS<br/>Claude and Codex, apart"]
-  DOC["A document from outside,<br/>or users' feedback"] -.-> T
+  DOC["A path you give:<br/>a document, notes, feedback"] -.-> T
   T --> D["Decision<br/>one at a time"]
   D --> M["MOCK<br/>you tap it"]
   M -->|"not what I meant"| D
@@ -26,9 +26,10 @@ flowchart TD
   F -.-> V
   V --> L["You look"]
   L -->|"don't like it"| D
-  L -->|"ops prepares, your yes"| G["Merge"]
-  Q["You ask: merge?"] -.-> A["An answer and a question<br/>nothing starts"]
-  A -.->|"your word"| G
+  L -.->|"something's wrong"| BUG
+  L -->|"you like it"| Q["You ask: merge?"]
+  Q --> A["An answer and a question<br/>nothing starts"]
+  A -->|"ops prepares, your yes"| G["Merge"]
   N["You leave:<br/>dark mode"] -.->|"approved work goes on"| B
   N -.->|"merges wait for you"| L
 ```
@@ -65,14 +66,11 @@ You also need the [Codex CLI](https://github.com/openai/codex), signed in with `
 
 ## First steps
 
-The example is the checkout from the mock. Use your own project and words. An empty folder will do: the first build then creates the app.
+An empty folder will do: the first build then creates the app.
 
 1. **Set up, once per project.** Type `/sparkling-factory:setup`. It looks at the project, asks up to four questions (among them a quick check and the full set) and adds a few files. It never overwrites one without asking.
 2. **Start.** Type `/sparkling-factory:start`, now and at the start of every new chat. It says where things stand and what waits for you, and tells you when the first commit is missing.
-3. **One question.** *"Should the checkout be one page, or step by step?"* You get a short scenario and the options, each on its own line with what it costs; the recommended one comes first, as (a), marked "(recommended)" with its reason, under a code such as `CHK-2`. Answer "CHK-2 (a)". It goes into the log in your own words.
-4. **One mock.** *"Mock it."* After your go, or at once because you asked for it, an agent builds it. Open the file, walk a path, and say what's wrong: "B1 looks wrong" is enough. To try it on your phone, say so: the computer then shows it in your home network, and the phone opens the address in its browser.
-5. **One build.** *"Build it."* You hear which jobs would start, with which models, and say go. The agent works in its own copy of the project (a git worktree), then the walker tries it, if a screen or a flow is new or changed. For a project with screens the walker needs a browser tool (agent-browser or Playwright), and Claude Code asks before agents start your app or open a browser: say yes, or they stop.
-6. **One merge.** You look at the running app first. Say "merge?" and you're asked first whether the ops agent should prepare it; then you get the merge question, with its tip, files and checks. You say yes, and it merges.
+3. **Then talk.** A wish in your words, the answers by code and letter ("BK-1 a"), "mock it", "build it", "merge?". [The guide](GUIDE.md) shows a whole run. For a project with screens the walker needs a browser tool (agent-browser or Playwright), and Claude Code asks before agents start your app or open a browser: say yes, or they stop. To look on your phone, say so: the computer then shows the app in your home network.
 
 You don't need to remember the commands. Say "mock this", "ask both", "I'm going to sleep, go on", and Claude picks the right skill. All of them:
 
@@ -90,7 +88,7 @@ The agents: `ops` merges and cleans up, one at a time; `walker` uses the app as 
 
 ## A document from outside
 
-A brief, a spec or a report from somebody else. Put the file into `docs/factory/sources/`, or give its path in the chat, and say: *"Read this with both minds and compare it with what we decided."* The main chat files it unchanged and reads it whole. What comes back: one note where Claude and Codex went through it decision by decision (fits, fits if changed, conflicts, fills a gap), the conflicts as questions one at a time, and after your answers one table, "the document says / decided". Nothing is built from it until you ask. [The guide's example](GUIDE.md#5-a-document-from-outside) shows it whole.
+A brief, a spec, a report, or your own notes and ideas: give its path in the chat, for example *"here's the brief: ~/Downloads/x.pdf, check it against what we have"*. The factory copies it unchanged into `docs/factory/sources/` (your original stays where it is), reads it whole, and with both minds goes through it decision by decision; conflicts come back as questions, one at a time. Nothing is built from it until you ask.
 
 ## What lands in your project
 
