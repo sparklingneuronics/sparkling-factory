@@ -162,6 +162,13 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 ## Night Shift
 
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/night-shift-mobile.svg">
+  <img src="assets/night-shift.svg" alt="Example timeline above the booking trial report. At 05:37 the owner had 213 passing tests, six logged decisions, no merges overnight and a question about phone bookings.">
+</picture>
+
+The timeline illustrates how a shift can unfold. The report below it summarises this trial.
+
 Keep the computer awake and Claude Code open. This trial used the earlier phrase “dark mode”, which still works. You can now say “start the night shift”.
 
 **You:** going to sleep. dark mode for the booking

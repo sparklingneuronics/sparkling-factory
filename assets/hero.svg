@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title"><title id="title">Sparkling Factory • You decide. Agents build. A lean dark software factory for Claude Code.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title"><title id="title">Sparkling Factory • You decide. Agents build. Your AI software team inside Claude Code.</title>
 <defs><radialGradient id="sky" cx="80%" cy="80%" r="80%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient><linearGradient id="roof" x2="1" y2="1"><stop stop-color="#4386aa"/><stop offset="1" stop-color="#182b57"/></linearGradient></defs>
 <rect width="1200" height="430" rx="22" fill="url(#sky)"/>
 <g font-family="Arial, Liberation Sans, sans-serif"><circle cx="1047" cy="128" r="1.6" fill="#b9c9e6"/>
@@ -179,5 +179,5 @@
 <text x="139" y="77" text-anchor="start" font-weight="700" font-size="22" letter-spacing="3" fill="#f7faff">SPARKLING FACTORY</text>
 <text x="64" y="186" text-anchor="start" font-weight="700" font-size="84" letter-spacing="-3" fill="#f7faff">You decide.</text>
 <text x="64" y="271" text-anchor="start" font-weight="700" font-size="84" letter-spacing="-3" fill="#54f5ec">Agents build.</text>
-<text x="67" y="347" text-anchor="start" font-weight="400" font-size="27" letter-spacing="0" fill="#b9c9e6">A lean dark software factory for Claude Code.</text>
+<text x="67" y="347" text-anchor="start" font-weight="400" font-size="27" letter-spacing="0" fill="#b9c9e6">Your AI software team inside Claude Code.</text>
 </g></svg>

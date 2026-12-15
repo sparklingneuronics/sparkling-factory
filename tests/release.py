@@ -92,6 +92,7 @@ class Pictures(HTMLParser):
             if tag == "img":
                 assert values.get("alt", "").strip(), src
 
-Pictures().feed(read("README.md"))
+for doc in ["README.md", "GUIDE.md"]:
+    Pictures().feed(read(doc))
 assert (root / plugin["icon"]).is_file()
-print("Verified README picture sources, text alternatives and plugin icon.")
+print("Verified README and guide picture sources, text alternatives and plugin icon.")

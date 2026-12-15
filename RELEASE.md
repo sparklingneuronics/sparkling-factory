@@ -50,6 +50,6 @@ For the stable release, set the final version in the plugin manifest. Switch the
 
 After review, merge the approved release and verify installation from the default branch. The demo is self-contained in `docs/index.html`. If publishing with GitHub Pages, select the approved branch and its `/docs` directory. Verify the resulting URL before replacing the download link. Use [the social preview](assets/social-preview.png) for repository settings.
 
-Suggested description — A lean dark software factory for Claude Code. Try clickable mocks, delegate builds and independent checks, and leave approved tasks to Night Shift.
+Suggested description — A lightweight AI software factory for Claude Code. Turn ideas into clickable prototypes, coordinate coding agents, independently review their work and run approved tasks overnight.
 
-Suggested topics — `dark-factory`, `software-factory`, `claude-code`, `claude-code-plugin`, `agent-skills`, `multi-agent`, `codex`.
+Suggested topics — `claude-code`, `dark-factory`, `software-factory`, `ai-agents`, `agent-skills`, `claude-code-plugin`, `multi-agent`, `autonomous-coding`, `developer-tools`, `codex`, `prototyping`.
