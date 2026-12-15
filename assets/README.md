@@ -4,7 +4,7 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 
 | File | Purpose |
 |---|---|
-| [Hero](hero.svg) and [phone version](hero-mobile.svg) | A 15-second loop shows an idea, a conversation, a revised mock, parallel work, an export check and the owner’s review. The dashboard illustrates the quick start example. |
+| [Hero](hero.svg) and [phone version](hero-mobile.svg) | A 15-second loop follows the owner’s feedback from the first mock through the build and layout review. |
 | [Booking animation](booking.gif) | Five illustrated scenes inspired by the trial. Names, UI and timing are illustrative. |
 | [Review findings](review.svg) and [phone version](review-mobile.svg) | Four faults in the [shortened trial conversation](../GUIDE.md#from-the-mock-to-a-build). |
 | [Specialist skills](specialists.svg) and [phone version](specialists-mobile.svg) | Examples of optional specialist assignments. See [pairing notes](../COMPATIBILITY.md). |
@@ -19,9 +19,9 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 
 ## Hero animation
 
-The desktop and phone SVGs use the same timeline. The brand, headline and subtitle stay still. The spark moves through an illustrative report export. You ask to see the row count before downloading. The first export misses a row and the corrected export returns all 24.
+The desktop and phone SVGs use the same timeline. The brand, headline and subtitle stay still. You ask to try the mock on desktop and phone. Your feedback makes the button stand out. After you approve the build, a reviewer spots that the button is too wide on the phone. The agents fix it and return both layouts for review.
 
-All motion is inside a CSS media query for `prefers-reduced-motion: no-preference`. Without animation support or with reduced motion enabled, the ready-to-review screen stays visible. There is no JavaScript, external font or runtime dependency. The social preview uses a static composition at 1200 × 630.
+The README serves a still image on [desktop](hero-still.svg) and [phone](hero-still-mobile.svg) when readers request reduced motion. In the animated files, all motion is inside a CSS media query for `prefers-reduced-motion: no-preference`. Without animation support or with reduced motion enabled, the ready-to-review screen stays visible. There is no JavaScript, external font or runtime dependency. The social preview uses a static composition at 1200 × 630.
 
 ## Other demos
 

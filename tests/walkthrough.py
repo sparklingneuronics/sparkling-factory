@@ -25,7 +25,12 @@ def check_readme(browser, width):
         hero = page.locator("picture img").first
         for mode in ("no-preference", "reduce"):
             page.emulate_media(reduced_motion=mode)
-            page.wait_for_timeout(180)
+            variant = "hero" + ("-still" if mode == "reduce" else "")
+            variant += "-mobile.svg" if width <= 640 else ".svg"
+            page.wait_for_function(
+                "name => document.querySelector('picture img').currentSrc.endsWith('/' + name)",
+                arg=variant, timeout=3000)
+            hero.evaluate("img => img.decode()")
             before = hero.screenshot(animations="allow")
             page.wait_for_timeout(1850)
             changed = hero.screenshot(animations="allow") != before

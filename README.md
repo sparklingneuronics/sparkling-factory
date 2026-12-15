@@ -1,6 +1,8 @@
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-still-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg">
   <source media="(max-width: 640px)" srcset="assets/hero-mobile.svg">
-  <img src="assets/hero.svg" alt="Sparkling Factory. You decide. Agents build. Your AI software team inside Claude Code. In this example you refine an export button and a reviewer catches a missing row.">
+  <img src="assets/hero.svg" alt="Sparkling Factory. You decide. Agents build. Your AI software team inside Claude Code. You try a mock on desktop and phone, ask for a clearer button and approve the build. A reviewer catches a layout issue before you try the fix.">
 </picture>
 
 [![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=docs%2Fgraphical-launch)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Adocs%2Fgraphical-launch)
@@ -18,7 +20,7 @@ You guide the product without managing each agent. Sparkling Factory keeps track
 | What you ask for | What happens next |
 |---|---|
 | **New app** · “Build a podcast planner.” | Try scheduling an episode on a clickable calendar. Ask Claude to change how rescheduling works. |
-| **New feature** · “Add an export button to our dashboard.” | Claude checks how your dashboard works and asks which rows the export should include. |
+| **New feature** · “Let people try our app without an account.” | Try a guest button on the welcome screen. Check the layout on your phone before approving the build. |
 | **Bug fix** · “My draft disappears when I go offline.” | One agent investigates. A separate reviewer tries going offline and reconnecting after the fix. |
 
 ## Inside the factory
@@ -49,21 +51,21 @@ To install the **Sparkling Factory preview**, run these lines separately in Clau
 
 Run `/sparkling-factory:setup` once per project, then `/sparkling-factory:start` at the start of each chat. An empty folder works. Setup shows you the proposed files first.
 
-Here’s how the dashboard example might sound.
+Here’s how the guest access example might sound.
 
-> **You** — Add an export button to the reports page.
+> **You** — Add a “Try as guest” button to our welcome screen. Can I try it first?
 >
-> **Claude** — Should the file include every row or only the filtered results?
+> **Claude** — Phone or desktop?
 >
-> **You** — Only the filtered rows. Mock it first.
+> **You** — Show me both.
 >
-> **Claude** — Try changing the filter in this mock, then tap Export.
+> **Claude** — Here’s a clickable mock. Try entering as a guest.
 >
-> **You** — I can’t tell how many rows I’m about to download. Put the count on the button.
+> **You** — I almost missed the button. Make it stand out.
 >
-> **Claude** — Updated. Change the filter again and watch the count.
+> **Claude** — I’ve made it solid blue on both screens. Try it again.
 >
-> **You** — That works. Build it and have someone else check that the file matches the count.
+> **You** — Looks good. Build it and have another agent check both layouts.
 
 ## Your skills. One factory.
 
@@ -72,7 +74,7 @@ Here’s how the dashboard example might sound.
   <img src="assets/specialists.svg" alt="Example pairings. Frontend Design proposes two layouts, Webapp Testing reproduces a fault, Dispatch brings a Codex second opinion. You decide what ships.">
 </picture>
 
-> Use my frontend design skill to show two layouts for the dashboard. Keep the existing filters. Stop at the prototype.
+> Use my frontend design skill to show two layouts for the welcome screen. Keep sign-in easy to find. Stop at the prototype.
 
 | Bring your own | Give it one job |
 |---|---|
@@ -115,7 +117,7 @@ Install the Codex CLI, run `codex login` and ask **“Get a second opinion on th
 
 **Night Shift is optional.** Normally you stay in the conversation, try changes and steer the next step. If you want agents to keep working while you’re away, explicitly start a shift and tell Claude which approved jobs to continue.
 
-> Start Night Shift on the approved export fix only. Check that the row count matches the file. Stop by 7 am. Use at most four agents in total, two at once. Leave the merge for me.
+> Start Night Shift on the approved button fix only. Check that it fits on narrow phones. Stop by 7 am. Use at most four agents in total, two at once. Leave the merge for me.
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/shift-timeline-mobile.svg">
