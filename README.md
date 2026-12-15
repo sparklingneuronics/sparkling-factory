@@ -2,7 +2,7 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-still-mobile.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg">
   <source media="(max-width: 640px)" srcset="assets/hero-mobile.svg">
-  <img src="assets/hero.svg" alt="Sparkling Factory. You decide. Agents build. Your AI software team inside Claude Code. You try a mock on desktop and phone, ask for a clearer button and approve the build. A reviewer catches a layout issue before you try the fix.">
+  <img src="assets/hero.svg" alt="Sparkling Factory. You decide. Agents build. Your AI software team inside Claude Code. In this example, you refine a delivery planner with Claude. Agents build and check it. You try a second mock for driver absences and start Night Shift. In the morning, you review the Decision Log, decline overtime, try the update and approve the merge.">
 </picture>
 
 [![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=docs%2Fgraphical-launch)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Adocs%2Fgraphical-launch)
@@ -30,7 +30,7 @@ You guide the product without managing each agent. Sparkling Factory keeps track
   <img src="assets/factory-flow.svg" alt="Decide with Claude and try a clickable mock. Your feedback shapes the next revision. Once you approve the plan, agents build and independent reviewers check their work. Bugs go back for a fix and another check. Optional Night Shift can continue approved work while you’re away. Try the working app, then request changes or approve the merge.">
 </picture>
 
-The **coral arrows** show two ways the work can go back. If a button is hard to find, tell Claude and try a revised mock. If the button breaks on a phone, a reviewer sends it back to the builder and checks the fix.
+The **coral arrows** show two ways the work can go back. In the delivery planner above, you ask what happens when a driver calls in sick. Claude shows you a revised mock that reassigns stops. Later, a reviewer spots two deliveries scheduled at the same time and sends the problem back for a fix and another check.
 
 **Approving the plan starts the build.** You can stay in the conversation or start [Night Shift](#night-shift) for approved jobs. Either way, you try the working app and can ask for more changes. Merging into `main` takes a separate yes.
 
