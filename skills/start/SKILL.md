@@ -15,7 +15,7 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 4. Look at the facts: `git status --short`, `git worktree list`, and the branches that aren't merged yet. Where the records and git disagree, git is right. Say so. No commit yet? Say so, with (a) to (c): the first commit is the first step of any build.
 5. Tell the owner in at most eight lines: where things stand, what waits for a decision (with codes), what's ready to look at and where, and the next step you suggest.
 
-**Start no agents yet.** Looking isn't a reason to begin.
+**Start no agents yet.** If the backlog points to an unfinished Night Shift, open that exact file even across midnight. Reconcile its ledger with branch tips and actual running work. Report unknown outcomes as unverified. A new chat must not automatically restart the shift. On an authorised continuation, retain the original cutoff and counts. A new shift gets a new file.
 
 ## During the session
 

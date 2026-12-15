@@ -13,7 +13,7 @@ h2{font-size:32px;line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}artic
 section{min-width:0}aside{background:#f4f7ff;color:#101932;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 60px #01081755}
 aside p{color:#40516f;margin:6px 0 22px}aside small{color:#46577a}strong{display:block;color:#ffcf80;font-size:17px}
 button{color:white;background:#101932;border:0;border-radius:11px;padding:14px;font:inherit;font-weight:700;width:100%;cursor:pointer}
-button:hover{background:#28467c}button:focus-visible,a:focus-visible{outline:4px solid #ee9b40;outline-offset:4px}
+button:disabled{opacity:.55;cursor:default}#later{margin-top:10px;background:white;color:#101932;border:1px solid #8795ae}#later:hover{background:#e5edfc}button:hover{background:#28467c}button:focus-visible,a:focus-visible{outline:4px solid #ee9b40;outline-offset:4px}
 #state{background:#d7f4ed;color:#115e50;border-radius:10px;padding:13px;font-weight:650;margin-bottom:22px}
 #state.open{background:#ffebcf;color:#883e10}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid #49587b;font-size:15px}
@@ -25,7 +25,7 @@ a{color:#54f5ec}progress{width:100%;height:7px;accent-color:#54f5ec;margin:12px 
 <header><b>✦ Sparkling Factory</b><small>Interactive example</small></header>
 <article>
 <section aria-live="polite">
-<small id="count"></small><progress max="7" value="1" aria-label="Walkthrough progress"></progress>
+<small id="count"></small><progress max="8" value="1" aria-label="Walkthrough progress"></progress>
 <h1 id="title"></h1><p id="copy"></p><strong id="hint"></strong>
 </section>
 <aside aria-label="Booking example">
@@ -33,6 +33,7 @@ a{color:#54f5ec}progress{width:100%;height:7px;accent-color:#54f5ec;margin:12px 
 <h2 id="name"></h2><p id="details"></p>
 <div id="state" role="status"></div>
 <button id="next"></button>
+<button id="later" hidden>Keep online bookings only</button>
 </aside>
 </article>
 <footer><div class="row"><button id="back">Back</button><button id="reset">Restart</button></div>
@@ -48,20 +49,37 @@ const steps = [
  ['A way back.','The table is free, but the host can still recover the booking.','Undo the release and check the guest details.','Friday · Revised mock','Table 08','19:30 · No booking','Available','Undo release'],
  ['Check the result.','Lina, four guests, 19:30. You can now hand this flow to a builder and ask a separate reviewer to try it.','Preview the plan before leaving.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Booking restored','Preview Night Shift'],
  ['Set the limits.','“Build and check the approved booking fixes. Leave the merge for me.” The factory records reversible decisions and leaves open questions for you.','This is a simulated shift.','Night Shift · Shift Plan','Booking fixes','Stop by 07:00 · Up to 8 agents, 2 at once','Merges and pushes wait','See the trial report'],
- ['Your call.','The trial ended at 05:37. The owner could try the branch and revisit six decisions. One question remained.','Should hosts enter bookings taken by phone?','Morning Report · Trial','213 tests passed','6 decisions logged · 0 merges overnight','Branch ready for review','Try again']
+ ['Your call.','The trial ended at 05:37. The owner could try the branch and revisit six decisions. One of the open questions was about phone bookings.','Should hosts enter bookings taken by phone?','Morning Report · Trial','213 tests passed','6 decisions logged · 0 merges overnight','PHONE-1 · Waiting for you','Allow phone bookings']
 ];
 const el = id => document.getElementById(id);
+// The trial ends at PHONE-1. The visitor's decision previews a possible follow-up.
+const outcomes = [
+ ['Keep it simple.','Online bookings stay as they are. Phone entry stays out of the next build.','Go back to compare the other choice.','Example · Decision Log','PHONE-1 · Online only','Next check · Confirm that no phone entry form appears.','Scope unchanged · No merge','Start again'],
+ ['Plan the next mock.','A host takes a call while a guest books the last table online. Who gets the table?','This new question comes before any code.','Example · Decision Log','PHONE-1 · Phone entry','Next mock · Show the host what happens if the last table is already gone.','Mock requested · No merge','Start again']
+];
 let index=0;
+const question=steps.length-1;
+let answer=0;
 function show(n){
- index=Math.max(0,n%steps.length);
- const row=steps[index];
+ index=Math.max(0,n%(steps.length+1));
+ const row=index===steps.length ? outcomes[answer] : steps[index];
+ el('later').hidden=index!==question;
  ['title','copy','hint','label','name','details','state','next'].forEach((key,i)=>el(key).textContent=row[i]);
- el('count').textContent='Step '+(index+1)+' / '+steps.length;
+ el('count').textContent='Step '+(index+1)+' / '+(steps.length+1);
  document.querySelector('progress').value=index+1;
  el('state').classList.toggle('open',index===1||index===3);
  el('back').disabled=index===0;
 }
-el('next').onclick=()=>show(index+1);
+el('next').onclick=()=>{
+ if(index===question) answer=1;
+ show(index+1);
+};
+el('later').onclick=()=>{
+ if(index!==question) return;
+ answer=0;
+ show(index+1);
+ el('next').focus();
+};
 el('back').onclick=()=>show(index-1);
 el('reset').onclick=()=>show(0);
 show(0);

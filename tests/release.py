@@ -46,6 +46,23 @@ for heading in ["Shift Plan", "Decision Log", "Morning Report"]:
         assert heading in read(f)
 for f in ["agents/ops.md", "skills/brief/SKILL.md"]:
     assert "Night Shift" in read(f)
+# Check the overnight example against its published limits, including midnight.
+log = read("examples/decision-log.md")
+total, concurrent = map(int, re.search(r"at most (\d+) agents in all, (\d+) at once", log).groups())
+rows = re.findall(r"^\| (\d\d:\d\d) \| (\d\d:\d\d) \|", log, re.M)
+assert len(rows) == int(re.search(r"(\d+) starts", log)[1]) <= total
+def minutes(clock):
+    h, m = map(int, clock.split(":"))
+    assert 0 <= h < 24 and 0 <= m < 60
+    return h * 60 + m
+start = minutes(re.search(r"\*\*Started\*\* .*? at (\d\d:\d\d) UTC", log)[1])
+def elapsed(clock):
+    return (minutes(clock) - start) % 1440
+end = elapsed(re.search(r"\*\*Ended\*\* .*? at (\d\d:\d\d) UTC", log)[1])
+cutoff = elapsed(re.search(r"\*\*End:\*\* .*? at (\d\d:\d\d) UTC", log)[1])
+jobs = [(elapsed(a), elapsed(b)) for a, b in rows]
+assert all(0 <= a < b <= end and a < cutoff for a, b in jobs)
+assert max(sum(a <= t < b for a, b in jobs) for t, _ in jobs) <= concurrent
 print(f"Verified {len(skills)} skills, {len(agents)} agents, metadata, assets, links and Night Shift wording.")
 with tempfile.TemporaryDirectory() as tmp:
     project = Path(tmp)/"project"

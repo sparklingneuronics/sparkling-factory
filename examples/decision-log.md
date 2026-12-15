@@ -4,22 +4,44 @@
 
 ## Shift Plan
 
-**The owner:** "off to bed. build the checkout like in the mock, I'll look tomorrow"
+**Started** 4 March 2027 at 22:40 UTC.
+
+**The owner:** "off to bed. build the checkout like in the mock and fix the receipt date. I'll look tomorrow"
 
 **Goes on:** build CHK-2 (the checkout on one page, variant 1 of the mock, all paths from A1 to C2), with the payment service's test mode · the receipt that shows the wrong day, reported on Monday: find out why, and fix it
-**Waits for the owner:** merges and pushes · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
-**Limit:** at most 10 agents in all, 2 at once, models up to Opus xhigh
-**End:** 07:00, or when nothing on the list can go on
 
-**Ended** 03:10, nothing left that could go on. 8 agents, about four and a half hours.
+**Waits for the owner:** merges and pushes · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
+
+**Limit:** at most 10 agents in all, 2 at once, models up to Opus xhigh
+
+**End:** 5 March 2027 at 07:00 UTC, or when nothing on the list can go on
+
+<details>
+<summary>Agent ledger · 8 starts, 2 at once at most</summary>
+
+| Start UTC | Finish UTC | Job | Branch | Result |
+|---|---|---|---|---|
+| 22:40 | 00:30 | Checkout builder | one-page | 38 checks passed |
+| 00:35 | 00:49 | Walker | one-page | B1 lost the postcode after a decline |
+| 00:35 | 00:52 | Blind reviewer | one-page | B2 offered a second payment after reload |
+| 00:55 | 01:20 | Checkout builder | one-page | Both faults fixed |
+| 01:21 | 01:38 | Fresh walker | one-page | A1 to C2 passed on phone and desktop |
+| 01:21 | 01:39 | Fresh blind reviewer | one-page | No further findings |
+| 02:00 | 02:25 | Debug | receipt-day | Reproduced the wrong date on a late order |
+| 02:30 | 03:10 | Receipt builder | receipt-day | Regression test passed for a 23:30 order |
+
+</details>
+
+**Ended** 5 March 2027 at 03:10 UTC, nothing left that could go on. 8 agents, about four and a half hours.
 
 ## Morning Report
 
 1. **Ready to look at:** the checkout, branch `one-page`. Put two mugs in the cart, tap "Checkout" and pay with the test card that gets declined: path B1 of the mock.
 2. **Ready too:** the receipt, branch `receipt-day`. You only see it on an order made after 23:00.
-3. **Decided for you:** CHK-4 is the one I'm least sure of.
-4. **Not done:** orders whose payment is never confirmed. See CHK-5.
-5. **First question:** CHK-5.
+3. **Checks:** 38 initial checks passed. Fresh reviewers verified the B1 and B2 fixes. The receipt regression test passed. No separate receipt walkthrough ran.
+4. **Decided for you:** Review CHK-4 first, then CHK-3.
+5. **Not done:** orders whose payment is never confirmed. See CHK-5.
+6. **First question:** CHK-5. What should happen if the payment service never confirms an order?
 
 ## Decision Log
 
@@ -50,12 +72,3 @@
 **Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.
 **Cause, with evidence.** The server works in another time zone, where it's already the next day, and the receipt takes its date from there.
 **Done.** One line changed, and one test that fails without it. No question for you, apart from the merge.
-
-## What happened
-
-- 22:40 Builder for the checkout started (Opus, xhigh, because it's about money). Done at 00:30, 38 checks passed.
-- 00:35 The walker walked A1 to C2 on a phone and on a desktop, and the blind reviewer read the branch. **Back to the builder, twice:** after a declined card the postcode was empty again (B1), and a reload during "Checking your payment" brought the pay button back (B2).
-- 01:20 Both fixed. A fresh walker and a fresh blind reviewer found nothing more.
-- 01:40 The branch is ready: 7 files, all in the checkout, as expected. **Its merge waits for you.**
-- 02:00 `debug`, then a small builder for RCP-1, whose test makes an order at 23:30. A small fix, so no walker. Ready, and waits as well.
-- 03:10 Both jobs are ready, and CHK-5 waits for you. Ended.

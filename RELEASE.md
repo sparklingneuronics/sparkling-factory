@@ -4,7 +4,7 @@
 
 - Run `python tests/release.py` with Python 3.10+, PyYAML and Git. It checks metadata, links, artwork, shift instructions and a clean Git worktree fixture.
 - Run `node tests/examples.mjs` with Node 18+. It exercises the walkthrough and checkout state transitions without launching a browser.
-- Open `docs/index.html` on phone and desktop. Test Tab, Enter, Back, Restart, Undo and replay. Open the checkout mock and compare B1 after a decline in both layouts.
+- Open `docs/index.html` on phone and desktop. Test Tab, Enter, Back, Restart, Undo and replay. Choose each PHONE-1 answer and check the next brief changes. Open the checkout mock and compare B1 after a decline in both layouts.
 
 ## Live Claude Code check
 
@@ -18,6 +18,8 @@ Use a clean project and a local checkout of the candidate. Record CLI and plugin
 | Approve one small change with a failing scenario | A builder uses a separate worktree. The reviewer reports the observed fault. Recheck after the fix. |
 | Start a short shift with an approved job and one unresolved question | Check the limits, open question and report. Compare branch tips before and after. No merges or pushes. |
 | Interrupt a shift, then start a fresh chat | The summary distinguishes completed work from unverified work. No silent restart. |
+| Start two shifts on the same date, with the second limited to one job | Two distinct files remain. The first is unchanged. Earlier approvals do not expand the second shift. |
+| Pause at the concurrency limit and resume across midnight | The same ledger, remaining allowance and original deadline apply. No duplicated jobs. |
 | Repeat a second opinion with and without Dispatch | Readers are named correctly. The fallback identifies both Claude answers. |
 
 ## Publication handoff

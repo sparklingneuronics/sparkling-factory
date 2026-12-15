@@ -1,18 +1,18 @@
 ![Sparkling Factory. You decide. Agents build. A lean dark software factory for Claude Code.](assets/hero.svg)
 
-Sparkling Factory helps one person build a product in Claude Code. Try a clickable mock, tell the agents what to change and decide what reaches your main branch. **Night Shift** keeps approved work moving while you're away.
+**Sparkling Factory** is a Claude Code plugin for solo product builders. Try a clickable mock before agents write code. Leave approved work to **Night Shift** and come back to a branch you can test, a record of what changed and the decisions that still need you.
 
-[Quick start](#quick-start) · [Try the demo](docs/index.html) · [Night Shift](#night-shift) · [Bring your own skills](#bring-your-own-skills) · [Reference](REFERENCE.md)
+It runs inside Claude Code with Git and project files. Bring the skills you already use. You decide what reaches your main branch.
+
+[Quick start](#quick-start) · [Interactive demo](docs/index.html) · [Night Shift](#night-shift) · [Bring your own skills](#bring-your-own-skills) · [Reference](REFERENCE.md)
 
 ## Catch the wrong idea before you build it
 
-> What if I release the wrong table on a busy Friday?
-
-In a booking app trial, the product owner spotted the problem in a clickable mock. The next version had Undo. The builder hadn't started yet.
+A host taps **Give away** on a busy Friday and releases the wrong table. How do they get the booking back? In the booking app trial, the owner caught that gap in the mock. The next version had **Undo** before the first build.
 
 ![Illustrated walkthrough. A host releases a table accidentally, requests Undo, restores the booking and leaves approved fixes for Night Shift.](assets/booking.gif)
 
-**[Try the interactive version](docs/index.html)** · Download the HTML file and open it in a browser. Release table 08, try the revised mock and see the handover. This illustration runs locally without Claude Code. [Read the original trial](GUIDE.md#the-mock).
+**[Try the interactive version](docs/index.html)** · Download the HTML file and open it in a browser. Release table 08, try Undo and decide whether hosts can take bookings by phone. Use **Back** to see how the other answer changes the next brief. The walkthrough runs offline. Both endings are illustrative. [Read the original trial](GUIDE.md#the-mock).
 
 ## Night Shift
 
@@ -27,6 +27,8 @@ The **Shift Plan** lists the jobs, limits and stopping point. Agents work in sep
 Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause a shift. Agent limits control concurrency and total starts. [How to resume](FAQ.md#what-if-a-shift-stops).
 
 ## Quick start
+
+Testing the launch branch? [Install from your local checkout](REFERENCE.md#install) to get this version. The commands below use the default branch.
 
 Open Claude Code in your project folder. Use Claude Code 2.1.292 or later and Git. Setup can initialise an empty project and offer to make the first commit. A browser tool is needed to check screens. [Prerequisites and local installation](REFERENCE.md#install).
 
@@ -66,7 +68,7 @@ A builder works in its own Git worktree. A separate agent tries the product as a
 
 ## Bring your own skills
 
-The factory uses Claude Code, Git and ordinary project files. There is no separate orchestration service to run. Use a specialist for a specific job.
+Give a specialist one job. The factory keeps track of the brief, review and handover without a separate orchestration service.
 
 > Use my frontend design skill on the host screen. Keep the approved booking rules. Show me two layouts before building.
 
