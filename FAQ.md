@@ -4,7 +4,7 @@
 
 ## Can I try it without installing anything?
 
-Download [the booking walkthrough](docs/index.html) and open it locally. Try releasing table 08 twice. The revised mock lets you restore the original reservation. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
+Open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file**, then open the downloaded HTML in a browser. Try releasing table 08 twice. The revised mock lets you restore the original reservation. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
 
 ## Is this right for a small fix?
 

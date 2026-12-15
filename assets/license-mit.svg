@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="28" viewBox="0 0 62 28" role="img" aria-labelledby="title"><title id="title">MIT</title>
+<defs><radialGradient id="sky" cx="90%" cy="85%" r="85%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient></defs>
+<rect width="62" height="28" rx="20" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="31.0" y="19" font-size="13" fill="#b9c9e6" font-weight="700" text-anchor="middle">MIT</text>
+</g></svg>

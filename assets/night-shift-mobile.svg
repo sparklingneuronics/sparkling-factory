@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="438" viewBox="0 0 640 438" role="img" aria-labelledby="title"><title id="title">Night Shift Morning Report from the booking trial. 213 tests, six decisions, no merges.</title>
+<defs><radialGradient id="sky" cx="90%" cy="85%" r="85%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient></defs>
+<rect width="640" height="438" rx="20" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="32" y="54" font-size="36" fill="#f7faff" font-weight="700" text-anchor="start">Morning Report</text>
+<text x="32" y="92" font-size="23" fill="#b9c9e6" font-weight="400" text-anchor="start">BOOKING TRIAL  /  05:37</text>
+<text x="32" y="183" font-size="66" fill="#54f5ec" font-weight="700" text-anchor="start">213</text>
+<text x="32" y="218" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">tests</text>
+<text x="32" y="249" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">passed</text>
+<text x="244" y="183" font-size="66" fill="#54f5ec" font-weight="700" text-anchor="start">6</text>
+<text x="244" y="218" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">decisions</text>
+<text x="244" y="249" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">logged</text>
+<text x="441" y="183" font-size="66" fill="#54f5ec" font-weight="700" text-anchor="start">0</text>
+<text x="441" y="218" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">merges</text>
+<text x="441" y="249" font-size="26" fill="#b9c9e6" font-weight="400" text-anchor="start">overnight</text>
+<rect x="22" y="282" width="596" height="132" rx="14" fill="#142344" stroke="#39527b"/>
+<text x="42" y="317" font-size="22" fill="#ffcf80" font-weight="700" text-anchor="start">PHONE-1</text>
+<text x="42" y="356" font-size="28" fill="#f7faff" font-weight="700" text-anchor="start">Can the host enter bookings</text>
+<text x="42" y="391" font-size="28" fill="#f7faff" font-weight="700" text-anchor="start">taken over the phone?</text>
+</g></svg>
