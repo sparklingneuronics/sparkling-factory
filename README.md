@@ -1,10 +1,6 @@
-# Sparkling Factory
-
 ![Sparkling Factory — You decide, agents build. Talk when you want. Let it work when you don't.](assets/hero.svg)
 
-A Claude Code plugin for one person building a product. Talk in your own words. Claude challenges ideas, asks one question at a time, shows you clickable mocks, and sends agents to build and check the work.
-
-When you leave, the factory can keep working on agreed features, make reversible decisions on your behalf and record why. When you return, you try the software and review the decisions. Merges into your main branch wait for your yes.
+A chat-first software factory for one person building a product. Discuss ideas, try clickable mocks, and let agents build and independently check the work. When you leave, they continue agreed work, make reversible decisions and record why. You retain the final say on merges into your main branch.
 
 **No workflows to memorize. No agents to manage. No extra orchestration service.**
 
@@ -37,9 +33,11 @@ Then:
 
 You need Claude Code 2.1.292 or later, Git and a first commit (setup can make it). For screen-based apps, install a browser tool for the walker. An empty folder works too. [Full prerequisites, optional Codex and permissions](REFERENCE.md#install).
 
-## One conversation. Two ways to work.
+## One conversation. An entire software team.
 
-![Together: discuss, decide, mock and try. Away: continue agreed work, make reversible decisions, build, review, repair and log reasons. Both lead to working software and your final say.](assets/two-modes.svg)
+![The owner talks to a main chat, which coordinates build, mock, review, debug and ops work.](assets/two-modes.svg)
+
+**Together:** discuss ideas, decide what matters, tap through a mock and give feedback. **While you're away:** the same team builds, reviews, repairs and logs its delegated decisions.
 
 ## Try it before it exists
 
@@ -51,13 +49,13 @@ Say “mock it” and tap through the proposed flow before agents write applicat
 
 Say “I'm going to sleep, go on” or “dark mode”. The factory continues only work you've approved or named. It makes reversible decisions within the agreed limits, checks the work and records decisions, alternatives and reasons. Merges, money, irreversible changes and questions of taste wait.
 
-![Illustrative decision log: two reversible checkout decisions are recorded with reasons; the unresolved money decision waits for the owner.](assets/decision-log.svg)
+![Booking app trial: 213 passing tests and six delegated decisions logged; main-branch merge waits for the owner.](assets/night-shift.svg)
 
-[Read the complete illustrative night log](examples/decision-log.md). Keep Claude Code open and the computer awake; a permission prompt or usage limit can interrupt work.
+In the [booking app trial](GUIDE.md#a-night), the night produced Undo for arrivals, a departure action, upcoming evenings and safer host sign-in. The guide reports 213 passing tests and six decisions taken for the owner. [Read an illustrative decision log](examples/decision-log.md) to see how alternatives, reasons and open questions are recorded. Keep Claude Code open and the computer awake; a permission prompt or usage limit can interrupt work.
 
 ## Built with Sparkling Factory
 
-![Real mobile marketplace project: 496K production-code lines, 398K test-code lines, about 2,780 development runs and 17 peak concurrent agents.](assets/project-scale.svg)
+![Real mobile marketplace: 496K production code lines, 398K test code lines, about 2,780 development runs, 17 peak concurrent agents and 3,888 product and test files.](assets/project-scale.svg)
 
 These are project-reported figures from building a substantial application, not a benchmark against other agents. The simulation harness is excluded. [Read the case study and counting notes](showcase/README.md).
 
