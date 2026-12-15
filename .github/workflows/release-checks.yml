@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Record both paths in the simulated booking walkthrough
+      - name: Record the C3 and C2 paths in the booking prototype
         env:
           BOOKING_VIDEO_DIR: ${{ runner.temp }}/booking-video
         run: |

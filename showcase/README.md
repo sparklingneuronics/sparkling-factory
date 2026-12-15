@@ -26,7 +26,7 @@ flowchart TD
   T -->|Approved| M["Merge into main"]
 ```
 
-A brief assigns one owner to each file. Jobs can run together when their work is independent. A dependency changes the order. In the [public booking trial](../GUIDE.md#from-the-mock-to-a-build), the shared booking logic came first. Then the guest and host screens could progress together.
+A brief assigns one owner to each file. Jobs can run together when their work is independent. A dependency changes the order. In the [booking project](../GUIDE.md#from-the-mock-to-a-build), the shared booking logic came first. Then the guest and host screens could progress together.
 
 ## Product development
 
@@ -52,4 +52,4 @@ The marketplace was also tested with simulated personas across 123 test rounds, 
 
 The figures document sustained use on a sizeable codebase. They don’t establish how long another team would take. Start with one change in your own project and judge the result by what you can try, inspect and reproduce.
 
-[Follow an actual trial](../GUIDE.md) · [Pick a recipe](../examples/workflows/README.md) · [Read the principles](../WAY-OF-WORKING.md)
+[Follow the booking project](../GUIDE.md) · [Pick a recipe](../examples/workflows/README.md) · [Read the principles](../WAY-OF-WORKING.md)

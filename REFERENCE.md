@@ -56,7 +56,7 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | A wish, in your words | `decide` | What it understood, a challenge, then one coded question at a time ("BK-1"), logged in `decisions.md` |
 | "bk1 a", or "a" when one question is open; a "but" is fine | `decide` | Your answer logged in your words |
 | "ask both", "two minds", or a choice that's hard to undo | `second-opinion` with two independent readers | One note in `minds/`: where they agree, where they don't, who has the better evidence |
-| A path: "here's the brief: ~/Downloads/x.pdf, check it against what we have" | `second-opinion` | A copy in `sources/` (your original stays), read whole; conflicts come back as questions; nothing is built until you ask |
+| A path: "here's the brief: ~/briefs/x.pdf, check it against what we have" | `second-opinion` | A copy in `sources/` (your original stays), read whole; conflicts come back as questions; nothing is built until you ask |
 | "mock it", "show me how it would look", then "C2 looks wrong" | `mock` | One HTML file to tap, `mocks/<topic>/index.html`, on a phone and a desktop |
 | "build it" | `mock` part 5, then `brief` | A plan page in `plans/` and a go question; on your go, builders (Claude Code's general-purpose agent), each in its own worktree under `.claude/worktrees/`, with a model and effort for the job |
 | A wording, a style, a small fix | `brief` | A scoped correction with checks suited to the change |
@@ -90,7 +90,9 @@ flowchart TD
   G -->|Your explicit approval| M["Merge into main"]
 ```
 
-A small correction can skip the mock and use the builder’s own targeted checks. A question about a possible change gets an answer before anyone starts work. [Try the checkout mock](skills/mock/example.html) or [follow the booking trial](GUIDE.md#the-mock).
+A small correction can skip the mock and use the builder’s own targeted checks. A question about a possible change gets an answer before anyone starts work. [Follow the booking example](GUIDE.md#the-mock).
+
+<!-- pages [Try booking a table](https://sparklingneuronics.github.io/sparkling-factory/?path=A1) · [Try a checkout decline](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1) -->
 
 ### Bug fix
 

@@ -5,7 +5,7 @@
 | Check | Evidence to keep |
 |---|---|
 | [Repeatable tests](#repeatable-checks) | Passing file, worktree, demo and browser checks for the exact revision |
-| [Browser recording](#browser-recording) | A replay of the simulation, labelled as such |
+| [Browser recording](#browser-recording) | A recording of the original booking prototype |
 | [Live Claude Code check](#live-claude-code-check) | Observed behaviour, versions, skipped checks and unresolved issues |
 | [Publication handoff](#publication-handoff) | Approved release, correct install source and verified public links |
 
@@ -15,7 +15,7 @@
 
 ## Browser recording
 
-In [GitHub Actions](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=event%3Apush), open a successful **push** run and download **booking-walkthrough** from Artifacts. Each recording lasts about a minute and is retained for 14 days. It shows Chrome running the HTML simulation, including Undo, interactive review, optional Night Shift and both answers to PHONE-1.
+In [GitHub Actions](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=event%3Apush), open a successful **push** run. The **booking-walkthrough** artifact shows the host taking back a mistake in C3 and seating another party in C2. The recording uses the original clickable prototype with fictional guests. Artifacts expire after 14 days.
 
 To reproduce it with Google Chrome installed, run the following from the repository root in a Python virtual environment.
 
@@ -25,13 +25,13 @@ python -m playwright install ffmpeg
 BOOKING_VIDEO_DIR=./recording python tests/walkthrough.py
 ```
 
-Omit the environment variable to run the browser checks without recording. The README test renders local Markdown, opens the nested scenario and checks the responsive artwork at 320, 390 and 1280 pixels. Check the final rendering on GitHub too. Verify that the comparison and demo expand, the static map stays readable and reduced motion selects the still. Follow the links into the guide, recipes, reference and FAQ.
+Omit the environment variable to run the browser checks without recording. The README test renders local Markdown, opens the nested scenario and checks the responsive artwork at 320, 390 and 1280 pixels. Check the final rendering on GitHub too. Verify that the comparison and both table 9 outcomes expand, the static map stays readable and reduced motion selects the still. Follow the links into the guide, recipes, reference and FAQ.
 
 ## Repeatable checks
 
 - Run `python tests/release.py` with Python 3.10+, PyYAML and Git. It checks metadata, links, artwork, shift instructions and a clean Git worktree fixture.
-- Run `node tests/examples.mjs` with Node 18+. It exercises the walkthrough and checkout state transitions without launching a browser.
-- Open `docs/index.html` on phone and desktop. Test Tab, Enter, Back, Restart, Undo and replay. Choose each PHONE-1 answer and check the next brief changes. Open the checkout mock and compare B1 after a decline in both layouts.
+- Run `node tests/examples.mjs` with Node 18+. It runs nine booking paths and six checkout paths in both layouts.
+- Run the browser checks above. Confirm C3 restores the original time and table, C2 removes Undo after seating Priya, and B1 in checkout recovers from a decline.
 
 ## Live Claude Code check
 
@@ -51,13 +51,31 @@ Use a clean project and a local checkout of the candidate. Record CLI and plugin
 
 ## Capture a live run
 
-Use an authenticated Claude Code session with a disposable project and fictional data. Keep the actual request, the mock before and after Undo, a builder branch, the independent check and the final handover in view. Include the open product question and the unmerged Git state. Hide credentials and personal information. If waiting time is cut, say so. Keep the simulation clearly labelled alongside the recording.
+Use an authenticated Claude Code session with a disposable project and fictional data. Keep the actual request, the mock before and after Undo, a builder branch, the independent check and the final handover in view. Include the open product question and the unmerged Git state. Hide credentials and personal information. If waiting time is cut, say so. Label any footage of the prototype separately from footage of the running application.
 
 ## Publication handoff
 
-For the stable release, set the final version in the plugin manifest. Switch the preview installation, status badge, reference and demo footer to the default branch. Confirm the instructions match a fresh install and preserve the original release candidate for comparison.
+For the stable release, set the final version in the plugin manifest. Switch the preview installation, status badge and reference to the default branch. Confirm the instructions match a fresh install and preserve the original release candidate for comparison.
 
-After review, merge the approved release and verify installation from the default branch. The demo is self-contained in `docs/index.html`. If publishing with GitHub Pages, select the approved branch and its `/docs` directory. Verify the resulting URL before replacing the download link. Use [the social preview](assets/social-preview.png) for repository settings.
+After review, merge the approved release and verify installation from the default branch. Confirm the [booking repository](https://github.com/sparklingneuronics/sparkling-factory-booking-example) and its linked records are accessible to the intended audience. Use [the social preview](assets/social-preview.png) for repository settings.
+
+### GitHub Pages at launch
+
+The factory repository contains both browser demos. The booking project is a separate Node and SQLite application. Only its static prototype belongs on Pages.
+
+| Pages file | Source |
+|---|---|
+| `docs/index.html` and `docs/spec.md` | [Original booking mock and spec at 0589803](https://github.com/sparklingneuronics/sparkling-factory-booking-example/tree/058980358c18550a8308c64900c02f47bae689f1/docs/factory/mocks/booking) |
+| `docs/checkout.html` | The factory’s `skills/mock/example.html` |
+| `docs/.nojekyll` and the two license notices | Serve the unchanged files with attribution |
+
+**Keep Pages disabled until publication is approved.** The README works on GitHub in the meantime. At launch, follow [GitHub’s publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+1. In the **sparkling-factory** repository, select **Settings → Pages → Deploy from a branch → main → /docs** after the release is on main. Save and wait for deployment.
+2. Run `python tools/activate_pages.py` from the release checkout. It compares both public pages with the local files, then reveals the prepared links in the README, guide, reference and FAQ. It makes no GitHub settings changes. If a custom domain is in use, update the base URL in the script and the staged links first.
+3. Review the diff. In a signed-out browser check the C3 and C2 links, both host layouts, checkout B1 and the booking project links. Commit and push the verified documentation changes.
+
+When refreshing the example, update the pinned source links, mock, spec, license and expected Git blob ID in `tests/release.py` together.
 
 Repository description — An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.
 

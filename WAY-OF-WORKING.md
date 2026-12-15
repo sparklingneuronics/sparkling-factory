@@ -96,4 +96,4 @@ These came from one person's habits. Change them freely in your `AGENTS.md`:
 - **Brief:** the written task an agent gets. It knows nothing else.
 - **Blast radius:** the list of files a merge would change, compared with what the job was supposed to touch.
 
-[See how a decision gets recorded](examples/decision-log.md#decision-log) · [Follow the trial](GUIDE.md) · [Adapt the setup](REFERENCE.md#what-lands-in-your-project)
+[See how a decision gets recorded](examples/decision-log.md#decision-log) · [Follow the booking project](GUIDE.md) · [Adapt the setup](REFERENCE.md#what-lands-in-your-project)

@@ -24,7 +24,9 @@ Start with **Claude Code and Git**. There’s no separate orchestration service 
 
 ## How it’s different
 
-In the [booking trial](GUIDE.md#from-the-mock-to-a-build), the tests passed. A separate review still caught **four problems**, including a lost allergy note after a connection dropped. The factory assigns that review when a new screen is ready, without waiting for you to ask.
+In the [restaurant booking project](https://github.com/sparklingneuronics/sparkling-factory-booking-example), the owner spotted a risk in a mock. What if a busy host gave away the wrong table? The team added **Undo**. Later, a reviewer tried the working app after another party took the table. Undo had disappeared, and the host couldn’t tell why.
+
+The [job journal](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/journal/night-days.md#the-last-two-repairs-from-the-try-out) records the fix. A [regression test](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/test/host-screens.test.ts#L232-L240) now checks the explanation. You can trace one product decision from a prototype to a check that protects it.
 
 <details>
 <summary><strong>Compare direct prompting with Sparkling Factory</strong></summary>
@@ -162,68 +164,37 @@ Keep Claude Code open and the computer awake. A permission prompt or usage limit
 
 ## Try the demo
 
-**Example project · Restaurant app.** In this simulation, try the host’s screen, ask for a change and see how your feedback becomes a test.
+**It’s 20:15. Daniel’s party of four is 15 minutes late.** You meant to hold table 9, but you tapped **Give away**. Can you get it back?
 
-Friday evening. Lina booked table 08 for four at 19:30. You meant to release the table next to hers.
-
-<details>
-<summary><strong>Release table 08</strong> · Try the mistake here on GitHub</summary>
-
-**Table 08 · Available**<br>
-Lina’s booking has vanished. The owner spots the missing Undo button while the app is still a prototype.
-
-<details>
-<summary><strong>Add Undo and try the same tap again</strong></summary>
-
-**Table 08 · Available**<br>
-This time you can bring the booking back.
-
-<details>
-<summary><strong>Undo release</strong></summary>
-
-**Restored · Lina · 4 guests · 19:30**<br>
-Now the builder knows what Undo must restore. A separate reviewer can reload the app and check all three details.
-
-**Your next decision** · Can hosts take bookings by phone?
-
-<details>
-<summary>Allow phone bookings</summary>
-
-**Next mock** · A guest books the last table online while the host takes a call. Show the host that the table is gone before they confirm it.
-
-</details>
-
-<details>
-<summary>Keep online bookings only</summary>
-
-**Next check** · Confirm the host can manage existing bookings without a phone entry form. No new screen to build.
-
-</details>
-
-</details>
-</details>
-</details>
-
-![Illustrated example of the host losing a booking, requesting Undo, restoring the reservation and leaving approved fixes for Night Shift.](assets/booking.gif)
-
-*Illustration based on the trial.* [Full interactive walkthrough](FAQ.md#can-i-try-it-without-installing-anything) · [Browser recording](RELEASE.md#browser-recording)
-
-<details>
-<summary><strong>The tests passed. Reviewers still found four problems in this app.</strong></summary>
+<!-- pages [Try the mistake in the booking mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [See the other outcome](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2) -->
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/review-mobile.svg">
-  <img src="assets/review.svg" alt="In the booking trial a dropped connection erased an allergy note, the app promised an occupied table, cancellations disappeared without notice and the host saw no one waiting while guests were overdue.">
+  <source media="(max-width: 640px)" srcset="assets/guide-undo-mobile.svg">
+  <img src="assets/guide-undo.svg" alt="In C2, Priya’s party takes table 9 and Undo disappears. In C3, Undo restores Daniel’s booking for four at 20:00.">
 </picture>
 
-[Read the original exchange](GUIDE.md#from-the-mock-to-a-build) · [See the morning report](GUIDE.md#night-shift)
+<details>
+<summary><strong>Undo immediately</strong> · C3</summary>
+
+**Table 9 is Daniel’s again.** The original time and party size are intact. He’s still 15 minutes late. At 20:18, he arrives and the host can mark him **Arrived**.
 
 </details>
+
+<details>
+<summary><strong>Seat Priya’s party first</strong> · C2</summary>
+
+**Priya keeps table 9.** Undo is gone. Daniel turns up at 20:34 and the host finds table 10 for him. Nobody has to move.
+
+</details>
+
+These are two of nine paths in the [original prototype spec](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/mocks/booking/spec.md#paths). The restaurant and guests are fictional. The [application, tests and decision history](https://github.com/sparklingneuronics/sparkling-factory-booking-example) are from the project built with Sparkling Factory.
+
+[Follow this decision through the factory](GUIDE.md) · [Read the Night Shift log](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/nights/2026-12-14.md) · [See what remains open](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/backlog.md)
 
 ## Built with Sparkling Factory
 
 - [Mobile marketplace](showcase/README.md) shows how one owner used the factory over a longer project. The owner reports the figures. The source and logs are private.
-- [Booking app trial](GUIDE.md) follows one project from the first conversation to an overnight handover.
+- [Restaurant booking app](https://github.com/sparklingneuronics/sparkling-factory-booking-example) includes the [design decisions](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md), [build plan](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/plans/booking.md), tests and [overnight handover](GUIDE.md#night-shift).
 
 ## Before you delegate
 

@@ -12,16 +12,11 @@
 
 ## Can I try it without installing anything?
 
-**On GitHub** · [Release table 08](README.md#try-the-demo), add Undo and try both answers about phone bookings.
+[Try the table 9 decision here on GitHub](README.md#try-the-demo). Choose whether to undo a mistake immediately or seat another party first. [The guide](GUIDE.md#the-mock) connects both outcomes to the owner’s decisions and the implementation.
 
-<details>
-<summary><strong>Try the full browser walkthrough or checkout mock</strong></summary>
+<!-- pages [Open the booking mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Open the checkout mock](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1) -->
 
-For the full simulation, open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file** and open the HTML locally. Try releasing table 08 twice. The revised mock lets you restore the original reservation.
-
-Choose **Build and review together** to stay in the conversation. Go back and choose **Preview Night Shift** to compare the handover. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
-
-</details>
+The booking prototype has nine paths and two host layouts. The separate checkout example has six paths and two layouts. Both use fictional data. The [full booking app](https://github.com/sparklingneuronics/sparkling-factory-booking-example#run-it) runs locally with Node and SQLite.
 
 ## Getting started
 

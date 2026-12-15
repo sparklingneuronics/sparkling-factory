@@ -1,241 +1,87 @@
-# From the first question to a working app
+# From a busy Friday to a tested booking rule
 
 [Home](README.md) · [Recipes](examples/workflows/README.md) · [Reference](REFERENCE.md) · [FAQ](FAQ.md)
 
-A guest books on a phone. The host manages tables on a laptop. **What happens when the host gives away the wrong table?** Follow one restaurant booking trial through the decisions, the mock and the checks that caught four faults.
+A host has a queue at the door. A party is late. **Who gets the table if the host taps the wrong button?** Follow that question from the first prototype to the tests for a working app.
 
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/guide-chat-mobile.svg">
-  <img src="assets/guide-chat.svg" alt="Booking trial. You ask for a mock on phone and laptop. Claude offers the guest and host views. You spot the risk of a mistaken tap.">
-</picture>
+This is a walkthrough of the [restaurant booking repository](https://github.com/sparklingneuronics/sparkling-factory-booking-example). Its restaurant and guests are fictional. The decisions, prototype, build notes and test cases below come from [one revision](https://github.com/sparklingneuronics/sparkling-factory-booking-example/tree/058980358c18550a8308c64900c02f47bae689f1).
 
-[Decide](#a-wish-becomes-questions) · [Mock](#the-mock) · [Build](#from-the-mock-to-a-build) · [Check](#what-the-reviewers-found) · [Try](#try-the-build) · [Merge](#the-merge) · [Night Shift](#night-shift)
-
-This is the shortened trial transcript. **You** and **Claude** are the conversation. The small lines underneath name the skills and agents working behind it. The illustrations reconstruct key moments. The local addresses and file paths belong to the trial.
-
-## Setup
-
-<details>
-<summary>Open the first conversation about the project, permissions and initial commit</summary>
-
-**You:** /sparkling-factory:setup
-
-**Claude:** Empty folder. Four questions, each with my guess. First: what is it, and who uses it?
-
-**You:** booking app for a restaurant. guests on a phone, the host on a laptop
-
-**Claude:** How is it started and checked? My guess: nothing yet, the first build fills it in.
-
-**You:** nothing yet
-
-**Claude:** What's off limits?
-
-**You:** other apps run on this mac, dont touch them. nothing leaves this computer, no texts no payments
-
-**Claude:** Where do you look at results? (a) Here on this Mac, the guest at phone size (recommended: nothing to set up) · (b) on your own phone too: then it needs an address the phone can open
-
-**You:** a
-
-**Claude:** Here's every file I'd add, nothing overwritten. Write them?
-
-**You:** yes
-
-**Claude:** No commit yet, and agents build from one. Make these files the first commit? (a) Yes (recommended) · (b) not now: decisions and mocks work, builds don't
-
-**You:** a
-
-<sub>`→ setup`</sub>
-
-**You:** /sparkling-factory:start
-
-**Claude:** Nothing built, nothing waiting for you. What's the first wish?
-
-<sub>`→ start`</sub>
-
-</details>
+[Decide](#a-wish-becomes-questions) · [Mock](#the-mock) · [Build](#from-the-mock-to-a-build) · [Try](#a-bug-from-a-phone) · [Review](#night-shift) · [Merge](#the-merge)
 
 ## A wish becomes questions
 
-**You:** guests book a table on their phone and the host sees the evenings tables on a laptop
+The guest books on a phone. The host manages the room on a laptop. The first hard question was what to do when someone was late.
 
-**Claude:** A booking page and a host page, no texts or e-mails. One question first:
+[Claude and Codex considered it separately](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/minds/2026-12-13-late-guests/joint.md). They agreed that automatically releasing a table could displace guests who were already sitting there. The host might simply have forgotten to mark them as arrived.
 
-> **BK-1: booked at once, or does the host say yes?** Friday, 5 pm: someone books for two, someone for ten.
-> (a) At once for small groups, bigger ones wait for the host (recommended: couples get an answer now, the host keeps the big tables) · (b) everything at once · (c) the host accepts each one
-
-<sub>`→ decide`</sub>
-
-**You:** bk1 a but 8 or more. we get 7s all the time
-
-**Claude:** Logged in your words. BK-2: (a) the app picks the table and the host can move it (recommended: "you're booked" must mean a real table) · (b) the app only counts seats
-
-**You:** a. can guests pick the table? people always ask for the window
-
-**Claude:** That's its own question. BK-3: (a) "by the window" or "anywhere", the window offered only when one is really free (recommended) · (b) a wish the host tries to keep · (c) tap a table on a floor plan
-
-**You:** a
-
-<sub>`→ decide`</sub>
-
-## A second opinion
-
-This trial used Dispatch and Codex. Without Dispatch, a fresh Claude agent can give a [second reading](COMPATIBILITY.md).
-
-**You:** what do we do when people are 15 min late? thats where we lose money on a friday. ask both
-
-**Claude:** They agree, apart: hold every table 15 minutes, and the app never gives a table away by itself, because the guests may be sitting there and "Arrived" forgotten. Only Claude thought of an "I'm running late" button; only Codex saw that how long a booking lasts must be settled first. Both are questions now; this one first.
-
-> **LATE-1:** (a) an "I'm running late" button, the host decides after 15 minutes (recommended) · (b) the host decides, no button · (c) the app gives the table away at 15 minutes
-
-<sub>`→ second-opinion: Claude and Codex, apart, then one note`</sub>
-
-**You:** a. fridays there are always people at the door
+The owner chose **LATE-1**. Warn the host at 10 minutes, hold the table for 15 minutes and let the host decide what happens next. [Read the owner’s decisions](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md).
 
 ## The mock
 
-**You:** ok mock it. phone and laptop
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/guide-chat-mobile.svg">
+  <img src="assets/guide-chat.svg" alt="The host needs a way to recover after tapping Give away. The owner approves Undo while the table is free.">
+</picture>
 
-**Claude:** No app yet, so no look to copy. A screenshot of something whose look you like?
+*Illustration of HOST-1 and UNDO-1.* The owner compared a timeline with a list beside a room plan and chose the list. While trying path C2, they spotted how easy it would be to give away a table by mistake.
 
-**You:** ~/Desktop/our-website.png
+The [original feedback](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#host-1-which-screen-does-the-host-work-on) led to a new path, C3. Instead of making the host confirm every tap, it lets them recover until somebody else takes the table. The owner accepted that rule in **UNDO-1**.
 
-**Claude:** One file, `docs/factory/mocks/booking/index.html`: the guest on a phone, the host on a laptop. Eight paths in a small window, each a short story. Open it in a browser and press Next.
-
-<sub>`→ mock`</sub>
-
-**You:** C2 - if i tap give away by mistake on a busy night im screwed
-
-**Claude:** True. "Give away" now has Undo, as path C3. Reload.
-
-<sub>`→ mock: the same file, changed`</sub>
+<!-- pages [Try C3 on the host’s screen](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Compare C2](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2) · [Switch to the timeline](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=1) -->
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/guide-undo-mobile.svg">
-  <img src="assets/guide-undo.svg" alt="Before, Give away removes the reservation. After the change, Undo restores the original time, guest and party size.">
+  <img src="assets/guide-undo.svg" alt="C2 seats Priya’s party at table 9. C3 restores Daniel’s original booking while the table is free.">
 </picture>
 
-[Try the illustrated Undo flow](README.md#try-the-demo)
+| Try a path | What to watch for |
+|---|---|
+| **C3** · Give away → Undo | Daniel keeps table 9, his 20:00 booking for four and the original lateness. |
+| **C2** · Give away → Seat at table 9 | Priya’s party has the table. Daniel can take table 10 later. |
+| **D2** · Move Maya | A warning appears before the host breaks a promise of a window seat. |
+
+[Try the two outcomes here on GitHub](README.md#try-the-demo) · [See all nine paths](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/mocks/booking/spec.md#paths)
 
 ## From the mock to a build
 
-**You:** looks safe. build it
+The [build plan](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/plans/booking.md) turns Undo into a rule the app has to enforce. Giving away a table marks the booking as released and keeps its details. Before restoring it, the app must check that the table is still free.
 
-**Claude:** The plan page found what the mock hides: there a table empties itself; in the app the host needs "They've left". There's no app yet, and what it's built with is hard to change later:
+The plan also separates the work. The shared booking rules and database come first. The guest and host screens can then be built in parallel. The [guest journal](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/journal/booking-guest.md) and [host journal](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/journal/booking-host.md) show what each builder handled.
 
-> **STACK-1: what's it built with?** (a) Node and TypeScript, few extras (recommended: little to install, easy for agents to test) · (b) something you already know: name it
-
-**You:** a
-
-**Claude:**
-
-> **GO-1: build it?** One builder lays the base alone, because two guests can tap the last table at once; then the guest's and the host's screens side by side. (a) Go (recommended) · (b) change the plan page first · (c) not now
-
-<sub>`→ mock part 5: the plan page · decide`</sub>
-
-**You:** a go. max 4 agents at once
-
-**Claude:** Started: the base, a bit over an hour. I'll say when there's something to open.
-
-<sub>`→ brief: a builder (a general-purpose agent) in its own worktree, then two side by side`</sub>
-
-## What the reviewers found
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/review-mobile.svg">
-  <img src="assets/review.svg" alt="Four problems survived passing tests. A lost allergy note, an occupied table, silent cancellations and guests left waiting.">
-</picture>
-
-**Claude:** Built, all tests green. Two checks found what the tests didn't. An allergy note is lost after a dropped connection, and "your table is kept" is said about a table others sit at. Cancellations vanish without a word, and the host page says "Nothing needs you now" while people wait for an overdue table. All four are being fixed.
-
-<sub>`→ blind-reviewer · walker · brief: the fixes`</sub>
-
-## Try the build
-
-**Claude:** Fixed. Open it: the guest at `localhost:8500`, the host at `/host`.
-
-> **Your turn** — In your project, open the addresses Claude supplies. Try the risky action on the working build. Reload and verify the booking still exists. Ask for changes if anything feels wrong.
-
-## The merge
-
-**You:** looked at it, like it. merge?
-
-**Claude:** Ready: both sides and the four fixes. Should ops prepare the merge? (a) Yes (recommended) · (b) I look again first
-
-**You:** a
-
-<sub>`→ ops prepares the merge`</sub>
-
-**Claude:**
-
-> **MRG-1: merge `feature/booking` into main?** Its tip, files and checks as ops found them: only the app and its tests, all green. (a) Merge (recommended) · (b) not yet · (c) back to the builder
-
-**You:** mrg1 a
-
-<sub>`→ ops merges; Claude Code asks you once more`</sub>
+**The prototype and the app differ in useful ways.** In the mock, tables empty themselves. In the working app, the host marks **They’ve left**. That prevents a new booking time from making an occupied table look empty.
 
 ## A bug from a phone
 
-**You:** my booking is gone!!
+The owner booked a table, closed the page and reopened the app. The booking was saved, but the only way back was its link.
 
-**Claude:** Probably still there. I only read, nothing changed: two bookings outside the sample evening, both saved. Which is yours?
+**BACK-1** changed the design. The same browser now remembers the link and shows the booking on the start page. Open a different browser and the link won’t be there. That distinction became part of the wording the guest sees.
 
-<sub>`→ debug`</sub>
-
-**You:** the 21:30 one. closed the page on my phone, opened the app again, nothing. guests do that all the time. fix it
-
-**Claude:** That's the gap: a guest who closes the page can't find the booking again. Nobody had walked "come back tomorrow". Fixing it.
-
-<sub>`→ brief: a fix in its own worktree`</sub>
-
-**You:** another one. picked saturday, it says somebody was faster. nobody was. now its stuck
-
-**Claude:** It was you: your own Friday 21:00 booking was still chosen when you went back, and the page blamed somebody else. Both faults seen happening, both fixed. Try it on your phone before their merge question, MRG-2.
-
-<sub>`→ debug, then a builder`</sub>
-
-<a id="a-night"></a>
+[Decision](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#back-1-does-a-guest-find-their-booking-again-after-closing-the-page) · [Implementation notes](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/journal/booking-again.md) · [Return-visit tests](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/test/booking-again.test.ts)
 
 ## Night Shift
 
+The owner asked for fixes and a comparison with the mock. The shift had a 07:00 cutoff, a maximum of eight agents and at most two running at once. The merge stayed with the owner.
+
 <picture>
   <source media="(max-width: 640px)" srcset="assets/night-shift-mobile.svg">
-  <img src="assets/night-shift.svg" alt="Example timeline above the booking trial report. At 05:37 the owner had 213 passing tests, six logged decisions, no merges overnight and a question about phone bookings.">
+  <img src="assets/night-shift.svg" alt="On 14 December the shift started work at 01:21, paused during a usage limit and finished at 05:37. The handover recorded 213 passing tests, six decisions and no overnight merge.">
 </picture>
 
-The timeline illustrates how a shift can unfold. The report below it summarises this trial.
+A code reviewer caught a case where undoing **Arrived** after the scheduled end could free a table while guests still sat there. The walker found a different problem. Once someone else had the table, the host couldn’t see why Undo was gone. The fix added an explanation to the open booking.
 
-Keep the computer awake and Claude Code open. This trial used the earlier phrase “dark mode”, which still works. You can now say “start the night shift”.
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/review-mobile.svg">
+  <img src="assets/review.svg" alt="The shift added a backup before data upgrades, kept occupied tables reserved, stopped notices covering the day selector and explained when Undo expired.">
+</picture>
 
-**You:** going to sleep. dark mode for the booking
+[Read the last two fixes](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/journal/night-days.md#the-last-two-repairs-from-the-try-out) · [Inspect the test for the explanation](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/test/host-screens.test.ts#L232-L240)
 
-**Claude:** On until 07:00. Goes on: the open faults, the reviewers' leftovers, the mock against the app. Waits for you: merges, anything that can't be undone, questions of taste. At most 8 agents, 2 at once. Two are working already.
+The [shift log](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/nights/2026-12-14.md) records a usage interruption and six decisions. One extended Undo to **Arrived**, **They’ve left** and **No**. Another made the next seven days visible to the host without allowing edits. At 05:37 the eighth agent had finished. The shift stopped without merging.
 
-<sub>`→ night-shift · Shift Plan`</sub>
+## The merge
 
-**You:** resume
+**213 tests passed on the candidate branch.** The last repairs had only been checked by their builder. A real iPhone and Safari still needed testing. With those limits recorded in [MRG-5](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#mrg-5-merge-the-nights-work-into-main), the owner approved the merge and ran it by hand.
 
-**Claude:** Going on where the usage limit stopped it.
+One question remained for the owner. If a guest calls, should the host be able to enter or cancel a booking for them? **PHONE-1** is listed in the [project backlog](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/backlog.md#waits-for-the-owner), alongside the work needed before real guests could use the app.
 
-<sub>`→ after a usage limit Claude Code usually goes on by itself; "resume" is for when it didn't`</sub>
-
-**Claude:** The night ended at 05:37, nothing merged. One branch, `night-days`: Undo for "Arrived", "They've left", the coming evenings, a host sign-in strangers can't lock. 213 tests pass. Six decisions taken in your place, each in the log with its reason, each can be taken back. For you: MRG-3, which also holds MRG-2's two fixes, and PHONE-1: may the host enter bookings taken on the phone?
-
-<sub>`→ night-shift · Morning Report and Decision Log · ops shows the branch running`</sub>
-
-**You:** Mrg-3 a
-
-<sub>`→ ops merges`</sub>
-
-## A file from outside
-
-**You:** phone bookings, my notes from the restaurant: ~/Downloads/phone-bookings.pdf. check it against what we have
-
-**Claude:** Copied unchanged to `docs/factory/sources/2026-12-14-phone-bookings.pdf`; your original stays where it is. Read it whole: it answers PHONE-1 and touches BK-1. Ask both? (a) Yes (recommended: it changes a decision) · (b) I go through it alone
-
-<sub>`→ second-opinion: a document from outside`</sub>
-
-The same goes for a brief, a spec or your own ideas: give the path. A file you've put into `docs/factory/sources/` yourself is used there.
-
-## What you can say
-
-Find the skill behind each request in the [reference table](REFERENCE.md#what-you-say-and-what-runs). For another project, [choose a recipe](examples/workflows/README.md) or [start your own conversation](README.md#quick-start).
+[Inspect the example project](https://github.com/sparklingneuronics/sparkling-factory-booking-example) · [Try the factory in your project](README.md#quick-start) · [Choose a workflow](examples/workflows/README.md)

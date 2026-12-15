@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img" aria-labelledby="title">
-<title id="title">Night Shift · Illustrative schedule and the booking trial report</title>
+<title id="title">Night Shift · Booking project, 14 December 2026</title>
 <defs>
 <radialGradient id="sky" cx="98%" cy="80%" r="94%"><stop stop-color="#20386e"/><stop offset="1" stop-color="#080f28"/></radialGradient>
 <linearGradient id="dawn"><stop stop-color="#3e6493"/><stop offset=".5" stop-color="#54f5ec"/><stop offset="1" stop-color="#ffcf80"/></linearGradient>
 </defs>
 <rect width="960" height="532" rx="22" fill="url(#sky)"/>
 <g font-family="Arial, Liberation Sans, sans-serif">
-<text x="32" y="46" font-size="18" fill="#becfec" font-weight="700" text-anchor="start" letter-spacing="2">EXAMPLE SHIFT</text>
+<text x="32" y="46" font-size="18" fill="#becfec" font-weight="700" text-anchor="start" letter-spacing="2">14 DEC 2026</text>
 <circle cx="296" cy="27" r="1.6" fill="#7190c9"/>
 <circle cx="371" cy="41" r="1.6" fill="#7190c9"/>
 <circle cx="483" cy="22" r="1.6" fill="#7190c9"/>
@@ -22,23 +22,23 @@
 <path d="M104 94H854" fill="none" stroke="url(#dawn)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="104" cy="94" r="28" fill="#080f28"/>
 <path d="M108 74a20 20 0 1 0 16 31a21 21 0 0 1 -16 -31" fill="#ffcf80"/>
-<text x="104" y="150" font-size="27" fill="#ffcf80" font-weight="700" text-anchor="middle" letter-spacing="0">22:30</text>
-<text x="104" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">You approve</text>
+<text x="104" y="150" font-size="27" fill="#ffcf80" font-weight="700" text-anchor="middle" letter-spacing="0">01:21</text>
+<text x="104" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Work starts</text>
 <circle cx="292" cy="94" r="14" fill="#080f28"/>
 <circle cx="292" cy="94" r="11" fill="#54f5ec"/>
 <circle cx="292" cy="94" r="6" fill="#080f28"/>
-<text x="292" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">23:15</text>
-<text x="292" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Agents build</text>
+<text x="292" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">02:25</text>
+<text x="292" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Review starts</text>
 <circle cx="480" cy="94" r="14" fill="#080f28"/>
 <circle cx="480" cy="94" r="11" fill="#54f5ec"/>
 <circle cx="480" cy="94" r="6" fill="#080f28"/>
-<text x="480" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">01:40</text>
-<text x="480" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Fault found</text>
+<text x="480" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">02:32</text>
+<text x="480" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Two faults</text>
 <circle cx="668" cy="94" r="14" fill="#080f28"/>
 <circle cx="668" cy="94" r="11" fill="#54f5ec"/>
 <circle cx="668" cy="94" r="6" fill="#080f28"/>
-<text x="668" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">03:20</text>
-<text x="668" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Fix checked</text>
+<text x="668" y="150" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="middle" letter-spacing="0">05:36</text>
+<text x="668" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Last fixes</text>
 <circle cx="856" cy="94" r="28" fill="#080f28"/>
 <circle cx="856" cy="94" r="13" fill="#ffcf80"/>
 <circle cx="878.0" cy="94.0" r="2.4" fill="#ffcf80"/>
@@ -50,10 +50,10 @@
 <circle cx="856.0" cy="72.0" r="2.4" fill="#ffcf80"/>
 <circle cx="871.6" cy="78.4" r="2.4" fill="#ffcf80"/>
 <text x="856" y="150" font-size="27" fill="#ffcf80" font-weight="700" text-anchor="middle" letter-spacing="0">05:37</text>
-<text x="856" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Report ready</text>
+<text x="856" y="184" font-size="22" fill="#f7faff" font-weight="400" text-anchor="middle" letter-spacing="0">Shift ends</text>
 <path d="M32 219H928" fill="none" stroke="#456492" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="275" font-size="34" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Morning Report</text>
-<text x="928" y="273" font-size="18" fill="#becfec" font-weight="700" text-anchor="end" letter-spacing="1">BOOKING TRIAL</text>
+<text x="928" y="273" font-size="18" fill="#becfec" font-weight="700" text-anchor="end" letter-spacing="1">BOOKING APP</text>
 <text x="32" y="360" font-size="57" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">213</text>
 <text x="32" y="395" font-size="23" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">tests passed</text>
 <text x="334" y="360" font-size="57" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">6</text>

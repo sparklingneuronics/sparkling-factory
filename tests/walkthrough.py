@@ -36,28 +36,49 @@ def check_readme(browser, width):
             changed = hero.screenshot(animations="allow") != before
             assert changed == (mode == "no-preference"), (width, mode)
         print(f"{width}px hero motion and reduced-motion still passed")
-    for label in ["Release table 08", "Add Undo", "Undo release", "Allow phone bookings",
-                  "Keep online bookings only"]:
+    for label, result in [("Undo immediately", "Table 9 is Daniel’s again."),
+                          ("Seat Priya’s party first", "Priya keeps table 9.")]:
         page.locator("summary").filter(has_text=label).click(timeout=3000)
-    for phrase in ["Restored · Lina", "Next mock", "Next check"]:
-        assert page.get_by_text(phrase, exact=False).first.is_visible(), phrase
+        assert page.get_by_text(result, exact=True).is_visible()
     page.close()
-    print(f"{width}px README artwork, nested demo and both follow-up briefs passed")
+    print(f"{width}px README artwork and both table 9 outcomes passed")
+
+
+def walk(page, path, pause=0):
+    page.goto(f"{url}?path={path}&v=2")
+    assert page.locator("#path").inner_text().startswith(path + " ·")
+    steps = 4 if path == "C3" else 7
+    for i in range(steps):
+        assert page.locator("#count").inner_text() == f"Step {i+1} of {steps+1}"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if (path, i) in {("C3", 1), ("C2", 2)}:
+            assert page.locator('[data-do="undo:daniel"]').count() > 0
+        if (path, i) == ("C2", 3):
+            assert not page.locator('[data-do="undo:daniel"]').count()
+            assert "Undo" in page.locator("#words").inner_text()
+        if (path, i) == ("C3", 2):
+            assert "again" in page.locator("#words").inner_text()
+        control = page.locator("#next")
+        if pause:
+            control.hover()
+            page.wait_for_timeout(pause)
+            control.click()
+        elif path == "C3" and i < 2:
+            # Exercise the actual host buttons as well as the guided controls.
+            page.locator("#app .tap-here").press("Enter", timeout=3500)
+        else:
+            control.press("Enter")
+    end = page.locator("#words").inner_text()
+    assert "The end." in end and ("table 9" if path == "C3" else "Daniel still eats here") in end
+    if pause:
+        page.wait_for_timeout(pause)
 
 
 def record(browser, folder):
-    """Capture the real HTML walkthrough, including both simulated outcomes."""
     size = {"width": 1280, "height": 900}
     page = browser.new_page(viewport=size, record_video_dir=folder, record_video_size=size)
-    page.goto(url)
-    for button in ["next"] * 7 + ["back", "back", "back", "later", "next", "later"]:
-        control = page.locator("#" + button)
-        page.wait_for_timeout(1500 if button == "back" else 4800)
-        control.hover()
-        page.wait_for_timeout(650)
-        control.click()
-    assert "Online only" in page.locator("#name").inner_text()
-    page.wait_for_timeout(5000)
+    for path in ["C3", "C2"]:
+        walk(page, path, pause=3400)
     page.close()
     target = Path(folder).resolve() / "booking-walkthrough.webm"
     page.video.save_as(str(target))
@@ -74,43 +95,22 @@ def record(browser, folder):
 def check(browser, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
     errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(url)
-    page.keyboard.press("Tab")
-    assert page.locator("#next").evaluate("el => el === document.activeElement")
-    for step in range(1, 9):
-        assert page.locator("#count").text_content() == f"Step {step} / 8"
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, step)
-        if step == 4:
-            assert page.locator("#next").inner_text() == "Undo release"
-        if step == 5:
-            assert "Lina · 4 guests" in page.locator("#details").inner_text()
-        if step == 6:
-            assert page.locator("#name").inner_text() == "Undo after reload"
-        if step == 7:
-            assert page.locator("#later").is_visible()
-        if step < 8:
-            page.keyboard.press("Enter")
-    assert "Phone entry" in page.locator("#name").inner_text()
-    page.locator("#back").click()
-    page.locator("#later").click()
-    assert "Online only" in page.locator("#name").inner_text()
-    page.keyboard.press("Enter")
-    assert page.locator("#back").is_disabled()
-    for _ in range(4):
-        page.locator("#next").click()
-    page.locator("#later").click()
-    assert "Merges and pushes wait" in page.locator("#state").inner_text()
-    page.keyboard.press("Enter")
-    assert "0 merges" in page.locator("#details").inner_text()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator("#later").click()
-    assert "Online only" in page.locator("#name").inner_text()
-    page.locator("#reset").click()
-    assert page.locator("#state").inner_text() == "Reserved"
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    for path in ["C3", "C2"]:
+        walk(page, path)
+        page.locator("#prev").press("Enter")
+        assert "The end." not in page.locator("#words").inner_text()
+    page.goto(url + "?path=C2&step=2&v=2")
+    assert "Give away" in page.locator("#words").inner_text()
+    page.goto(url + "?path=C3&v=1")
+    assert "Daniel Okonkwo" in page.locator("#words").inner_text()
+    page.goto(url + "?path=A1")
+    assert page.locator("#path").inner_text().startswith("A1 ·")
+    page.goto((root / "docs/checkout.html").as_uri() + "?path=B1")
+    assert page.locator("#path").inner_text().startswith("B1 ·")
     assert not errors, errors
     page.close()
-    print(f"{width} × {height} passed both choices, keyboard navigation and replay")
+    print(f"{width} × {height} passed booking, keyboard navigation and checkout links")
 
 
 if __name__ == "__main__":

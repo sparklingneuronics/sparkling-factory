@@ -36,12 +36,12 @@ Ask me about overtime. Stop before implementation.
 
 ## Compare layouts before a build
 
-**Before you start** — Use an existing project with a screen for managing reservations. Add [Frontend Design](../../COMPATIBILITY.md#install-a-specialist) if available.
+**Before you start** — Use a reservation screen or the [booking project](https://github.com/sparklingneuronics/sparkling-factory-booking-example). Add [Frontend Design](../../COMPATIBILITY.md#install-a-specialist) if available.
 
 ```text
 Use my design skill to compare two layouts for the host screen.
 Keep the booking rules identical. Show me how to undo a mistaken
-release of table 08. Stop at the mock.
+release of table 9. Compare paths C2 and C3. Stop at the mock.
 ```
 
 **Expect** — Two variants using the same sample booking.
@@ -155,4 +155,4 @@ Leave implementation and new services on hold.
 
 **Approval** — Choose the design before introducing dependencies or services.
 
-[Contribute a workflow](../../CONTRIBUTING.md) · [See the trial transcript](../../GUIDE.md) · [Compare skill pairings](../../COMPATIBILITY.md)
+[Contribute a workflow](../../CONTRIBUTING.md) · [Follow the booking project](../../GUIDE.md) · [Compare skill pairings](../../COMPATIBILITY.md)

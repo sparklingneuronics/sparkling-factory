@@ -80,4 +80,4 @@
 **Cause, with evidence.** The server works in another time zone, where it's already the next day, and the receipt takes its date from there.
 **Done.** One line changed, and one test that fails without it. No question for you, apart from the merge.
 
-[Try a bounded shift](workflows/README.md#leave-one-job-for-night-shift) · [Read the real booking trial](../GUIDE.md#night-shift)
+[Try a bounded shift](workflows/README.md#leave-one-job-for-night-shift) · [Inspect a recorded shift](../GUIDE.md#night-shift)

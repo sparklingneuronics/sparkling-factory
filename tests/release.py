@@ -1,6 +1,9 @@
 """Static checks and a disposable Git fixture. Run with Python 3.10+ and PyYAML."""
+import hashlib
 import json
 from html.parser import HTMLParser
+from io import BytesIO
+import runpy
 import re
 import subprocess
 import tempfile
@@ -24,7 +27,13 @@ for f in skills + agents:
     assert isinstance(meta["description"], str) and meta["description"].strip(), f
 for f in root.glob("assets/*.svg"):
     ET.parse(f)
-assert (root/"assets/booking.gif").read_bytes().startswith(b"GIF8")
+# Pin the mock to the booking example revision cited in GUIDE.md.
+mock = (root / "docs/index.html").read_bytes()
+assert hashlib.sha1(b"blob %d\0" % len(mock) + mock).hexdigest() == "0ed01c03b402c853199e5f31d88d7e2e0f9e0e1c"
+assert read("docs/checkout.html") == read("skills/mock/example.html")
+for name in ["booking", "checkout"]:
+    assert "MIT License" in read(f"docs/{name}-LICENSE.txt")
+assert (root / "docs/.nojekyll").is_file()
 assert (root/"assets/social-preview.png").read_bytes().startswith(b"\x89PNG")
 
 # GitHub renders the pictures from local files, including separate phone artwork.
@@ -46,6 +55,8 @@ for f in root.rglob("*.md"):
     if any(p.startswith(".") for p in f.relative_to(root).parts):
         continue
     content = f.read_text(encoding="utf-8")
+    if f.name in {"README.md", "GUIDE.md", "REFERENCE.md", "FAQ.md"}:
+        assert not re.search(r'download raw file|download (?:the )?html|\]\((?:docs/index|skills/mock/example)\.html\)', content, re.I), f
     pictures = Pictures(f)
     pictures.feed(content)
     pictures.close()
@@ -104,3 +115,32 @@ print("Clean Git project and isolated branch fixture passed.")
 
 assert (root / plugin["icon"]).is_file()
 print("Verified plugin icon and picture sources and text alternatives throughout the documentation.")
+
+# Exercise the launch switch offline. Neither a stale site nor a failed check
+# may expose a link prematurely. A second successful run must be a no-op.
+pages = runpy.run_path(str(root / "tools/activate_pages.py"))
+with tempfile.TemporaryDirectory() as tmp:
+    preview = Path(tmp)
+    (preview / "docs").mkdir()
+    for filename in ["index.html", "checkout.html"]:
+        (preview / "docs" / filename).write_bytes(filename.encode())
+    for name in pages["PAGES"]:
+        (preview / name).write_text(read(name), encoding="utf-8")
+
+    def serve(url, timeout):
+        assert url.startswith(pages["SITE"])
+        return BytesIO((url.removeprefix(pages["SITE"]) or "index.html").encode())
+
+    try:
+        pages["activate"](preview, lambda url, timeout: BytesIO(b"index.html"))
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Mismatched checkout should prevent activation")
+    assert all((preview / n).read_text() == read(n) for n in pages["PAGES"])
+    pages["activate"](preview, serve)
+    for name in pages["PAGES"]:
+        visible = (preview / name).read_text()
+        assert "<!-- pages " not in visible and pages["SITE"] in visible, name
+    pages["activate"](preview, serve)
+print("Verified staged demo links and launch checks offline.")

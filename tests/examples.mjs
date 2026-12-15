@@ -3,60 +3,40 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const script = file => fs.readFileSync(file, 'utf8').split('<script>')[1].split('</script>')[0];
-const elements = new Map();
-const get = id => {
-  if (!elements.has(id)) elements.set(id, {focus(){},classList:{toggle(){}}});
-  return elements.get(id);
-};
-const demo = fs.readFileSync('docs/index.html','utf8');
-vm.runInNewContext(script('docs/index.html'), {document:{getElementById:get,querySelector:get}});
-for (const id of elements.keys()) assert(demo.includes(id==='progress'?'<progress':'id="'+id+'"'));
-const next = () => get('next').onclick();
-assert.equal(get('state').textContent,'Reserved');
-next();
-assert.equal(get('state').textContent,'Available');
-next(); next();
-assert.equal(get('next').textContent,'Undo release');
-next();
-assert.equal(get('details').textContent,'19:30 · Lina · 4 guests');
-assert.equal(get('state').textContent,'Booking restored');
-assert.equal(get('later').textContent,'Preview Night Shift');
-next();
-assert.equal(get('name').textContent,'Undo after reload');
-next();
-assert.equal(get('label').textContent,'Example · Your chat');
-assert.equal(get('later').textContent,'Keep online bookings only');
-assert.equal(get('later').hidden,false);
-next();
-assert.equal(get('name').textContent,'PHONE-1 · Phone entry');
-assert.match(get('details').textContent,/last table/);
-assert.equal(get('later').hidden,true);
-get('back').onclick();
-get('later').onclick();
-assert.equal(get('name').textContent,'PHONE-1 · Online only');
-assert.match(get('state').textContent,/No merge/);
-assert.equal(get('progress').value,8);
-get('back').onclick();
-get('back').onclick();
-assert.equal(get('name').textContent,'Undo after reload');
-get('back').onclick();
-get('later').onclick();
-assert.equal(get('state').textContent,'Merges and pushes wait');
-next();
-assert.match(get('details').textContent,/0 merges/);
-get('later').onclick();
-assert.equal(get('name').textContent,'PHONE-1 · Online only');
-get('back').onclick();
-next();
-assert.equal(get('name').textContent,'PHONE-1 · Phone entry');
-for(let i=0;i<3;i++) get('back').onclick();
-next();
-assert.equal(get('name').textContent,'Undo after reload');
-get('reset').onclick();
-assert.equal(get('progress').value,1);
-for(let i=0;i<8;i++) next();
-assert(get('back').disabled);
-console.log('Booking demo passed both modes, both decisions, Back, Restart and replay.');
+// Replay every path from the published prototype. Check the rule that links C2 and C3.
+const bookingMock = script('docs/index.html').split('function find()')[0];
+vm.runInNewContext(bookingMock + `
+assert.deepEqual(Object.keys(PATHS).sort().join(','), 'A1,A2,B1,B2,C1,C2,C3,D1,D2');
+for (variant of ['1','2']) for (path of Object.keys(PATHS)) {
+  begin(0);
+  assert.equal(trail.length, steps().length + 1);
+  for (let i = 0; i < trail.length; i++) {
+    go(i);
+    assert(page().length > 0);
+    const action = steps()[i-1]?.[1];
+    if (action === 'give:daniel') assert(canUndo(booking('daniel')));
+    if (action === 'undo:daniel') {
+      const guest = booking('daniel');
+      assert.equal(guest.status,'booked');
+      assert.equal(guest.spot,'9');
+      assert.equal(guest.people,4);
+      assert.equal(hm(guest.start),'20:00');
+      assert.equal(app.now - guest.start,15);
+    }
+    if (path === 'C2' && action === 'seat:priya') {
+      assert(!canUndo(booking('daniel')));
+      assert.equal(booking('priya').spot,'9');
+      act('undo:daniel');
+      assert.equal(booking('daniel').status,'given');
+    }
+  }
+  if (['C2','C3'].includes(path)) {
+    assert.equal(booking('daniel').status,'seated');
+    assert.equal(booking('daniel').spot, path === 'C2' ? '10' : '9');
+  }
+}
+`, {assert,URLSearchParams,location:{search:''},document:{documentElement:{dataset:{}}},queueMicrotask(){}});
+console.log('Nine booking paths passed in each layout, including both outcomes for table 9.');
 const checkout = script('skills/mock/example.html').split('function find()')[0];
 vm.runInNewContext(checkout+`
 let runs=0;
