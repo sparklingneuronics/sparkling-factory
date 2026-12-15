@@ -37,7 +37,7 @@ for (variant of ['1','2']) for (path of Object.keys(PATHS)) {
 }
 `, {assert,URLSearchParams,location:{search:''},document:{documentElement:{dataset:{}}},queueMicrotask(){}});
 console.log('Nine booking paths passed in each layout, including both outcomes for table 9.');
-const checkout = script('skills/mock/example.html').split('function find()')[0];
+const checkout = script('examples/mock/example.html').split('function find()')[0];
 vm.runInNewContext(checkout+`
 let runs=0;
 for (variant of ['1','2']) for (path of ['A1','A2','B1','B2','C1','C2']) {

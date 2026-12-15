@@ -11,7 +11,7 @@ from PIL import Image, ImageOps, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-MOCK = ROOT / "skills/mock/example.html"
+MOCK = ROOT / "examples/mock/example.html"
 OUTPUT = ROOT / "assets/mock-demo.gif"
 W, H = 800, 880
 

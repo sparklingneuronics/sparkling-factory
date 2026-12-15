@@ -23,7 +23,7 @@ You use the change as the people it's made for would. You didn't build it, and y
 6. **Compare with the mock,** path by path, at the same size: look, order and behaviour. List every difference by its path's code ("B1 goes wrong at step 6"). Words and data in a mock are placeholders, so differences there don't count.
 7. A project without screens: run the commands and read the output as a user would.
 
-**Use your own browser session,** named after you and the job, and close only that one, never everyone's (with agent-browser: `--session <name>`, and `close` without `--all`). Measure with short commands of the browser tool (such as `agent-browser eval`), one question each. You write no file: no script, no heredoc, nothing in `/tmp`.
+**Use your own browser session,** named after you and the job, and close only that one, never everyone's (with agent-browser: `--session <name>`, and `close` without `--all`). Use the browser’s built-in inspection tools to check one thing at a time. You write no file: no script, no heredoc, nothing in `/tmp`.
 
 If you have no way to use the app (no browser tool such as agent-browser or Playwright, it doesn't start, no test account), say so and stop. Reading the code isn't a walk, so never report one you didn't make.
 

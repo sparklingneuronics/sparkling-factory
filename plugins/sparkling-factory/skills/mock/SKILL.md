@@ -20,7 +20,7 @@ The app fills the screen. Over it floats one small dark window, **Mock controls*
 
 The window can be dragged, and folded to a pill with the path, the step and Next. It steps aside by itself when it would cover the button to tap. The address in the browser follows every choice, so a copied link opens the same moment.
 
-Two files lie beside this one. `template.html` is for copying: the window, and a tiny app to replace. `example.html` is a finished mock, for looking at: a small checkout.
+Create a self-contained prototype from the approved spec. For example, a checkout path might start with a full basket, decline the first payment, retain the delivery address and show a receipt after the second payment succeeds.
 
 ## 1. Before you build it
 
@@ -35,33 +35,33 @@ Two files lie beside this one. `template.html` is for copying: the window, and a
 
 ## 2. The brief for the builder
 
-One agent, Opus at high effort, no worktree: the mock is a record, not app code. Give it the full paths.
+One agent, Opus at high effort, no worktree: the mock is a record, not app code. Give it the full paths and the Mock controls requirements above.
 
 ```text
 Build a clickable mock of <flow>.
 Spec: <path>/spec.md. The app's look: <files with the colours, the screenshot>.
-Read ${CLAUDE_SKILL_DIR}/template.html: <path>/index.html is that file with parts 1 to 4
-replaced. (Or, for an existing mock: change <path>/index.html with Edit and keep its look.)
-${CLAUDE_SKILL_DIR}/example.html shows how far a mock can go. Look at it, never copy from it.
+For a new mock, write <path>/index.html with Write. For an existing mock, use Edit
+and keep its look and controls. Build the floating Mock controls described in the brief.
 
-- Write <path>/index.html with Write: your parts 1 to 4, and part 5, the floating window,
-  copied word for word. If it's long, write it in parts: Write for the first, Edit to add
-  each part after it. Never a script.
-- Give each person their device in `DEVICES`; on a wide screen the view follows the person.
+- Keep app screens, state, actions, path definitions and the controls separate.
+  Start each path from known data. Replaying its actions to the chosen step must give
+  the same result whether opened from a link or reached by tapping Next.
+- Keep path, step, variant, theme and view in the address, for example
+  ?path=B1&step=3&v=2&t=dark&view=phone. Check that reloading restores that moment.
+- Give each person their device. On a wide screen the view follows the person.
 - It should look like the real app at first sight: its colours, type, shapes and its
   usual places for things. It's one file, with no network and no libraries. Put small
   pictures inside it.
-- One set of screens for phone and desktop: the same HTML, laid out by CSS in
-  "@container (min-width: 800px)". The open screen has the class "current".
+- Use one set of screens for phone and desktop with CSS container queries at 800px.
 - Every button you can see does something. If it leads out of this flow, disable it.
 - Variants have numbers (1, 2), because the letters belong to the paths. All of them have
   the same paths, the same people and the same starting point,
   so that the owner compares the idea and not the data.
 - Use invented people and data, with realistic lengths, and one very long name. Times and
-  numbers agree on every screen: work them out from `app`, don't write them twice.
+  numbers agree on every screen: work them out from the same state, don't write them twice.
 - Paths keep the codes and groups of the spec. A path's name is a small story: who, and
   what happens ("Sam asks for a day off: Lee says no"). Not "Error case".
-- If a path starts deep in the app, prepare that with `from`. Nobody should walk through
+- If a path starts deep in the app, set its initial state there. Nobody should walk through
   the same beginning six times.
 - A step is [who, what, words]. The words are one or two short sentences for somebody who
   sees this for the first time: what's going on, then what to tap, with the button's
@@ -70,8 +70,7 @@ ${CLAUDE_SKILL_DIR}/example.html shows how far a mock can go. Look at it, never 
   button. Only a step calls it.
 - Put the button a step needs where it can be seen without scrolling past what the
   words talk about.
-- At the end, search the file for leftovers of the sample app (days off, Sam, Lee): no
-  name, text or step of it may stay.
+- Test Previous, off-path recovery, variant changes and links to intermediate steps.
 
 Check it in a browser (your own named session, closed alone; never `agent-browser close
 --all`), sound off, at one phone and one desktop width, light only. First A1 in every
@@ -107,7 +106,7 @@ Seven steps, always in this order. For a small change they're short, never skipp
 1. **A yes to the mock isn't a go.** It's a yes to the idea. Building needs its own go, in step 6.
 2. **What's taken over:** the look, built from the app's own parts; the order; the behaviour. **Never taken over:** words, names, numbers, titles, sample data and the floating window: they're placeholders. Say so in the builder's brief: a mock's title once ended up as a real label. Can't tell which it is? Ask the owner in one line.
 3. **Where every function went:** what today's screens can do, each with its place in the mock. A function without a place is a question for the owner, never a silent removal. Then what the mock doesn't show: loading, errors, empty lists, people who aren't signed in, the other screen size.
-4. **The important parts** (how data is stored, who may see what, money): the architecture, with a diagram, for the owner to read before anything is built (WAY-OF-WORKING rule 8), and a second look through `second-opinion`.
+4. **The important parts** (how data is stored, who may see what, money): the architecture, with a diagram, for the owner to read before anything is built (factory rule 8), and a second look through `second-opinion`.
 5. **The plan page,** `docs/factory/plans/<topic>.md`, with steps 2 and 3 in it: what differs from the mock and why, what's left out, and the jobs, few and large, each with what the owner can do after it, its files, its paths of the mock and when there's first something to open. Where page and mock disagree, the page counts.
 6. **The owner decides** what's still open, one question at a time through `decide`, then says go.
 7. **At the end** the walker goes through every path, mock beside app, at the same size. Each difference is fixed or listed for the owner, before the merge question.

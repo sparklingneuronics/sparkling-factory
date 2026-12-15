@@ -13,14 +13,65 @@ import yaml
 
 root = Path(__file__).resolve().parents[1]
 read = lambda path: (root / path).read_text(encoding="utf-8")
-plugin = json.loads(read(".claude-plugin/plugin.json"))
 market = json.loads(read(".claude-plugin/marketplace.json"))
-entry = market["plugins"][0]
+entry, = market["plugins"]
+assert entry["source"] == "./plugins/sparkling-factory"
+package = root / entry["source"]
+manifest = ".claude-plugin/plugin.json"
+plugin = json.loads(read(package / manifest))
 assert entry["name"] == market["name"] == plugin["name"] == "sparkling-factory"
-assert entry["source"] == "./" and entry["description"] == plugin["description"]
-json.loads(read("templates/settings.json"))
-skills = list(root.glob("skills/*/SKILL.md"))
-agents = list(root.glob("agents/*.md"))
+assert entry["description"] == plugin["description"]
+assert not (root / manifest).exists()
+skills = sorted(package.glob("skills/*/SKILL.md"))
+agents = sorted(package.glob("agents/*.md"))
+assert {f.parent.name for f in skills} == {
+    "brief", "decide", "mock", "night-shift", "second-opinion", "setup", "start"
+}
+assert {f.stem for f in agents} == {"blind-reviewer", "debug", "ops", "walker"}
+
+# Keep the install boundary explicit. Review every new file before shipping it.
+expected = {
+    manifest, "LICENSE", "README.md", "assets/logo.svg",
+    "skills/setup/project-rules.md", "skills/setup/decisions.md", "skills/setup/guards.md",
+    "skills/start/principles.md", "skills/night-shift/decision-log.md",
+    *(f.relative_to(package).as_posix() for f in skills + agents),
+}
+paths = list(package.rglob("*"))
+assert not any(f.is_symlink() for f in paths)
+actual = {f.relative_to(package).as_posix() for f in paths if f.is_file()}
+assert actual == expected, actual ^ expected
+size = 0
+for name in sorted(actual):
+    file = package / name
+    body = read(file)
+    assert not file.stat().st_mode & 0o111 and not body.startswith("#!") and "\0" not in body, name
+    if name != "assets/logo.svg":
+        size += file.stat().st_size
+    # Guard against reintroducing credential reads and dynamic shell evaluation.
+    assert not re.search(r"\.env\b|\$\{?[A-Z_]+|\b(?:curl|wget|eval)\b|job-settings\.sh", body), name
+assert size <= 500 * 1024
+assert plugin["icon"] == "./assets/logo.svg"
+for name in ["assets/logo.svg", "LICENSE"]:
+    assert read(package / name) == read(name)
+icon = package / plugin["icon"]
+assert icon.stat().st_size <= 256 * 1024
+assert "<!DOCTYPE" not in read(icon)
+for element in ET.parse(icon).iter():
+    assert element.tag.split("}")[-1] in {"svg", "title", "desc", "g", "rect", "circle", "path"}
+    assert all(not attr.startswith("on") and "href" not in attr for attr in element.attrib)
+guards = read(package / "skills/setup/guards.md").split("```json\n", 1)[1].split("```", 1)[0]
+rules = json.loads(guards)["permissions"]
+assert set(rules) == {"ask", "deny"} and "Bash(git push *)" in rules["ask"]
+assert "Bash(git push *--force*)" in rules["deny"]
+for source, reference, heading in [
+    ("WAY-OF-WORKING.md", "start/principles.md", "## Who does what"),
+    ("examples/decision-log.md", "night-shift/decision-log.md", "## Shift Plan"),
+]:
+    bundled = read(package / "skills" / reference)
+    original = read(source)
+    section = original[original.index(heading):].rsplit("\n[", 1)[0]
+    assert bundled[bundled.index(heading):].strip() == section.strip(), source
+print(f"Verified package contents ({len(actual)} files, {size} non-image bytes).")
 for f in skills + agents:
     meta = yaml.safe_load(f.read_text().split("---", 2)[1])
     assert meta["name"] == (f.parent.name if f in skills else f.stem), f
@@ -30,7 +81,7 @@ for f in root.glob("assets/*.svg"):
 # Pin the mock to the booking example revision cited in GUIDE.md.
 mock = (root / "docs/index.html").read_bytes()
 assert hashlib.sha1(b"blob %d\0" % len(mock) + mock).hexdigest() == "0ed01c03b402c853199e5f31d88d7e2e0f9e0e1c"
-assert read("docs/checkout.html") == read("skills/mock/example.html")
+assert read("docs/checkout.html") == read("examples/mock/example.html")
 for name in ["booking", "checkout"]:
     assert "MIT License" in read(f"docs/{name}-LICENSE.txt")
 assert (root / "docs/.nojekyll").is_file()
@@ -56,7 +107,7 @@ for f in root.rglob("*.md"):
         continue
     content = f.read_text(encoding="utf-8")
     if f.name in {"README.md", "GUIDE.md", "REFERENCE.md", "FAQ.md"}:
-        assert not re.search(r'download raw file|download (?:the )?html|\]\((?:docs/index|skills/mock/example)\.html\)', content, re.I), f
+        assert not re.search(r'download raw file|download (?:the )?html|\]\((?:docs/index|examples/mock/example)\.html\)', content, re.I), f
     pictures = Pictures(f)
     pictures.feed(content)
     pictures.close()
@@ -66,18 +117,20 @@ for f in root.rglob("*.md"):
         path, _, anchor = link.partition("#")
         target = (f.parent/path).resolve() if path else f
         assert target.is_relative_to(root) and target.is_file(), (f, link)
+        if f.is_relative_to(package):
+            assert target.is_relative_to(package), (f, link)
         if anchor:
             heads = re.findall(r'^#+ (.*)', target.read_text(), re.M)
             assert anchor in [re.sub('[^a-z0-9 -]', '', h.lower()).replace(' ', '-') for h in heads], (f, link)
 for name in ["start", "night-shift"]:
-    s = read(f"skills/{name}/SKILL.md")
+    s = read(package / f"skills/{name}/SKILL.md")
     for trigger in ["night shift", "dark mode", "carry on without me", "I'm going to sleep, go on"]:
         assert trigger in s, trigger
 for heading in ["Shift Plan", "Decision Log", "Morning Report"]:
-    for f in ["skills/night-shift/SKILL.md", "examples/decision-log.md"]:
+    for f in [package / "skills/night-shift/SKILL.md", "examples/decision-log.md"]:
         assert heading in read(f)
 for f in ["agents/ops.md", "skills/brief/SKILL.md"]:
-    assert "Night Shift" in read(f)
+    assert "Night Shift" in read(package / f)
 # Check the overnight example against its published limits, including midnight.
 log = read("examples/decision-log.md")
 total, concurrent = map(int, re.search(r"at most (\d+) agents in all, (\d+) at once", log).groups())
@@ -113,7 +166,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert git("rev-parse","main") == before and not git("status","--porcelain")
 print("Clean Git project and isolated branch fixture passed.")
 
-assert (root / plugin["icon"]).is_file()
 print("Verified plugin icon and picture sources and text alternatives throughout the documentation.")
 
 # Exercise the launch switch offline. Neither a stale site nor a failed check
