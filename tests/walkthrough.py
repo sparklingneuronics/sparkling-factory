@@ -13,7 +13,7 @@ def check(browser, width, height):
     page.keyboard.press("Tab")
     assert page.locator("#next").evaluate("el => el === document.activeElement")
     for step in range(1, 9):
-        assert page.locator("#count").inner_text() == f"Step {step} / 8"
+        assert page.locator("#count").text_content() == f"Step {step} / 8"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, step)
         if step == 4:
             assert page.locator("#next").inner_text() == "Undo release"

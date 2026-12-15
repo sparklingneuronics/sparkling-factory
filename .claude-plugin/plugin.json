@@ -1,6 +1,9 @@
 {
   "name": "sparkling-factory",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
+  "displayName": "Sparkling Factory",
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://github.com/sparklingneuronics/sparkling-factory#readme",
   "description": "A lean dark software factory for Claude Code. Try clickable mocks, let agents build and independently check the work, then use Night Shift to continue approved tasks while you're away.",
   "author": { "name": "Dimitar Stoyanov" },
   "license": "MIT",
