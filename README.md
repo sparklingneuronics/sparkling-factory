@@ -9,7 +9,7 @@
 
 **Sparkling Factory is an interactive Claude Code plugin for people building software on their own.** Start a new app or improve an existing one. You work with Claude in one conversation, from the first product decision to the final review.
 
-Describe what you want. Claude asks one question at a time and makes a **clickable mock** you can try in a browser. Tell Claude what feels wrong and try the revision. When you’re happy with it, approve the build. Agents write the code, separate reviewers check it and **you decide what ships**.
+Describe what you want. Claude asks one question at a time and makes a **clickable mock** you can try in a browser. Ask for changes, try the revision and approve the plan when you’re ready. Agents write the code and independent reviewers check it. **You try the working software and decide whether to merge.**
 
 [How it works](#inside-the-factory) · [Install](#quick-start) · [Try the demo](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Optional Night Shift](#night-shift)
 
@@ -27,10 +27,12 @@ You guide the product without managing each agent. Sparkling Factory keeps track
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/factory-flow-mobile.svg">
-  <img src="assets/factory-flow.svg" alt="You and Claude discuss a change and refine a clickable mock together. Your feedback loops back into the design. Once you approve the plan, builders and independent reviewers repeat fixes and checks. You try the result and decide whether to merge. Night Shift is optional.">
+  <img src="assets/factory-flow.svg" alt="Decide with Claude and try a clickable mock. Your feedback shapes the next revision. Once you approve the plan, agents build and independent reviewers check their work. Bugs go back for a fix and another check. Optional Night Shift can continue approved work while you’re away. Try the working app, then request changes or approve the merge.">
 </picture>
 
-**Before the build**, your feedback changes the mock. **After the build**, a reviewer can send a fault back for a fix and another check. At either point you can ask for a different approach.
+The **coral arrows** show two ways the work can go back. If a button is hard to find, tell Claude and try a revised mock. If the button breaks on a phone, a reviewer sends it back to the builder and checks the fix.
+
+**Approving the plan starts the build.** You can stay in the conversation or start [Night Shift](#night-shift) for approved jobs. Either way, you try the working app and can ask for more changes. Merging into `main` takes a separate yes.
 
 **How it stays lean**
 
