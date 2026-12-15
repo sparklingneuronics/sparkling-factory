@@ -1,92 +1,91 @@
-![Sparkling Factory — You decide, agents build. Talk when you want. Let it work when you don't.](assets/hero.svg)
+![Sparkling Factory. You decide. Agents build. A lean dark software factory for Claude Code.](assets/hero.svg)
 
-**A lean dark software factory for one person building a product in Claude Code.** Talk through an idea, try a clickable mock, then let agents build it and check each other's work. You decide what merges.
+Sparkling Factory helps one person build a product in Claude Code. Try a clickable mock, tell the agents what to change and decide what reaches your main branch. **Night Shift** keeps approved work moving while you're away.
 
-**Night Shift** keeps approved work moving while you're away. Come back to a branch you can try, a record of what changed and the next decision that needs you.
+[Quick start](#quick-start) · [Try the demo](docs/index.html) · [Night Shift](#night-shift) · [Bring your own skills](#bring-your-own-skills) · [Reference](REFERENCE.md)
 
-[Quick start](#quick-start) · [Night Shift](#night-shift) · [A real project](showcase/README.md) · [Follow the booking app chat](GUIDE.md) · [How it works](REFERENCE.md)
+## Catch the wrong idea before you build it
 
-## Just talk
+> What if I release the wrong table on a busy Friday?
 
-**You:** guests book a table on their phone, the host sees the evening on a laptop\
-**Claude:** BK-1: booked at once, or does the host say yes? (a) At once for small groups, bigger ones wait for the host (recommended) · (b) everything at once\
-**You:** a. mock it, phone and laptop\
-**You:** looks safe. build it\
-**You:** start the night shift. finish the booking fixes and leave the merge for me.
+In a booking app trial, the product owner spotted the problem in a clickable mock. The next version had Undo. The builder hadn't started yet.
 
-[The guide](GUIDE.md) follows the booking app trial as a shortened chat, including the bugs its reviewers found and what happened while the owner was away.
+![Illustrated walkthrough. A host releases a table accidentally, requests Undo, restores the booking and leaves approved fixes for Night Shift.](assets/booking.gif)
+
+**[Try the interactive version](docs/index.html)** · Download the HTML file and open it in a browser. Release table 08, try the revised mock and see the handover. This illustration runs locally without Claude Code. [Read the original trial](GUIDE.md#the-mock).
+
+## Night Shift
+
+> Start the night shift. Finish the approved booking fixes. Stop by 7 am, run at most two agents at once and leave the merge for me.
+
+The **Shift Plan** lists the jobs, limits and stopping point. Agents work in separate branches and check the results. The **Decision Log** records reversible choices, alternatives and reasons. Merges, pushes, real payments, messages to customers and questions of taste wait.
+
+![Morning Report from the booking trial at 05:37. 213 tests passed, six decisions were logged, nothing merged. Should hosts be able to enter phone bookings?](assets/night-shift.svg)
+
+[That morning](GUIDE.md#night-shift), the owner could try Undo for arrivals, mark tables free after guests left and review upcoming evenings. The report led straight to a product decision. [See the complete report format](examples/decision-log.md) in a fictional checkout example.
+
+Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause a shift. Agent limits control concurrency and total starts. [How to resume](FAQ.md#what-if-a-shift-stops).
 
 ## Quick start
 
-In Claude Code, in your project's folder:
+Open Claude Code in your project folder. Use Claude Code 2.1.292 or later and Git. Setup can initialise an empty project and offer to make the first commit. A browser tool is needed to check screens. [Prerequisites and local installation](REFERENCE.md#install).
 
-```
+```text
 /plugin marketplace add sparklingneuronics/sparkling-factory
 /plugin install sparkling-factory@sparkling-factory
 ```
 
-Then:
+1. Run `/sparkling-factory:setup` once per project. Review the proposed files.
+2. Run `/sparkling-factory:start` at the beginning of each chat.
+3. Talk in your own words. Try a mock first.
 
-1. **Once per project:** `/sparkling-factory:setup`. It reads the project and asks up to four questions. Nothing is overwritten without asking.
-2. **At the start of each chat:** `/sparkling-factory:start`. It picks up the project's records and tells you what is waiting.
-3. **Then talk.** A question gets an answer, a wish gets discussed, a bug gets investigated.
+> Guests book on a phone. The host sees tonight's tables on a laptop. Show me what happens if the host releases the wrong table. Stop after the mock.
 
-You need Claude Code 2.1.292 or later, Git and a first commit (setup can make it). For screen-based apps, install a browser tool for the walker. An empty folder works too. [Full prerequisites, optional Codex and permissions](REFERENCE.md#install).
+Open the HTML file Claude gives you. Press **Next**, point out anything that feels wrong, then say **build it** when you're ready. [Follow the entire conversation](GUIDE.md).
 
-## One conversation. An entire software team.
+## How it works
 
-![The owner talks to a main chat, which coordinates build, mock, review, debug and ops work.](assets/two-modes.svg)
+![The owner decides, agents build in isolated branches, separate reviewers check the work, and the owner approves the main-branch merge.](assets/two-modes.svg)
 
-**Together:** discuss ideas, decide what matters, tap through a mock and give feedback. **On Night Shift:** the same team builds, reviews, repairs and logs its delegated decisions.
+A builder works in its own Git worktree. A separate agent tries the product as a user would. Changes involving money, data or privacy get a blind review. Small fixes take a shorter route.
 
-## Try it before it exists
+**Why check after the tests pass?** In the [booking trial](GUIDE.md#from-the-mock-to-a-build), reviewers found four problems while the tests were green. One dropped connection lost an allergy note. Another screen promised a table that was already occupied.
 
-Say “mock it” and tap through the proposed flow before agents write application code. Compare variants at the same moment, switch between roles and devices, and point to a specific step that feels wrong.
+<details>
+<summary><strong>Six principles behind the factory</strong></summary>
 
-[Open the included HTML example](skills/mock/example.html) by downloading the file and opening it locally in a browser. Press Next, switch variants and try the paths. The walker later compares the running application against the accepted mock.
+1. Challenge the idea while it is easy to change.
+2. Try the important interactions before implementation.
+3. Give each builder a clear job and a separate workspace.
+4. Have someone else check the result.
+5. Keep decisions and reasons in the project for the next chat.
+6. Let the owner decide what reaches the main branch.
 
-## Night Shift
-
-> **You** — Start the night shift. Finish the booking fixes and leave the merge for me.
-
-The **Shift Plan** lists what can go ahead, what must wait, the agent limits and when to stop. Agents build and check only the work you've approved or named. The **Decision Log** records reversible choices and why they were made. Merges, pushes, real payments, irreversible changes and questions of taste wait for you.
-
-![Night Shift in the booking trial. 213 tests passed and six decisions were logged. The merge waited for the owner.](assets/night-shift.svg)
-
-**Morning Report** · [From the booking app trial](GUIDE.md#night-shift)
-
-The host could undo an arrival, mark a table free when guests left and see upcoming evenings. The branch was ready to try. One product question was still open.
-
-> Should the host be able to enter bookings taken over the phone?
-
-[See a sample shift from plan to report](examples/decision-log.md) using a fictional checkout. Keep Claude Code open and your computer awake. A permission prompt or usage limit can pause the shift.
-
-## Built with Sparkling Factory
-
-![Real mobile marketplace: 496K production code lines, 398K test code lines, about 2,780 development runs, 17 peak concurrent agents and 3,888 product and test files.](assets/project-scale.svg)
-
-These are project-reported figures from building a substantial application, not a benchmark against other agents. The simulation harness is excluded. [Read the case study and counting notes](showcase/README.md).
+[Read the 18 operating rules](WAY-OF-WORKING.md) · [See the complete workflow](REFERENCE.md#how-it-goes)
+</details>
 
 ## Bring your own skills
 
-Sparkling Factory uses Claude Code, Git and files in your project. There’s no separate orchestration service to run. If you already use specialist skills, give them a specific job and bring the result into the conversation.
+The factory uses Claude Code, Git and ordinary project files. There is no separate orchestration service to run. Use a specialist for a specific job.
 
-> Use my accessibility review to check the booking mock. Show me where a guest using a keyboard gets stuck before we build.
+> Use my frontend design skill on the host screen. Keep the approved booking rules. Show me two layouts before building.
 
-For a second opinion, the optional [dispatch plugin](https://github.com/sparklingneuronics/sparkling-skills) can ask Codex independently. Without it, a fresh Claude agent takes the second look.
+[Pair a skill with a task](examples/workflows/README.md) · [Check compatibility](COMPATIBILITY.md) · [Try six checkout scenarios](skills/mock/example.html)
 
-## Under the hood
+For a second opinion, optional [Dispatch](https://github.com/sparklingneuronics/sparkling-skills) passes the brief to Codex. Without it, a fresh Claude agent takes a second look.
 
-The main chat coordinates work without writing application code. Builders use separate Git worktrees. A walker tries new or changed flows as a user would; a blind reviewer checks changes where money, data or privacy are at risk. Small fixes get lighter checks.
+## Built with Sparkling Factory
 
-The repository is the memory: decisions, backlog, mocks, plans and Night Shift reports. Corrections can become project rules that future agents follow.
+![One mobile marketplace. 496K production lines, 398K test lines, roughly 2,780 development agent runs, 17 peak concurrent agents and 3,888 files.](assets/project-scale.svg)
 
-[What you say, and what runs](REFERENCE.md#what-you-say-and-what-runs) · [The 18 rules](WAY-OF-WORKING.md) · [What lands in your project](REFERENCE.md#what-lands-in-your-project)
+These owner-reported figures describe project scale. They exclude the identified simulation harness and do not measure speed or quality. [Read the case study and counting notes](showcase/README.md).
 
-## Limits and trust
+## Before you delegate
 
-This is mostly written guidance followed by a strong model, not a deterministic orchestrator. Git worktrees are not security sandboxes. Permission patterns ask before ordinary merges and pushes, but are not an unbreakable lock; protect important branches on your Git host. Usage varies with the task, models and depth of review. You can limit how many agents run at once. Comparative speed has not been independently measured.
+The factory relies on model instructions and Claude Code permissions. Git worktrees share repository resources. Permission patterns cover common commands and can miss others. Protect important branches on your Git host. Usage varies with scope, models and review depth.
 
-Optional Codex sends relevant project files to OpenAI. External documents copied into the factory's records may be committed with those records; do not provide confidential material unless you have checked what can be stored, committed and sent. [Full limitations and cleanup instructions](REFERENCE.md#what-it-cant-do).
+Optional Codex sends relevant files to OpenAI. Project records can include copies of documents you supply and can be committed. Check what may be shared before adding sensitive material.
 
-Shared as it is, with no support. Copy it, change it, make it yours. [MIT license](LICENSE). Claude Code is Anthropic's product and Codex is OpenAI's; this project belongs to neither.
+[FAQ and troubleshooting](FAQ.md) · [Files, permissions and removal](REFERENCE.md#what-lands-in-your-project) · [Contribute a workflow](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+Independent project. Claude Code belongs to Anthropic and Codex to OpenAI.

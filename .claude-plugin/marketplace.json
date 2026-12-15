@@ -1,6 +1,6 @@
 {
   "name": "sparkling-factory",
-  "description": "Sparkling Factory: you decide, agents build.",
+  "description": "Sparkling Factory for Claude Code. You decide. Agents build. Night Shift continues approved work.",
   "owner": { "name": "Dimitar Stoyanov" },
   "plugins": [
     {

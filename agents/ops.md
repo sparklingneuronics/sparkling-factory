@@ -15,7 +15,9 @@ Read first: `AGENTS.md` (how to run and check the project, what's off limits; fo
 
 Below, `<root>` is the full path of the project's main folder, `<tree>` a job's worktree, and `main` the project's main branch, whatever its name.
 
-**A big feature** has its own branch and worktree: `git -C <root> worktree add .claude/worktrees/<name> -b feature/<name> main`. Prepare and merge its jobs as below, with that branch in place of `main` and that worktree in place of `<root>`. These merges need no yes from the owner, no push and no records. The feature's own merge into `main` is like any other.
+**Night Shift takes precedence.** When a Night Shift brief arrives, show the requested branch or report its state only. Never prepare or run merges, including merges into a feature branch. Never push. Leave integration for the owner.
+
+**During attended work, a big feature** has its own branch and worktree: `git -C <root> worktree add .claude/worktrees/<name> -b feature/<name> main`. Prepare and merge its jobs as below, with that branch in place of `main` and that worktree in place of `<root>`. These merges need no yes from the owner, no push and no records. The feature's own merge into `main` is like any other.
 
 ## Show a branch
 

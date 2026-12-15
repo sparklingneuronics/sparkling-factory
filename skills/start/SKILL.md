@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start or resume a session in a project that uses Sparkling Factory - read the rules and the records, say where things stand and what waits for the owner. Use only when the project's AGENTS.md has a sparkling-factory part: at the start of a chat, after the conversation was compacted, and when you're unsure who should do something.
+description: "Start or resume a session in a project that uses Sparkling Factory - read the rules and the records, say where things stand and what waits for the owner. Use only when the project's AGENTS.md has a sparkling-factory part: at the start of a chat, after the conversation was compacted, and when you're unsure who should do something."
 ---
 
 # Start a session
@@ -40,6 +40,10 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 **Agents:** give each one its type, or its model and effort. `sparkling-factory:ops`, `:walker`, `:blind-reviewer` and `:debug` carry their own; for a conflict, a failed check or a change to stored data, start `ops` at high. While agents work, stay free to talk; don't check on them in a loop. Say unasked, in one line, when a job starts (what, and until about when), when there's something to open, finished or not, and when a job ends, stalls, waits or is stopped by a limit. Otherwise two lines at most, and a question only once.
 
 **Talking to the owner:** plain words and short sentences. What changed, where to look, what to tap. Read an agent's report before you pass it on, and never paste it whole. Stay on the owner's subject: other results and questions go into `docs/factory/backlog.md`; only something broken interrupts.
+
+## Specialist skills
+
+When the owner requests a specialist, check that it is available. Name the task, permitted files, expected output and approval boundaries in the brief. If the intended worker cannot access the skill, pass along its reviewed output or report the gap. A specialist may advise on a mock or supply checks. Keep implementation with the assigned builder, independent review with a separate worker and merging with ops. If two workflows both require control of planning, finish one first and pass its written result to the next.
 
 ## At the end
 

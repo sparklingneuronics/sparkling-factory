@@ -19,7 +19,9 @@ In Claude Code, one line after the other (instead of the address, a downloaded f
 /plugin install sparkling-factory@sparkling-factory
 ```
 
-**Codex is optional.** The separate plugin [dispatch](https://github.com/sparklingneuronics/sparkling-skills) runs OpenAI's [Codex CLI](https://github.com/openai/codex) (signed in with `codex login`) from Claude Code: `/plugin marketplace add sparklingneuronics/sparkling-skills`, then `/plugin install dispatch@sparkling-skills`. Your project's files then go to OpenAI. Without it, a second, fresh Claude agent answers instead: weaker, being the same maker's model.
+For a local checkout, replace the first command with `/plugin marketplace add /absolute/path/to/sparkling-factory` and use the same install command.
+
+**Codex is optional.** The separate plugin [dispatch](https://github.com/sparklingneuronics/sparkling-skills) runs OpenAI's [Codex CLI](https://github.com/openai/codex) (signed in with `codex login`) from Claude Code: `/plugin marketplace add sparklingneuronics/sparkling-skills`, then `/plugin install dispatch@sparkling-skills`. Your project's files then go to OpenAI. Without it, a fresh Claude agent answers. Both readers may share the same blind spots.
 
 ## First steps
 

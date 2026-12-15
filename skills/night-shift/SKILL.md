@@ -31,7 +31,7 @@ Count total and concurrent agents separately.
 
 ## 2. Through the night
 
-- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Nothing is merged, so a job that needs another one starts from that one's branch.
+- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, including preview requests to ops, as Night Shift. Nothing is merged, so a job that needs another one starts from that one's branch.
 - **Before each new job,** check the time (`date`), the count and the page. Past the end or the limit, start nothing new. Let running jobs finish.
 - **When an agent reports,** do the next thing on the list. Don't wait in a loop.
 - **A question comes up:**
@@ -53,9 +53,9 @@ Write under `## Decision Log` on the same page as each decision happens. An inde
 
 ## 4. Morning Report
 
-When the owner is back, Night Shift ends at once: write **Ended** on the page, and start nothing new. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
+End the shift when the owner returns, the cutoff or agent limit is reached, or no approved job can continue. Start nothing new. Write **Ended** with the time and reason. List any work still running as unverified. If interrupted, reconcile the page with Git on return before reporting. Never infer completion from an elapsed deadline. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
 
-1. What's ready to look at, and where.
+1. What's ready to try, the branch, one concrete action to check it, and which checks actually passed or were skipped.
 2. What you decided for them, by code, the most doubtful one first.
 3. What failed or was left out, plainly.
 4. How many agents ran, and how long.
