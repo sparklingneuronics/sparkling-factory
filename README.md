@@ -7,17 +7,30 @@ It suits you if you build a product with Claude Code, you make the decisions, an
 **New here?** [The guide](GUIDE.md) follows a working day, from a wish to a merge, with real examples.
 
 ```mermaid
-flowchart LR
-  I["Idea<br/>challenged, researched"] --> T["TWO MINDS<br/>Claude and Codex, apart"]
+flowchart TD
+  SU["setup<br/>once"] -.-> ST["start<br/>every chat"]
+  ST --> I["Idea<br/>challenged, researched"]
+  I --> T["TWO MINDS<br/>Claude and Codex, apart"]
+  DOC["A document from outside,<br/>or users' feedback"] -.-> T
   T --> D["Decision<br/>one at a time"]
   D --> M["MOCK<br/>you tap it"]
   M -->|"not what I meant"| D
-  M -->|"yes, a plan, your go"| B["Build<br/>one worktree per job"]
+  M -->|"yes"| P["Plan page, the seven steps<br/>your go"]
+  P --> B["Build<br/>one worktree per job"]
+  ST -.->|"a small change: no mock"| B
+  BUG["A bug"] -.-> DBG["debug<br/>finds the cause"]
+  DBG -.->|"then a fix"| B
   B --> V["SEPARATE<br/>REVIEWERS"]
   V -->|fix| B
+  V -.->|"a small fix"| F["A fresh, cheaper agent"]
+  F -.-> V
   V --> L["You look"]
   L -->|"don't like it"| D
-  L -->|"your yes"| G["Merge"]
+  L -->|"ops prepares, your yes"| G["Merge"]
+  Q["You ask: merge?"] -.-> A["An answer and a question<br/>nothing starts"]
+  A -.->|"your word"| G
+  N["You leave:<br/>dark mode"] -.->|"approved work goes on"| B
+  N -.->|"merges wait for you"| L
 ```
 
 ## The four main ideas
