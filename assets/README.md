@@ -4,7 +4,7 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 
 | File | Purpose |
 |---|---|
-| [Hero](hero.svg) and [phone version](hero-mobile.svg) | A 40-second loop follows two iterations of an illustrative delivery planner, including optional Night Shift and a morning Decision Log. |
+| [Hero](hero.svg) and [phone version](hero-mobile.svg) | A 40-second loop follows six stages from the first conversation to an approved merge. |
 | [Booking animation](booking.gif) | Five illustrated scenes inspired by the trial. Names, UI and timing are illustrative. |
 | [Review findings](review.svg) and [phone version](review-mobile.svg) | Four faults in the [shortened trial conversation](../GUIDE.md#from-the-mock-to-a-build). |
 | [Specialist skills](specialists.svg) and [phone version](specialists-mobile.svg) | Examples of optional specialist assignments. See [pairing notes](../COMPATIBILITY.md). |
@@ -19,9 +19,11 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 
 ## Hero animation
 
-The desktop and phone SVGs share a timeline. The brand, headline and subtitle stay still. You ask Claude to flag late stops in a mock. After the build and independent review, you move a delivery to Kai in the working app. What if Kai calls in sick? You try a second mock and start Night Shift. The next morning, the Decision Log leaves overtime for you to decide. You choose manual assignment for the remaining stop, test the change and approve the merge.
+The desktop and phone SVGs keep six stages in view. Gold bubbles enter from the right when you speak. Claude replies from the left. In the delivery example, you try a clickable mock, approve the plan and watch agents build in parallel. A separate reviewer checks their work.
 
-The README serves a still image on [desktop](hero-still.svg) and [phone](hero-still-mobile.svg) when readers request reduced motion. In the animated files, all motion is inside a CSS media query for `prefers-reduced-motion: no-preference`. Without animation support or with reduced motion enabled, the mock shows a stop running 12 minutes late. There is no JavaScript, external font or runtime dependency. The social preview uses a static composition at 1200 × 630.
+The two coral arrows show the return trips. A new question takes you from Try back to Mock. During an optional Night Shift, a reviewer sends an issue from Check back to Build. In the morning, you settle an open question in the Decision Log, try the update and approve the merge.
+
+The README serves a still image on [desktop](hero-still.svg) and [phone](hero-still-mobile.svg) when readers request reduced motion. In the animated files, all motion is inside a CSS media query for `prefers-reduced-motion: no-preference`. Without animation support or with reduced motion enabled, the still shows the revised mock, your approval and the six stages. There is no JavaScript, external font or runtime dependency. The social preview uses a static composition at 1200 × 630.
 
 ## Other demos
 
