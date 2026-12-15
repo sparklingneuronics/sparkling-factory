@@ -27,6 +27,10 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 **You:** yes
 
+**Claude:** No commit yet, and agents build from one. Make these files the first commit? (a) Yes (recommended) · (b) not now: decisions and mocks work, builds don't
+
+**You:** a
+
 <sub>`→ setup`</sub>
 
 **You:** /sparkling-factory:start
@@ -58,7 +62,7 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 <sub>`→ decide`</sub>
 
-## Ask both
+## A second opinion
 
 **You:** what do we do when people are 15 min late? thats where we lose money on a friday. ask both
 
@@ -74,7 +78,11 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 **You:** ok mock it. phone and laptop
 
-**Claude:** One file: the guest on a phone, the host on a laptop. Eight paths in a small window, each a short story. Open it and press Next.
+**Claude:** No app yet, so no look to copy. A screenshot of something whose look you like?
+
+**You:** ~/Desktop/our-website.png
+
+**Claude:** One file, `docs/factory/mocks/booking/index.html`: the guest on a phone, the host on a laptop. Eight paths in a small window, each a short story. Open it in a browser and press Next.
 
 <sub>`→ mock`</sub>
 
@@ -88,17 +96,23 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 **You:** looks safe. build it
 
-**Claude:** The plan page found what the mock hides: there a table empties itself; in the app the host needs "They've left".
+**Claude:** The plan page found what the mock hides: there a table empties itself; in the app the host needs "They've left". There's no app yet, and what it's built with is hard to change later:
 
-> **GO-1: build it?** One builder lays the base alone, because two guests can tap the last table at once; then the guest's and the host's screens side by side. (a) Go (recommended) · (b) change the plan first · (c) not now
+> **STACK-1: what's it built with?** (a) Node and TypeScript, few extras (recommended: little to install, easy for agents to test) · (b) something you already know: name it
 
-<sub>`→ mock part 5: the plan page`</sub>
+**You:** a
+
+**Claude:**
+
+> **GO-1: build it?** One builder lays the base alone, because two guests can tap the last table at once; then the guest's and the host's screens side by side. (a) Go (recommended) · (b) change the plan page first · (c) not now
+
+<sub>`→ mock part 5: the plan page · decide`</sub>
 
 **You:** a go. max 4 agents at once
 
 **Claude:** Started: the base, a bit over an hour. I'll say when there's something to open.
 
-<sub>`→ brief: a builder in its own worktree, then two side by side`</sub>
+<sub>`→ brief: a builder (a general-purpose agent) in its own worktree, then two side by side`</sub>
 
 **Claude:** Built, all tests green. Two checks found what the tests didn't. An allergy note is lost after a dropped connection, and "your table is kept" is said about a table others sit at. Cancellations vanish without a word, and the host page says "Nothing needs you now" while people wait for an overdue table. All four are being fixed.
 
@@ -140,11 +154,13 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 **You:** another one. picked saturday, it says somebody was faster. nobody was. now its stuck
 
-**Claude:** It was you: your own Friday 21:00 booking was still chosen when you went back, and the page blamed somebody else. Both faults seen happening, both fixed. Try it on your phone before MRG-4.
+**Claude:** It was you: your own Friday 21:00 booking was still chosen when you went back, and the page blamed somebody else. Both faults seen happening, both fixed. Try it on your phone before their merge question, MRG-2.
 
 <sub>`→ debug, then a builder`</sub>
 
 ## A night
+
+Dark mode means working while you're away, not the colour theme. It needs the computer awake and this Claude Code session open.
 
 **You:** going to sleep. dark mode for the booking
 
@@ -156,11 +172,13 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 **Claude:** Going on where the usage limit stopped it.
 
-**Claude:** The night ended at 05:37, nothing merged. One branch, `night-days`: Undo for "Arrived", "They've left", the coming evenings, a host sign-in strangers can't lock. 213 tests pass. Six decisions taken in your place, each in the log with its reason, each can be taken back. For you: MRG-5, which settles MRG-4, and PHONE-1: may the host enter bookings taken on the phone?
+<sub>`→ after a usage limit Claude Code usually goes on by itself; "resume" is for when it didn't`</sub>
+
+**Claude:** The night ended at 05:37, nothing merged. One branch, `night-days`: Undo for "Arrived", "They've left", the coming evenings, a host sign-in strangers can't lock. 213 tests pass. Six decisions taken in your place, each in the log with its reason, each can be taken back. For you: MRG-3, which also holds MRG-2's two fixes, and PHONE-1: may the host enter bookings taken on the phone?
 
 <sub>`→ dark-mode: the morning page · ops shows the branch running`</sub>
 
-**You:** Mrg-5 a
+**You:** Mrg-3 a
 
 <sub>`→ ops merges`</sub>
 
@@ -176,13 +194,4 @@ The same goes for a brief, a spec or your own ideas: give the path. A file you'v
 
 ## What you can say
 
-- A wish, in your words: "guests book a table on their phone"
-- A code and a letter: "bk1 a", or "a" when one question is open; a "but" is fine: "a but 8 or more"
-- "why?", "your view?": an answer, no agent starts
-- "ask both": Claude and Codex, apart
-- "mock it", then what's wrong: "C2 looks wrong"
-- "build it", then "a go"
-- A bug as you'd tell it: "my booking is gone!!"
-- "merge?"
-- A path: "here's the brief: ~/Downloads/x.pdf, check it against what we have"
-- "going to sleep, dark mode"; after a usage limit, "resume"
+Everything above, with what runs behind it and where the result lands: [the README's table](README.md#what-you-say-and-what-runs).

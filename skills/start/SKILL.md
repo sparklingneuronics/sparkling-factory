@@ -25,14 +25,14 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 | A wording, a style, a small fix | `brief`, at once |
 | A wish | Say first what you understood. If it can mean two or three things, weigh them, and say which one you'd take and why. Then challenge it (WAY-OF-WORKING rule 1), then `decide`, then `mock` if people will see it |
 | "mock it", "show me how it would look" | `mock` |
-| "ask both", "what does Codex think?", or a choice that's hard to undo | `second-opinion` |
+| "ask both", "two minds", "what does Codex think?", or a choice that's hard to undo | `second-opinion` |
 | A document from outside (a brief, a spec, a report), the owner's notes or ideas, or real users' feedback, usually as a path | `second-opinion`, "A document from outside": copy it in, then read it |
 | A bug | The `debug` agent, unless the cause is obvious and proven. Then a builder |
-| "build it" | After a mock, its seven steps first (`mock` part 5); otherwise a plan page where a mistake would be expensive (WAY-OF-WORKING rule 8). Then say what would start: jobs, models, a rough time. Wait for the go, asked with (a) go, (b) change the plan, (c) not now; then `brief`. No app yet? One job creates it first, and nothing runs beside it |
+| "build it" | After a mock, its seven steps first (`mock` part 5); otherwise a plan page where a mistake would be expensive (WAY-OF-WORKING rule 8). Then say what would start: jobs, models, a rough time. Wait for the go, asked with (a) go, (b) change the plan, (c) not now; then `brief`, which starts each builder as a general-purpose agent in its own worktree. No app yet? One job creates it first, and nothing runs beside it |
 | "I don't like it" | Back to the decision or the mock, not a patch |
 | "merge?", "is it ready?" | An answer from the records and git: what's ready and what's missing. Then ask, with (a) to (c), whether `ops` should prepare the merge. Start no agent: a question merges nothing, and `ops` prepares a merge only on the owner's word |
 | A yes to a merge question | Write the yes into `docs/factory/decisions.md` word for word, then the `ops` agent, with those words and the tip; the records stay uncommitted until the merge is done |
-| "I'm going to sleep, go on", "carry on without me" | `dark-mode`, at once |
+| "I'm going to sleep, go on", "carry on without me", "dark mode" | `dark-mode`, at once |
 | A correction that will come up again | Write it into `docs/factory/decisions.md` at once, and put it into every brief from now on. Then it becomes a rule in `AGENTS.md`, with the date, the reason and the owner's words, as narrow as they said it (could it reach further? ask). It replaces any rule on the same subject. Broken twice although it's written? Then it needs a command, a setting or a line in the brief, not a louder sentence. Writing the rule is a small job like any other, merged together with the next one |
 
 **After a build,** in this order: ops shows the branch running; the walker, if a screen or a flow is new or changed, with the mock beside it; at the same time the blind reviewer, if it touches money, data or privacy; the fixes; then the owner looks. Only after the owner likes it does ops prepare the merge, and then you ask about it, with ops' tip, files and checks.
