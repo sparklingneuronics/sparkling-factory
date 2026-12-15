@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Mock: the name of your flow</title>
+<!--
+  A CLICKABLE MOCK IN ONE FILE. Open it in a browser. No network, no libraries, nothing is stored.
+  Copy this file. Replace parts 1 to 4: they hold a tiny app, only so that the file works before you start.
+    1. Your app's look     2. Your screens' styles, phone and desktop     3. Your data, actions and screens
+    4. Your variants, people and paths
+  Part 5 is the floating window, in three places. Never change it: what you see there comes from part 4.
+  For how a finished mock looks, open example.html. Don't copy from it.
+  Link to one moment: ?path=B1&step=3&v=2&t=dark&view=phone  (path, step, variant, theme, view on a wide screen)
+  The address follows what you choose, so it can be copied.
+-->
+
+<style>
+/* 1. YOUR APP'S LOOK: copy these values from the real app. */
+:root { --font: system-ui, sans-serif; --page: #f5f5f5; --card: #fff; --ink: #1b1b1b; --soft: #636363; --line: #ddd; --accent: #1f5f8b; --on-accent: #fff; }
+[data-theme="dark"] { --page: #141414; --card: #1f1f1f; --ink: #eee; --soft: #a5a5a5; --line: #383838; --accent: #8cc4ea; --on-accent: #0c2230; }
+
+/* 2. YOUR SCREENS' STYLES: first the phone, one screen at a time; then the desktop, side by side. */
+#app { background: var(--page); color: var(--ink); font: 16px/1.4 var(--font); }
+#app button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+#app button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.page { display: grid; gap: 16px; padding: 20px 16px; }
+.page section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.page section:not(.current) { display: none; }
+@container (min-width: 800px) {
+  .page { grid-template-columns: 1fr 1fr; padding: 32px; }
+  .page section:not(.current) { display: block; }
+  .page .back { display: none; }
+}
+
+/* 5a. THE FLOATING WINDOW: leave it as it is. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c6cad3; }
+#app { position: fixed; inset: 0; overflow-y: auto; container-type: inline-size;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(var(--h) + 40px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+#mock { --x: 9999px; --y: 9999px; position: fixed; z-index: 9; width: min(380px, 100vw - 16px); padding: 10px 12px 12px;
+  left: clamp(8px + env(safe-area-inset-left), var(--x), 100vw - var(--w) - 8px - env(safe-area-inset-right));
+  top: clamp(8px + env(safe-area-inset-top), var(--y), 100dvh - var(--h) - 12px - env(safe-area-inset-bottom));
+  background: #1d1f2b; color: #f3f3f7; border: 2px solid #7a5cff; border-radius: 18px; box-shadow: 0 12px 36px #0007;
+  font: 15px/1.35 -apple-system, "Segoe UI", Roboto, sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#mock button { font: inherit; color: inherit; background: #32354a; border: 0; border-radius: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+#mock button:disabled { opacity: .35; cursor: default; }
+#mock #path { font-weight: 600; }
+#head { display: flex; align-items: center; gap: 8px; color: #b9a9ff; font-size: 13px; }
+#head span { flex: 1; }
+#head::before { content: ""; width: 12px; height: 18px; background: radial-gradient(circle, #8f93ad 1.5px, #0000 2px) 0 0 / 6px 6px; }
+#mock #fold { background: none; min-width: 44px; margin: -6px -8px -4px 0; font-size: 20px; }
+#mock #path, #list button { display: block; width: 100%; text-align: left; }
+#person { color: #b4b7cc; font-size: 13px; }
+#path::after { content: " ▾"; color: #b9a9ff; }
+#list { display: none; max-height: 45vh; overflow-y: auto; touch-action: pan-y; }
+#list button { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-top: 6px; }
+#list small { flex: none; opacity: .7; line-height: 1.6; }
+#list p { margin: 12px 2px 0; color: #b9a9ff; font-size: 13px; font-weight: 600; }
+#short { display: none; }
+#mock button[aria-pressed="true"] { background: #f3f3f7; color: #1d1f2b; }
+#mock.list #list { display: block; }
+#mock.list :is(#say, #go, #quiet) { display: none; }
+#say { margin: 10px 2px; }
+#words { margin: 2px 0 0; min-height: 2.7em; }
+#go { display: flex; gap: 8px; }
+#go button { flex: 1; white-space: nowrap; font-weight: 600; }
+#mock #next { background: #7a5cff; color: #fff; }
+#quiet { margin-top: 10px; font-size: 13px; color: #b4b7cc; }
+#quiet summary { cursor: pointer; padding: 4px 2px; }
+#quiet:not([open]) summary::after { content: " · change"; color: #b9a9ff; }
+#quiet div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#quiet div:empty { display: none; }
+#mock #quiet button { min-height: 36px; padding: 4px 10px; }
+#mock.folded { display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 16px); padding: 4px 4px 4px 12px; border-radius: 28px; }
+.folded :is(#head span, #path, #person, #words, #prev), .folded #quiet, #view { display: none !important; }
+.folded #head { display: contents; }
+.folded #say { margin: 0; min-width: 0; max-width: 150px; white-space: nowrap; font-size: 13px; }
+.folded :is(#short, #count) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.folded #go { flex: none; }
+#mock.folded #fold { order: 1; margin: 0 4px 0 -8px; }
+#mock.folded button { border-radius: 22px; }
+.tap-here { outline: 3px dashed #7a5cff !important; outline-offset: 3px; scroll-margin: 70px 0 calc(var(--h) + 30px + env(safe-area-inset-bottom)); }
+:focus-visible { outline: 3px solid #7a5cff; outline-offset: 2px; }
+@media (min-width: 900px) and (min-height: 600px) {     /* wide screens: the app's desktop layout, or a phone in a frame */
+  #app { padding-bottom: 40px; }
+  #mock { width: 340px; }
+  #view { display: flex !important; }
+  [data-view="phone"] #app { width: 410px; height: min(864px, 96vh); margin: auto; border-radius: 46px; border: 10px solid #111; }
+}
+</style>
+
+<main id="app"><p style="padding: 20px">This preview can't play the mock. Open it in a browser: the mock skill says how.</p></main>
+<aside id="mock" aria-label="Mock controls, not part of the app">
+  <div id="head"><span id="which"></span><button id="fold" data-bar="fold"></button></div>
+  <button id="path" data-bar="list"></button>
+  <div id="list"></div>
+  <div id="say" aria-live="polite"><span id="short"></span><b id="count"></b><span id="person"></span><p id="words"></p></div>
+  <div id="go"><button id="prev" data-bar="prev">‹ Previous</button><button id="next" data-bar="next"></button></div>
+  <details id="quiet"><summary></summary><div id="variants"></div><div id="people"></div>
+    <div id="view"></div><div><button data-bar="theme">Light or dark</button></div></details>
+</aside>
+
+<script>
+// 3. YOUR DATA, ACTIONS AND SCREENS
+// Everything the app knows is in `app`: plain data, no clock and no chance. `screen` says what each person has open.
+const start = () => ({ screen: { sam: 'list', lee: 'list' }, friday: 'not asked' });
+const ACTIONS = {                                        // an action changes `app`; a button calls it: data-do="open:detail"
+  open: screen => { app.screen[person] = screen; },
+  ask: () => { app.friday = 'asked'; },
+  yes: () => { app.friday = 'free'; app.screen.lee = 'list'; },
+  no: () => { app.friday = 'refused'; app.screen.lee = 'list'; },
+  morning: () => { app.friday = 'free'; },               // it happens outside the app: no button, only a step calls it
+};
+const button = (action, label, kind = '') => `<button data-do="${action}" class="${kind}">${label}</button>`;
+function page() {                                        // the whole app, for `person`. The open screen is `current`.
+  const on = screen => (app.screen[person] === screen ? 'current' : ''), answer = button('yes', 'Yes', 'main') + ' ' + button('no', 'No');
+  const asked = person === 'lee' && app.friday === 'asked';
+  return `<div class="page">
+    <section class="${on('list')}"><h1>Days off</h1><p>Sam, Friday: <b>${app.friday}</b></p>
+      ${person === 'sam' && app.friday === 'not asked' ? button('ask', 'Ask for Friday', 'main') : ''}
+      ${asked ? (variant === '1' ? answer : button('open:detail', 'Open', 'main')) : ''}</section>
+    <section class="${on('detail')}">${button('open:list', '‹ Back', 'back')}<h1>Friday</h1><p>Two others work that day.</p>
+      ${asked && variant === '2' ? answer : ''}</section></div>`;
+}
+
+// 4. YOUR VARIANTS, PEOPLE AND PATHS
+// If the app already has this screen, make "Today" one of the variants.
+// A path is one story. Its name says who and what happens, so that nobody has to open it to find out.
+// Its code is the letter of its group and a number. People say "B1 looks wrong", so a code never changes: a new path gets the next number.
+// `from`, if a path has it, prepares `app` before step 1, so that nobody walks through what they've seen already.
+// A step is [who, what, words]. `what` is an action from part 3, or 'look': now we see that person's screen.
+// The words say what to do now: which button to tap, or "Press Next" when there's nothing to tap.
+const VARIANTS = { 1: 'Answer in the list', 2: 'Answer on its own page' };
+const PEOPLE = { sam: 'Sam, asks', lee: 'Lee, decides' };
+const DEVICES = { sam: 'phone', lee: 'desktop' };  // on a wide screen the view follows the person; "change" can still switch it
+const asks = v => [['sam', 'ask', 'Sam wants Friday off. Tap "Ask for Friday", or press Next.'], ['lee', 'look', "Press Next to see Lee's screen."],
+  ...(v === '2' ? [['lee', 'open:detail', 'Lee finds the question. Tap "Open".']] : [])];
+const GROUPS = { A: 'It goes well', B: 'It goes another way' };
+const PATHS = {
+  A1: { name: 'Sam asks for a day off: Lee says yes', end: 'Sam is free on Friday.',
+    steps: v => [...asks(v), ['lee', 'yes', 'Tap "Yes".'], ['sam', 'look', "Press Next to see Sam's screen."]] },
+  B1: { name: 'Sam asks for a day off: Lee says no', end: 'Sam works on Friday, and knows it.',
+    steps: v => [...asks(v), ['lee', 'no', 'Tap "No".'], ['sam', 'look', "Press Next to see Sam's screen."]] },
+  B2: { name: 'Sam asks for a day off: nobody answers', end: 'No answer by morning means yes.',
+    steps: () => [...asks('1').slice(0, 1), ['sam', 'morning', 'Sam waits. Press Next, and the night passes.']] },
+};
+
+// 5b. THE FLOATING WINDOW: leave it as it is.
+const $ = id => document.getElementById(id), link = new URLSearchParams(location.search), root = document.documentElement.dataset;
+const known = (list, key) => (key in list ? key : Object.keys(list)[0]);
+let variant = known(VARIANTS, link.get('v')), path = known(PATHS, (link.get('path') || '').toUpperCase());
+let app, person, step, away, trail;                      // trail: the app before step 1, after step 1, and so on
+let typed = {};                                          // what somebody typed into a field with data-type="name"
+let shown;                                               // the person whose device the view last followed
+const steps = () => PATHS[path].steps(variant), moment = () => JSON.stringify({ person, app });
+
+function act(what) { if (what !== 'look') { const [name, value] = what.split(':'); ACTIONS[name](value); } }
+function go(to) { step = Math.max(0, Math.min(to, trail.length - 1)); ({ person, app } = JSON.parse(trail[step])); away = false; }
+function begin(at) {
+  app = start(); PATHS[path].from?.(); person = steps()[0][0]; trail = [moment()];
+  for (const [who, what] of steps()) { person = who; act(what); trail.push(moment()); }
+  go(at);
+}
+function find() {                                        // after a tap in the app: which step is this?
+  const here = moment(), at = [step + 1, step, trail.indexOf(here)].find(i => trail[i] === here);
+  away = at === undefined; if (!away) step = at;
+}
+const after = () => Object.keys(PATHS)[Object.keys(PATHS).indexOf(path) + 1];
+const BAR = {
+  next() { if (away) go(step); else if (step < trail.length - 1) go(step + 1); else BAR.path(after()); },
+  prev() { go(away ? step : step - 1); },
+  path(key) { path = key; typed = {}; begin(0); },
+  variant(key) {                                         // the same moment in the other variant: before the next action both have
+    const old = steps(), nth = (list, i) => list.slice(0, i).filter(one => one[1] === list[i][1]).length;
+    variant = key;
+    const at = old.slice(step).map((one, i) => steps().findIndex((other, j) => other[1] === one[1] && nth(steps(), j) === nth(old, step + i)));
+    begin(at.find(i => i >= 0) ?? Infinity);
+  },
+  person(key) { person = key; find(); },
+  view(key) { root.view = key; link.set('view', key); },
+  theme() { root.theme = root.theme === 'dark' ? 'light' : 'dark'; link.set('t', root.theme); },
+  list() { $('mock').classList.toggle('list'); },
+  fold() { $('mock').classList.toggle('folded'); $('mock').classList.remove('list'); },
+};
+function draw() {
+  if (person !== shown) { shown = person; if (DEVICES[person]) BAR.view(DEVICES[person]); }
+  const all = steps(), now = away ? null : all[step], paths = Object.keys(PATHS), folded = $('mock').classList.contains('folded');
+  const choice = (name, list, on) => Object.entries(list).map(([key, text]) =>
+    `<button data-bar="${name}:${key}" aria-pressed="${key === on}">${text}</button>`).join('');
+  const change = (name, list, on) => Object.keys(list).length > 1 ? choice(name, list, on) : '';   // one choice is no choice
+  const letters = Object.fromEntries(Object.entries(VARIANTS).map(([key, text]) => [key, `${key} · ${text}`]));
+  $('which').textContent = `Mock controls · path ${paths.indexOf(path) + 1} of ${paths.length}`;
+  $('path').textContent = $('short').textContent = `${path} · ${PATHS[path].name}`;
+  $('path').setAttribute('aria-expanded', $('mock').classList.contains('list'));
+  const names = Object.fromEntries(paths.map(key => [key, `<span>${key} · ${PATHS[key].name}</span><small>${PATHS[key].steps(variant).length + 1} steps</small>`]));
+  $('list').innerHTML = Object.entries(GROUPS).map(([letter, title]) =>
+    `<p>${letter} · ${title}</p>` + choice('path', Object.fromEntries(Object.entries(names).filter(([key]) => key[0] === letter)), path)).join('');
+  $('count').textContent = away ? 'Off the path' : `Step ${step + 1} of ${all.length + 1}`;
+  $('person').textContent = ` · You are ${PEOPLE[person]}`;
+  $('words').textContent = away ? 'Look around as long as you like. The path waits for you.' : now ? now[2] : `The end. ${PATHS[path].end}`;
+  $('prev').disabled = !away && !step;
+  $('next').textContent = away ? `Back to step ${step + 1}` : now ? 'Next ›' : after() ? `Next: ${after()} ›` : 'Done';
+  $('next').disabled = !away && !now && !after();
+  $('fold').textContent = folded ? '+' : '–'; $('fold').setAttribute('aria-label', folded ? 'Open' : 'Fold');
+  $('quiet').firstChild.textContent = `Variant ${letters[variant]}`;
+  $('variants').innerHTML = change('variant', letters, variant);
+  $('people').innerHTML = change('person', Object.fromEntries(Object.entries(PEOPLE).map(([key, text]) => [key, text.split(',')[0]])), person);
+  $('view').innerHTML = choice('view', { desktop: 'Desktop', phone: 'Phone' }, root.view);
+  $('app').innerHTML = page();
+  if (now && now[0] === person) [...$('app').querySelectorAll(`[data-do="${now[1]}"]`)].find(el => el.getClientRects().length)?.classList.add('tap-here');
+  for (const [key, value, usual] of [['path', path], ['v', variant, Object.keys(VARIANTS)[0]], ['step', String(step + 1), '1']]) value === usual ? link.delete(key) : link.set(key, value);
+  try { history.replaceState(null, '', '?' + link); } catch { /* some browsers refuse this for a file opened from the disk */ }
+  settle();
+}
+
+// The window stays where you put it. It only steps aside when it would cover the button to tap.
+const spot = { x: innerWidth < 900 ? 9999 : 0, y: 9999 };  // at first: the bottom, where a thumb is; on a desktop bottom left
+let drag, dragged;
+function put(x, y) { $('mock').style.setProperty('--x', x + 'px'); $('mock').style.setProperty('--y', y + 'px'); }
+function settle() {
+  const box = $('mock'), target = document.querySelector('.tap-here');
+  document.documentElement.style.setProperty('--w', box.offsetWidth + 'px');
+  document.documentElement.style.setProperty('--h', box.offsetHeight + 'px');
+  put(spot.x, spot.y);
+  if (!target) return;
+  target.scrollIntoView({ block: 'nearest' });
+  const t = target.getBoundingClientRect(), b = box.getBoundingClientRect(), gap = 12;
+  if (t.left < b.right + gap && t.right > b.left - gap && t.top < b.bottom + gap && t.bottom > b.top - gap)
+    put(spot.x, t.top - b.height - gap > 8 ? t.top - b.height - gap : t.bottom + gap);
+}
+addEventListener('pointerdown', event => {
+  const b = $('mock').getBoundingClientRect(); dragged = false;
+  if (event.target.closest('#mock') && !event.target.closest('#list')) drag = { x: event.clientX, y: event.clientY, left: b.left, top: b.top };
+});
+addEventListener('pointermove', event => {
+  if (!drag || (!dragged && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8)) return;
+  if (!dragged) { dragged = true; $('mock').setPointerCapture(event.pointerId); }
+  put(spot.x = drag.left + event.clientX - drag.x, spot.y = drag.top + event.clientY - drag.y);
+});
+for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => { drag = null; });
+addEventListener('resize', settle);
+$('quiet').addEventListener('toggle', settle);
+document.addEventListener('click', event => {
+  if (dragged) { dragged = false; return; }
+  const open = $('mock').classList.contains('list'), target = event.target.closest('[data-do], [data-bar]'), before = person + app.screen[person] + path;
+  if (open && !event.target.closest('#mock')) { $('mock').classList.remove('list'); if (!target) draw(); }   // a tap beside the list closes it
+  if (!target) return;
+  if (target.dataset.do) { act(target.dataset.do); find(); }
+  else { const [name, key] = target.dataset.bar.split(':'); BAR[name](key); if (name === 'path') $('mock').classList.remove('list'); }
+  if (target.closest('#quiet') && innerWidth < 900) $('quiet').open = false;
+  draw();
+  if (!open) $('list').querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
+  if (before !== person + app.screen[person] + path) {
+    $('app').scrollTop = 0;
+    if ($('app').clientWidth >= 800) $('app').querySelector('.current')?.scrollIntoView({ block: 'nearest' });  // beside the others: show it
+    settle();
+  }
+});
+document.addEventListener('input', event => { const name = event.target.dataset.type; if (name) typed[name] = event.target.value; });
+root.theme = link.get('t') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.view = link.get('view') || 'desktop';
+begin((Number(link.get('step')) || 1) - 1);
+if (link.get('view')) shown = person;                    // a link's view wins at the start
+draw();
+window.mock = { BAR, draw, get state() { return { variant, path, person, step, steps: steps().length, away, app }; } };  // for checks
+</script>
+</html>

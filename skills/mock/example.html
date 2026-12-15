@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Example mock: a checkout</title>
+<!--
+  A FINISHED EXAMPLE, to look at. Invented shop, person and prices; nothing is sent, stored or paid.
+  Starting your own mock? Copy template.html, not this file. Parts 1 to 4 are this example's; part 5, the floating window, is the same in both.
+  Link to one moment: ?path=B1&step=6&v=2&t=dark&view=phone  (path, step, variant, theme, view on a wide screen)
+-->
+
+<style>
+/* 1. THE SHOP'S LOOK */
+:root { --font: -apple-system, "Segoe UI", Roboto, sans-serif; --page: #f3f5f4; --card: #fff; --ink: #17201d; --soft: #5d6965; --line: #d9dfdc;
+  --accent: #14584a; --on-accent: #fff; --bad: #a3271d; --bad-bg: #fcecea; --art: #e6ece9; }
+[data-theme="dark"] { --page: #101413; --card: #1a201e; --ink: #e9eeec; --soft: #9daaa5; --line: #323b38;
+  --accent: #8fd3bf; --on-accent: #0a2a22; --bad: #ffa298; --bad-bg: #3a1e1b; --art: #dfe7e3; }
+
+/* 2. THE SCREENS' STYLES: first the phone, everything in one column */
+#app { background: var(--page); color: var(--ink); font: 16px/1.45 var(--font); }
+#app :is(h1, h2, p) { margin: 0; }
+#app h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+#app h2 { font-size: 18px; }
+#app header { background: var(--card); border-bottom: 1px solid var(--line); }
+#app header div { display: flex; align-items: center; gap: 14px; min-height: 56px; max-width: 1080px; margin: auto; padding: 0 16px; }
+.shop { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.sum { margin-left: auto; font-weight: 600; }
+#app button { font: 600 16px var(--font); min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--accent); padding: 0; cursor: pointer; }
+#app button.main { width: 100%; min-height: 52px; padding: 8px 16px; background: var(--accent); color: var(--on-accent); }
+.page { display: grid; gap: 14px; max-width: 1080px; margin: auto; padding: 20px 16px; }
+.box { min-width: 0; display: grid; gap: 14px; padding: 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.soft, #app label { color: var(--soft); font-size: 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row > :last-child { flex: none; }
+.row, .thing { font-variant-numeric: tabular-nums; }
+.total { border-top: 1px solid var(--line); padding-top: 14px; font-size: 19px; font-weight: 700; }
+.thing { display: grid; grid-template-columns: 64px auto 1fr; gap: 4px 12px; align-items: center; }
+.thing svg { width: 64px; height: 64px; border-radius: 10px; background: var(--art); grid-row: span 2; }
+.thing span { grid-column: span 2; }
+.thing > b { text-align: right; }
+.many { display: flex; align-items: center; }
+#app .many button { width: 40px; border: 1px solid var(--line); font-size: 20px; }
+.many b { min-width: 32px; text-align: center; }
+.fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.fields label { grid-column: span 6; scroll-margin-top: 116px; }
+.fields .half { grid-column: span 3; }
+.fields input { display: block; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; font: 16px var(--font); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.no { padding: 12px 14px; border-radius: 10px; background: var(--bad-bg); color: var(--bad); }
+.number { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; font-size: 14px; background: var(--line); }
+.current .number { background: var(--accent); color: var(--on-accent); }
+.wait { display: inline-block; width: 1em; height: 1em; margin-right: 10px; vertical-align: -.12em; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: turn 1s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .wait { animation-duration: 6s; } }
+.news { justify-items: start; padding: 28px 20px; }
+.sign { width: 44px; height: 44px; margin: 0; color: var(--accent); }
+@container (max-width: 799px) { .later > :not(h2) { display: none; } }
+@container (min-width: 800px) {                         /* the same on a desktop: the order stays in sight on the right */
+  #app header div { padding: 0 24px; }
+  .sum { display: none; }
+  .page { grid-template: auto auto auto 1fr / minmax(0, 1fr) 360px; gap: 16px 24px; padding: 32px 24px; }
+  .page > * { grid-column: 1; }
+  .page > .order { grid-area: 2 / 2 / 5; align-self: start; }
+  .news + .order { grid-row-start: 1 !important; }
+  .box { padding: 22px 24px; }
+  .news { padding: 40px; }
+}
+
+/* 5a. THE FLOATING WINDOW: leave it as it is. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c6cad3; }
+#app { position: fixed; inset: 0; overflow-y: auto; container-type: inline-size;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(var(--h) + 40px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+#mock { --x: 9999px; --y: 9999px; position: fixed; z-index: 9; width: min(380px, 100vw - 16px); padding: 10px 12px 12px;
+  left: clamp(8px + env(safe-area-inset-left), var(--x), 100vw - var(--w) - 8px - env(safe-area-inset-right));
+  top: clamp(8px + env(safe-area-inset-top), var(--y), 100dvh - var(--h) - 12px - env(safe-area-inset-bottom));
+  background: #1d1f2b; color: #f3f3f7; border: 2px solid #7a5cff; border-radius: 18px; box-shadow: 0 12px 36px #0007;
+  font: 15px/1.35 -apple-system, "Segoe UI", Roboto, sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#mock button { font: inherit; color: inherit; background: #32354a; border: 0; border-radius: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+#mock button:disabled { opacity: .35; cursor: default; }
+#mock #path { font-weight: 600; }
+#head { display: flex; align-items: center; gap: 8px; color: #b9a9ff; font-size: 13px; }
+#head span { flex: 1; }
+#head::before { content: ""; width: 12px; height: 18px; background: radial-gradient(circle, #8f93ad 1.5px, #0000 2px) 0 0 / 6px 6px; }
+#mock #fold { background: none; min-width: 44px; margin: -6px -8px -4px 0; font-size: 20px; }
+#mock #path, #list button { display: block; width: 100%; text-align: left; }
+#person { color: #b4b7cc; font-size: 13px; }
+#path::after { content: " ▾"; color: #b9a9ff; }
+#list { display: none; max-height: 45vh; overflow-y: auto; touch-action: pan-y; }
+#list button { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-top: 6px; }
+#list small { flex: none; opacity: .7; line-height: 1.6; }
+#list p { margin: 12px 2px 0; color: #b9a9ff; font-size: 13px; font-weight: 600; }
+#short { display: none; }
+#mock button[aria-pressed="true"] { background: #f3f3f7; color: #1d1f2b; }
+#mock.list #list { display: block; }
+#mock.list :is(#say, #go, #quiet) { display: none; }
+#say { margin: 10px 2px; }
+#words { margin: 2px 0 0; min-height: 2.7em; }
+#go { display: flex; gap: 8px; }
+#go button { flex: 1; white-space: nowrap; font-weight: 600; }
+#mock #next { background: #7a5cff; color: #fff; }
+#quiet { margin-top: 10px; font-size: 13px; color: #b4b7cc; }
+#quiet summary { cursor: pointer; padding: 4px 2px; }
+#quiet:not([open]) summary::after { content: " · change"; color: #b9a9ff; }
+#quiet div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#quiet div:empty { display: none; }
+#mock #quiet button { min-height: 36px; padding: 4px 10px; }
+#mock.folded { display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 16px); padding: 4px 4px 4px 12px; border-radius: 28px; }
+.folded :is(#head span, #path, #person, #words, #prev), .folded #quiet, #view { display: none !important; }
+.folded #head { display: contents; }
+.folded #say { margin: 0; min-width: 0; max-width: 150px; white-space: nowrap; font-size: 13px; }
+.folded :is(#short, #count) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.folded #go { flex: none; }
+#mock.folded #fold { order: 1; margin: 0 4px 0 -8px; }
+#mock.folded button { border-radius: 22px; }
+.tap-here { outline: 3px dashed #7a5cff !important; outline-offset: 3px; scroll-margin: 70px 0 calc(var(--h) + 30px + env(safe-area-inset-bottom)); }
+:focus-visible { outline: 3px solid #7a5cff; outline-offset: 2px; }
+@media (min-width: 900px) and (min-height: 600px) {     /* wide screens: the app's desktop layout, or a phone in a frame */
+  #app { padding-bottom: 40px; }
+  #mock { width: 340px; }
+  #view { display: flex !important; }
+  [data-view="phone"] #app { width: 410px; height: min(864px, 96vh); margin: auto; border-radius: 46px; border: 10px solid #111; }
+}
+</style>
+
+<main id="app"><p style="padding: 20px">This preview can't play the mock. Open it in a browser: the mock skill says how.</p></main>
+<aside id="mock" aria-label="Mock controls, not part of the app">
+  <div id="head"><span id="which"></span><button id="fold" data-bar="fold"></button></div>
+  <button id="path" data-bar="list"></button>
+  <div id="list"></div>
+  <div id="say" aria-live="polite"><span id="short"></span><b id="count"></b><span id="person"></span><p id="words"></p></div>
+  <div id="go"><button id="prev" data-bar="prev">‹ Previous</button><button id="next" data-bar="next"></button></div>
+  <details id="quiet"><summary></summary><div id="variants"></div><div id="people"></div>
+    <div id="view"></div><div><button data-bar="theme">Light or dark</button></div></details>
+</aside>
+
+<script>
+// 3. DATA, ACTIONS AND SCREENS
+// Fennimoor sells things for the kitchen. Every amount is worked out from `app`, in pence, so the numbers agree on every screen.
+const start = () => ({ screen: { sam: 'cart' }, many: { mug: 2, towels: 1, board: 1 }, filled: false, card: '', refused: '', lacks: '', gone: '', paying: false });
+const GOODS = {
+  mug: ['Stoneware mug, 300 ml', 1400, '<path d="M18 20h24v22a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#4d7a8c"/><path d="M42 26h4a5 5 0 0 1 0 12h-4" fill="none" stroke="#4d7a8c" stroke-width="4"/>'],
+  towels: ['Linen tea towels, set of two', 1650, '<path d="M15 18h34v12H15z" fill="#c98a5b"/><path d="M15 34h34v12H15z" fill="#f7f2ea"/><path d="M15 38h34M15 42h34" stroke="#c98a5b" stroke-width="2"/>'],
+  board: ['Oak chopping board, medium', 3200, '<rect x="17" y="11" width="30" height="42" rx="6" fill="#b98d5e"/><rect x="22" y="22" width="20" height="26" rx="3" fill="none" stroke="#94693f" stroke-width="2"/><circle cx="32" cy="16.500" r="2.500" fill="#e6ece9"/>'],
+};
+const SAM = { name: ['Full name', 'Sam Oyelaran-Whitcombe'], street: ['Address', 'Flat 3, 22 Alder Lane'], town: ['Town', 'Bristol', 'half'], code: ['Postcode', 'BS6 0QV', 'half'], mobile: ['Mobile, for news about the delivery', '07700 900321'] };
+const DELIVERY = 390, money = pence => '£' + (pence / 100).toFixed(2);
+const cart = () => Object.entries(app.many).filter(([, many]) => many);
+const total = () => Object.entries(app.many).reduce((sum, [key, many]) => sum + many * GOODS[key][1], DELIVERY);
+const safe = text => text.replace(/[&<>"]/g, sign => `&#${sign.charCodeAt()};`);
+const said = key => safe(typed[key] || SAM[key][1]);     // what Sam typed, or what the browser filled in
+
+const lacks = to => (!app.filled ? 'delivery' : to !== 'payment' && !app.card ? 'card' : '');
+const ACTIONS = {
+  open: screen => { app.screen.sam = screen; app.lacks = ''; },
+  checkout: () => ACTIONS.open(variant === '1' ? 'checkout' : app.filled ? 'payment' : 'delivery'),
+  next: screen => { app.lacks = lacks(screen); if (!app.lacks) ACTIONS.open(screen); },
+  more: key => { app.many[key]++; },
+  less: key => { app.many[key]--; },
+  fill: () => { app.filled = true; app.lacks = ''; },
+  card: () => { app.card = app.refused ? '7306' : '4821'; app.lacks = ''; },
+  change: () => { app.card = ''; if (variant === '2') ACTIONS.open('payment'); },
+  pay: () => { app.lacks = lacks('pay'); app.paying = !app.lacks; },
+  // What the bank and the shop answer has no button. Only a step calls it.
+  paid: () => { app.paying = false; ACTIONS.open('done'); },
+  slow: () => { app.paying = false; ACTIONS.open('checking'); },
+  declined: () => { app.paying = false; app.refused = app.card; ACTIONS.change(); },
+  soldout: () => { app.paying = false; app.gone = 'towels'; app.many.towels = 0; },
+};
+
+const button = (action, label, kind = '') => `<button data-do="${action}" class="${kind}">${label}</button>`;
+// An empty field fills itself on a tap, as in a browser that knows Sam. After that it can be typed in. The card can't: nobody should type a real one here.
+const field = (label, kind, empty, value, type) => `<label class="${kind}" ${empty ? `data-do="${empty}"` : ''}>${label}<input autocomplete="off" value="${value}" ${type && !empty ? `data-type="${type}"` : 'readonly'}></label>`;
+const line = (text, action) => `<div class="row"><p>${text}</p>${button(action, 'Change')}</div>`;
+const problem = (when, text) => (when ? `<p class="no">${text}</p>` : '');
+
+const addressForm = () => `${problem(app.lacks === 'delivery', 'Please fill this in first.')}
+  <div class="fields">${Object.entries(SAM).map(([key, [label, known, kind = '']]) => field(label, kind, app.filled ? '' : 'fill', app.filled ? safe(typed[key] ?? known) : '', key)).join('')}</div>`;
+const cardForm = () => (app.card ? line(`Card ending in ${app.card}`, 'change') : `${problem(app.refused, `Your bank declined the card ending in ${app.refused}. Nothing was charged. Please use another.`)}
+  ${problem(app.lacks === 'card', 'Please add a card first.')}
+  <div class="fields">${field('Card number', '', 'card', '')}${field('Expires', 'half', 'card', '')}${field('Security code', 'half', 'card', '')}</div>`);
+const pay = () => (app.paying ? `<button class="main" disabled><i class="wait"></i>Paying ${money(total())}</button>` : button('pay', `Pay ${money(total())}`, 'main'));
+
+// On one page every part is open. Step by step, one is; the others show what Sam has entered.
+const title = (number, text) => `<h2>${variant === '2' ? `<span class="number">${number}</span>` : ''}${text}</h2>`;
+const part = (number, name, text, open, closed) => `<section class="box ${app.screen.sam === name ? 'current' : ''}">${title(number, text)}${variant === '1' || app.screen.sam === name ? open : closed}</section>`;
+const on = (to, label) => (variant === '2' ? button('next:' + to, label, 'main') : '');
+const form = screen => part(1, 'delivery', 'Delivery', addressForm() + on('payment', 'Continue to payment'), line(`${said('name')}<br>${said('street')}<br>${said('town')} ${said('code')}`, 'open:delivery'))
+  + part(2, 'payment', 'Payment', cardForm() + on('review', 'Continue to review'), app.card ? cardForm() : '')
+  + (variant === '1' ? order('<h2>Your order</h2>', pay()) : order(title(3, 'Review and pay'), screen === 'review' ? pay() : '', screen === 'review' ? 'current' : 'later'));
+const rows = list => list.map(([text, pence]) => `<div class="row"><span>${text}</span><span>${money(pence)}</span></div>`).join('');
+const order = (top, end = '', kind = '') => `<section class="box order ${kind}">${top}
+  ${problem(end && app.gone, 'Sorry, the tea towels have just sold out. Nothing was charged. This is your order without them.')}
+  ${top ? rows(cart().map(([key, many]) => [`${many} × ${GOODS[key][0]}`, many * GOODS[key][1]])) : ''}${rows([['Delivery, 2 to 3 days', DELIVERY]])}
+  <div class="row total"><span>Total</span><span>${money(total())}</span></div>${top ? `<p class="soft">Includes ${money(total() / 6)} VAT</p>` : ''}${end}</section>`;
+const news = (sign, head, text) => `<section class="box news">${sign}<h1>${head}</h1>${text.map(one => `<p>${one}</p>`).join('')}</section>${order('<h2>Your order</h2>')}`;
+
+const SCREENS = {
+  cart: () => `<h1>Your cart</h1>${order('', button('checkout', 'Checkout', 'main'))}<section class="box">${cart().map(([key, many, [name, price, art] = GOODS[key]]) => `<div class="thing">
+    <svg viewBox="0 0 64 64" aria-hidden="true">${art}</svg><span>${name}</span>
+    <div class="many">${many > 1 ? button('less:' + key, '−') : ''}<b>${many}</b>${button('more:' + key, '+')}</div><b>${money(price * many)}</b></div>`).join('')}</section>`,
+  checking: () => news('<i class="wait sign"></i>', 'Checking your payment', ["This takes a little longer than usual. You don't have to do anything.",
+    `We'll text ${said('mobile')} as soon as the bank has answered. You can close this page.`]),
+  done: () => news('<svg class="sign" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="currentColor"/><path d="m13 23 6 6 12-13" fill="none" stroke="var(--card)" stroke-width="4"/></svg>',
+    `Thank you, ${said('name').split(' ')[0]}`, [`Your order 20418 is confirmed. ${money(total())} was paid with the card ending in ${app.card}.`, `It arrives in 2 to 3 days:<br>${said('name')}<br>${said('street')}<br>${said('town')} ${said('code')}`]),
+};
+function page() {
+  const screen = app.screen.sam, buying = !SCREENS[screen];
+  return `<div ${app.paying ? 'inert' : ''}><header><div>${buying ? button('open:cart', '‹ Cart') : ''}<span class="shop">Fennimoor</span>${buying ? `<span class="sum">${money(total())}</span>` : ''}</div></header>
+    <div class="page">${buying ? '<h1>Checkout</h1>' + form(screen) : SCREENS[screen]()}</div></div>`;
+}
+
+// 4. VARIANTS, PEOPLE AND PATHS
+const VARIANTS = { 1: 'One page', 2: 'Step by step' };
+const PEOPLE = { sam: 'Sam, a customer' };
+const DEVICES = {};
+const sam = (what, words) => ['sam', what, words], next = (v, to) => (v === '2' ? [sam('next:' + to, `Tap "Continue to ${to}".`)] : []);
+const address = v => [sam('checkout', 'Sam wants to buy four things. Tap "Checkout", or press Next.'),
+  sam('fill', `Tap "Full name", and Sam's browser fills in the address.`), ...next(v, 'payment')];
+const card = v => [sam('card', 'Tap "Card number", and the browser fills in the card.'), ...next(v, 'review'), sam('pay', 'Everything is there. Tap "Pay".')];
+const paid = sam('paid', 'The bank is asked. Press Next, and it says yes.');
+const GROUPS = { A: 'It goes well', B: 'The payment', C: 'The cart' };
+const PATHS = {
+  A1: { name: 'Sam pays, and it works', end: 'Sam has paid, and knows what happens next.', steps: v => [...address(v), ...card(v), paid] },
+  A2: { name: 'Sam buys again, and the address is known', end: 'Sam has paid without typing an address.', from: () => { app.filled = true; },
+    steps: v => [sam('checkout', 'Sam bought something here last month. Tap "Checkout".'), ...card(v), paid] },
+  B1: { name: 'The card is declined, and another one works', end: "Sam has paid with the second card, and didn't type anything twice.",
+    steps: v => [...address(v), ...card(v), sam('declined', 'The bank is asked. Press Next, and it says no.'),
+      sam('card', 'The address is still there. Tap "Card number" to use another card.'), ...next(v, 'review'), sam('pay', 'Tap "Pay" again.'), paid] },
+  B2: { name: 'The confirmation is slow', end: 'Sam has paid once, and was never asked to pay again.',
+    steps: v => [...address(v), ...card(v), sam('slow', 'The bank is asked. Press Next: ten seconds pass without an answer.'),
+      sam('paid', 'Sam knows that nothing is lost. Press Next, and the answer arrives.')] },
+  C1: { name: 'Something sells out while Sam pays', end: "Sam has paid for what's there, and only for that.",
+    steps: v => [...address(v), ...card(v), sam('soldout', 'The shop looks for the goods. Press Next: the tea towels are gone.'),
+      sam('pay', 'Nothing was charged, and the total is a new one. Tap "Pay".'), paid] },
+  C2: { name: 'Sam takes one mug less', end: "Sam has paid for one mug, and didn't type the address again.",
+    steps: v => [...address(v), sam('open:cart', 'One mug is enough. Tap "‹ Cart".'), sam('less:mug', 'Tap "−" under the mugs.'),
+      sam('checkout', 'The total is lower. Tap "Checkout".'), ...card(v), paid] },
+};
+
+// 5b. THE FLOATING WINDOW: leave it as it is.
+const $ = id => document.getElementById(id), link = new URLSearchParams(location.search), root = document.documentElement.dataset;
+const known = (list, key) => (key in list ? key : Object.keys(list)[0]);
+let variant = known(VARIANTS, link.get('v')), path = known(PATHS, (link.get('path') || '').toUpperCase());
+let app, person, step, away, trail;                      // trail: the app before step 1, after step 1, and so on
+let typed = {};                                          // what somebody typed into a field with data-type="name"
+let shown;                                               // the person whose device the view last followed
+const steps = () => PATHS[path].steps(variant), moment = () => JSON.stringify({ person, app });
+
+function act(what) { if (what !== 'look') { const [name, value] = what.split(':'); ACTIONS[name](value); } }
+function go(to) { step = Math.max(0, Math.min(to, trail.length - 1)); ({ person, app } = JSON.parse(trail[step])); away = false; }
+function begin(at) {
+  app = start(); PATHS[path].from?.(); person = steps()[0][0]; trail = [moment()];
+  for (const [who, what] of steps()) { person = who; act(what); trail.push(moment()); }
+  go(at);
+}
+function find() {                                        // after a tap in the app: which step is this?
+  const here = moment(), at = [step + 1, step, trail.indexOf(here)].find(i => trail[i] === here);
+  away = at === undefined; if (!away) step = at;
+}
+const after = () => Object.keys(PATHS)[Object.keys(PATHS).indexOf(path) + 1];
+const BAR = {
+  next() { if (away) go(step); else if (step < trail.length - 1) go(step + 1); else BAR.path(after()); },
+  prev() { go(away ? step : step - 1); },
+  path(key) { path = key; typed = {}; begin(0); },
+  variant(key) {                                         // the same moment in the other variant: before the next action both have
+    const old = steps(), nth = (list, i) => list.slice(0, i).filter(one => one[1] === list[i][1]).length;
+    variant = key;
+    const at = old.slice(step).map((one, i) => steps().findIndex((other, j) => other[1] === one[1] && nth(steps(), j) === nth(old, step + i)));
+    begin(at.find(i => i >= 0) ?? Infinity);
+  },
+  person(key) { person = key; find(); },
+  view(key) { root.view = key; link.set('view', key); },
+  theme() { root.theme = root.theme === 'dark' ? 'light' : 'dark'; link.set('t', root.theme); },
+  list() { $('mock').classList.toggle('list'); },
+  fold() { $('mock').classList.toggle('folded'); $('mock').classList.remove('list'); },
+};
+function draw() {
+  if (person !== shown) { shown = person; if (DEVICES[person]) BAR.view(DEVICES[person]); }
+  const all = steps(), now = away ? null : all[step], paths = Object.keys(PATHS), folded = $('mock').classList.contains('folded');
+  const choice = (name, list, on) => Object.entries(list).map(([key, text]) =>
+    `<button data-bar="${name}:${key}" aria-pressed="${key === on}">${text}</button>`).join('');
+  const change = (name, list, on) => Object.keys(list).length > 1 ? choice(name, list, on) : '';   // one choice is no choice
+  const letters = Object.fromEntries(Object.entries(VARIANTS).map(([key, text]) => [key, `${key} · ${text}`]));
+  $('which').textContent = `Mock controls · path ${paths.indexOf(path) + 1} of ${paths.length}`;
+  $('path').textContent = $('short').textContent = `${path} · ${PATHS[path].name}`;
+  $('path').setAttribute('aria-expanded', $('mock').classList.contains('list'));
+  const names = Object.fromEntries(paths.map(key => [key, `<span>${key} · ${PATHS[key].name}</span><small>${PATHS[key].steps(variant).length + 1} steps</small>`]));
+  $('list').innerHTML = Object.entries(GROUPS).map(([letter, title]) =>
+    `<p>${letter} · ${title}</p>` + choice('path', Object.fromEntries(Object.entries(names).filter(([key]) => key[0] === letter)), path)).join('');
+  $('count').textContent = away ? 'Off the path' : `Step ${step + 1} of ${all.length + 1}`;
+  $('person').textContent = ` · You are ${PEOPLE[person]}`;
+  $('words').textContent = away ? 'Look around as long as you like. The path waits for you.' : now ? now[2] : `The end. ${PATHS[path].end}`;
+  $('prev').disabled = !away && !step;
+  $('next').textContent = away ? `Back to step ${step + 1}` : now ? 'Next ›' : after() ? `Next: ${after()} ›` : 'Done';
+  $('next').disabled = !away && !now && !after();
+  $('fold').textContent = folded ? '+' : '–'; $('fold').setAttribute('aria-label', folded ? 'Open' : 'Fold');
+  $('quiet').firstChild.textContent = `Variant ${letters[variant]}`;
+  $('variants').innerHTML = change('variant', letters, variant);
+  $('people').innerHTML = change('person', Object.fromEntries(Object.entries(PEOPLE).map(([key, text]) => [key, text.split(',')[0]])), person);
+  $('view').innerHTML = choice('view', { desktop: 'Desktop', phone: 'Phone' }, root.view);
+  $('app').innerHTML = page();
+  if (now && now[0] === person) [...$('app').querySelectorAll(`[data-do="${now[1]}"]`)].find(el => el.getClientRects().length)?.classList.add('tap-here');
+  for (const [key, value, usual] of [['path', path], ['v', variant, Object.keys(VARIANTS)[0]], ['step', String(step + 1), '1']]) value === usual ? link.delete(key) : link.set(key, value);
+  try { history.replaceState(null, '', '?' + link); } catch { /* some browsers refuse this for a file opened from the disk */ }
+  settle();
+}
+
+// The window stays where you put it. It only steps aside when it would cover the button to tap.
+const spot = { x: innerWidth < 900 ? 9999 : 0, y: 9999 };  // at first: the bottom, where a thumb is; on a desktop bottom left
+let drag, dragged;
+function put(x, y) { $('mock').style.setProperty('--x', x + 'px'); $('mock').style.setProperty('--y', y + 'px'); }
+function settle() {
+  const box = $('mock'), target = document.querySelector('.tap-here');
+  document.documentElement.style.setProperty('--w', box.offsetWidth + 'px');
+  document.documentElement.style.setProperty('--h', box.offsetHeight + 'px');
+  put(spot.x, spot.y);
+  if (!target) return;
+  target.scrollIntoView({ block: 'nearest' });
+  const t = target.getBoundingClientRect(), b = box.getBoundingClientRect(), gap = 12;
+  if (t.left < b.right + gap && t.right > b.left - gap && t.top < b.bottom + gap && t.bottom > b.top - gap)
+    put(spot.x, t.top - b.height - gap > 8 ? t.top - b.height - gap : t.bottom + gap);
+}
+addEventListener('pointerdown', event => {
+  const b = $('mock').getBoundingClientRect(); dragged = false;
+  if (event.target.closest('#mock') && !event.target.closest('#list')) drag = { x: event.clientX, y: event.clientY, left: b.left, top: b.top };
+});
+addEventListener('pointermove', event => {
+  if (!drag || (!dragged && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8)) return;
+  if (!dragged) { dragged = true; $('mock').setPointerCapture(event.pointerId); }
+  put(spot.x = drag.left + event.clientX - drag.x, spot.y = drag.top + event.clientY - drag.y);
+});
+for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => { drag = null; });
+addEventListener('resize', settle);
+$('quiet').addEventListener('toggle', settle);
+document.addEventListener('click', event => {
+  if (dragged) { dragged = false; return; }
+  const open = $('mock').classList.contains('list'), target = event.target.closest('[data-do], [data-bar]'), before = person + app.screen[person] + path;
+  if (open && !event.target.closest('#mock')) { $('mock').classList.remove('list'); if (!target) draw(); }   // a tap beside the list closes it
+  if (!target) return;
+  if (target.dataset.do) { act(target.dataset.do); find(); }
+  else { const [name, key] = target.dataset.bar.split(':'); BAR[name](key); if (name === 'path') $('mock').classList.remove('list'); }
+  if (target.closest('#quiet') && innerWidth < 900) $('quiet').open = false;
+  draw();
+  if (!open) $('list').querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest' });
+  if (before !== person + app.screen[person] + path) {
+    $('app').scrollTop = 0;
+    if ($('app').clientWidth >= 800) $('app').querySelector('.current')?.scrollIntoView({ block: 'nearest' });  // beside the others: show it
+    settle();
+  }
+});
+document.addEventListener('input', event => { const name = event.target.dataset.type; if (name) typed[name] = event.target.value; });
+root.theme = link.get('t') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.view = link.get('view') || 'desktop';
+begin((Number(link.get('step')) || 1) - 1);
+if (link.get('view')) shown = person;                    // a link's view wins at the start
+draw();
+window.mock = { BAR, draw, get state() { return { variant, path, person, step, steps: steps().length, away, app }; } };  // for checks
+</script>
+</html>

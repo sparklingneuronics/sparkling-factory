@@ -1,0 +1,59 @@
+# Night of 4 March 2027
+
+*An invented example: the shop from the example mock. This is what `docs/factory/nights/2027-03-04.md` could look like in the morning.*
+
+**The owner:** "off to bed. build the checkout like in the mock, I'll look tomorrow"
+
+**Goes on:** build CHK-2 (the checkout on one page, variant 1 of the mock, all paths from A1 to C2), with the payment service's test mode · the receipt that shows the wrong day, reported on Monday: find out why, and fix it
+**Waits for the owner:** merges and pushes · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
+**Limit:** at most 10 agents in all, 2 at once, models up to Opus xhigh
+**End:** 07:00, or when nothing on the list can go on
+
+**Ended** 03:10, nothing left that could go on. 8 agents, about four and a half hours.
+
+## In the morning
+
+1. **Ready to look at:** the checkout, branch `one-page`. Put two mugs in the cart, tap "Checkout" and pay with the test card that gets declined: path B1 of the mock.
+2. **Ready too:** the receipt, branch `receipt-day`. You only see it on an order made after 23:00.
+3. **Decided for you:** CHK-4 is the one I'm least sure of.
+4. **Not done:** orders whose payment is never confirmed. See CHK-5.
+5. **First question:** CHK-5.
+
+## Index
+
+| Code | Question | Decision | Who |
+|---|---|---|---|
+| CHK-2 | The checkout on one page, or step by step? | (a) One page, with the total on the pay button | Owner, before the night |
+| CHK-3 | What stays when somebody reloads the page halfway? | (a) Everything but the card | Main chat |
+| CHK-4 | When does "Checking your payment" appear? | (b) After ten seconds | Main chat |
+| CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open |
+| RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat |
+
+## CHK-3: what stays when somebody reloads the page halfway?
+**Background.** In the mock what Sam typed stays after a declined card (B1). It says nothing about a reload.
+**Options.** (a) Everything but the card stays, until the browser is closed. Cost: on a shared computer the next person could see an address. (b) Nothing stays. Cost: everybody who reloads types it all again.
+**Decided: (a), by the main chat.** It fits what you liked in the mock, and it's easy to undo.
+
+## CHK-4: when does "Checking your payment" appear?
+**Background.** Most payments are confirmed in about two seconds. The mock shows the page only when it takes longer (B2), but its ten seconds were a placeholder.
+**Options.** (a) At once. Cost: everybody sees a page that sounds like a problem. (b) After ten seconds. Cost: until then there's only "Paying" on the button.
+**Decided: (b), by the main chat,** as in the mock. **Least sure:** ten seconds can feel long. Five is a change of one number.
+
+## CHK-5: what happens to an order whose payment is never confirmed?
+**Background.** In the mock the answer always comes, if late (B2). The payment service says that, rarely, it doesn't.
+**Options.** (a) After a day the order is cancelled, and the customer gets a message. Cost: if the money arrives later, somebody has to send it back. (b) The order waits, and you get a list every morning. Cost: you look at it by hand.
+**Not decided.** It's about money and reaches real people, so it waits for you. **I'd recommend (b)** until you know how often it happens.
+
+## RCP-1: why does the receipt show the wrong day?
+**Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.
+**Cause, with evidence.** The server works in another time zone, where it's already the next day, and the receipt takes its date from there.
+**Done.** One line changed, and one test that fails without it. No question for you, apart from the merge.
+
+## What happened
+
+- 22:40 Builder for the checkout started (Opus, xhigh, because it's about money). Done at 00:30, 38 checks passed.
+- 00:35 The walker walked A1 to C2 on a phone and on a desktop, and the blind reviewer read the branch. **Back to the builder, twice:** after a declined card the postcode was empty again (B1), and a reload during "Checking your payment" brought the pay button back (B2).
+- 01:20 Both fixed. A fresh walker and a fresh blind reviewer found nothing more.
+- 01:40 Ops prepared the merge: 7 files, all in the checkout, as expected. **It waits for you.**
+- 02:00 `debug`, then a small builder for RCP-1, whose test makes an order at 23:30. A small fix, so no walker. Merge prepared, waits as well.
+- 03:10 Both jobs are ready, and CHK-5 waits for you. Ended.

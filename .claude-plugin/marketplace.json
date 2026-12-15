@@ -1,0 +1,13 @@
+{
+  "name": "sparkling-factory",
+  "description": "Sparkling Factory: you decide, agents build.",
+  "owner": { "name": "Dimitar Stoyanov" },
+  "plugins": [
+    {
+      "name": "sparkling-factory",
+      "source": "./",
+      "description": "Clickable mocks before code, two models asked apart, separate reviewers, and a dark mode for when you're away.",
+      "category": "development"
+    }
+  ]
+}
