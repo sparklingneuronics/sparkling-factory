@@ -24,12 +24,17 @@ def check():
         raise SystemExit("Use a disposable GitHub-hosted runner. This check changes plugin settings.")
     with TemporaryDirectory() as work:
         for repo, sha, plugin, _ in sources:
-            folder = Path(work) / repo.split("/")[1]
-            subprocess.run(["git", "init", "-q", str(folder)], check=True)
-            subprocess.run(["git", "-C", str(folder), "fetch", "-q", "--depth=1",
-                            "https://github.com/" + repo + ".git", sha], check=True)
-            subprocess.run(["git", "-C", str(folder), "checkout", "-q", "--detach", sha], check=True)
-            subprocess.run(["claude", "plugin", "marketplace", "add", str(folder)], check=True)
+            if repo == "anthropics/skills":
+                # Claude verifies the official publisher from the GitHub source.
+                source = f"{repo}#{sha}"
+            else:
+                folder = Path(work) / repo.split("/")[1]
+                subprocess.run(["git", "init", "-q", str(folder)], check=True)
+                subprocess.run(["git", "-C", str(folder), "fetch", "-q", "--depth=1",
+                                "https://github.com/" + repo + ".git", sha], check=True)
+                subprocess.run(["git", "-C", str(folder), "checkout", "-q", "--detach", sha], check=True)
+                source = str(folder)
+            subprocess.run(["claude", "plugin", "marketplace", "add", source], check=True)
             subprocess.run(["claude", "plugin", "install", plugin], check=True)
         plugins = json.loads(subprocess.check_output(["claude", "plugin", "list", "--json"]))
         for _, _, plugin, skills in sources + [("", "", "sparkling-factory@sparkling-factory",
