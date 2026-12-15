@@ -57,7 +57,7 @@
 | A screen's logic, the fix of a bug with an unclear cause, a mock | Opus, high |
 | Data, money, sign-in, anything with several things happening at once | Opus, xhigh |
 
-**12. A journal, then a fresh agent.** A long job keeps a short journal in its branch: decisions, what's done, what's open, the exact commands. When an agent has grown slow and expensive, a new one reads the journal and the diff and goes on. *Half of one week's spending was small follow-ups sent to agents that were already full.*
+**12. A journal, then a fresh agent.** A long job keeps one short journal in its branch: a running log while it works (a dated line at each milestone), then a handover block at the end with where things are, the exact commands, what was decided, traps and what's open. When an agent has grown slow and expensive, a new one reads the journal and the diff and goes on. *Half of one week's spending was small follow-ups sent to agents that were already full.*
 
 ## Checking
 

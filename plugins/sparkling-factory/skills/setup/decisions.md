@@ -9,8 +9,8 @@ Every decision has a code, which is never used twice. The owner's words stay wor
 
 ## Index
 
-| Code | Question | Decision | Who | Date |
-|---|---|---|---|---|
+| Code | Question | Decision | Who | Date | Undo |
+|---|---|---|---|---|---|
 
 ## Decisions
 
