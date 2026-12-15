@@ -9,7 +9,7 @@
 
 **Sparkling Factory is a lean, interactive AI software factory for Claude Code.** You decide how your product should work. Claude turns those decisions into briefs, coordinates builders and reviewers, and brings the running software back for you to try.
 
-[Install](#quick-start) · [Why Sparkling Factory?](#why-sparkling-factory) · [How it works](#inside-the-factory) · [Try the demo](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Recipes](examples/workflows/README.md) · [Documentation](#documentation)
+[Install](#quick-start) · [Why Sparkling Factory?](#why-sparkling-factory) · [How it works](#inside-the-factory) · [Try the live mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [The story behind it](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Recipes](examples/workflows/README.md) · [Documentation](#documentation)
 
 ## Why Sparkling Factory?
 
@@ -166,7 +166,7 @@ Keep Claude Code open and the computer awake. A permission prompt or usage limit
 
 **It’s 20:15. Daniel’s party of four is 15 minutes late.** You meant to hold table 9, but you tapped **Give away**. Can you get it back?
 
-<!-- pages [Try the mistake in the booking mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [See the other outcome](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2) -->
+[Try Give away → Undo](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Seat another party first](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2)
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/guide-undo-mobile.svg">

@@ -86,7 +86,7 @@ flowchart TD
 
 A small correction can skip the mock and use the builder’s own targeted checks. A question about a possible change gets an answer before anyone starts work. [Follow the booking example](GUIDE.md#the-mock).
 
-<!-- pages [Try booking a table](https://sparklingneuronics.github.io/sparkling-factory/?path=A1) · [Try a checkout decline](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1) -->
+[Try booking a table](https://sparklingneuronics.github.io/sparkling-factory/?path=A1) · [Try a checkout decline](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1)
 
 ### Bug fix
 

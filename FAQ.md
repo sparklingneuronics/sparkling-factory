@@ -12,9 +12,9 @@
 
 ## Can I try it without installing anything?
 
-[Try the table 9 decision here on GitHub](README.md#try-the-demo). Choose whether to undo a mistake immediately or seat another party first. [The guide](GUIDE.md#the-mock) connects both outcomes to the owner’s decisions and the implementation.
+[Try the table 9 decision here on GitHub](README.md#try-the-demo) or use the live prototypes below. Choose whether to undo a mistake immediately or seat another party first. [The guide](GUIDE.md#the-mock) connects both outcomes to the owner’s decisions and the implementation.
 
-<!-- pages [Open the booking mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Open the checkout mock](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1) -->
+[Open the booking mock](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Open the checkout mock](https://sparklingneuronics.github.io/sparkling-factory/checkout.html?path=B1)
 
 The booking prototype has nine paths and two host layouts. The separate checkout example has six paths and two layouts. Both use fictional data. The [full booking app](https://github.com/sparklingneuronics/sparkling-factory-booking-example#run-it) runs locally with Node and SQLite.
 

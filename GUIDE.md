@@ -27,7 +27,7 @@ The owner chose **LATE-1**. Warn the host at 10 minutes, hold the table for 15 m
 
 The [original feedback](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#host-1-which-screen-does-the-host-work-on) led to a new path, C3. Instead of making the host confirm every tap, it lets them recover until somebody else takes the table. The owner accepted that rule in **UNDO-1**.
 
-<!-- pages [Try C3 on the host’s screen](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Compare C2](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2) · [Switch to the timeline](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=1) -->
+[Try C3 on the host’s screen](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=2) · [Compare C2](https://sparklingneuronics.github.io/sparkling-factory/?path=C2&step=2&v=2) · [Switch to the timeline](https://sparklingneuronics.github.io/sparkling-factory/?path=C3&v=1)
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/guide-undo-mobile.svg">
