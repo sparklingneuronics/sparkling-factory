@@ -7,19 +7,20 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 60%,#203973,#080f28 70%);color:#f7faff;font:18px/1.5 system-ui,sans-serif;min-height:100vh}
 main{width:min(100%,1080px);margin:auto;padding:clamp(18px,5vw,64px)}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{margin-bottom:clamp(24px,8vh,80px)}b,label,small{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+header{margin-bottom:clamp(24px,5vh,54px)}b,label,small{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
 b{color:#54f5ec}small,footer,p{color:#bccdea}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.045em;line-height:1.06;margin:.35em 0}
 h2{font-size:32px;line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%}
 section{min-width:0}aside{background:#f4f7ff;color:#101932;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 60px #01081755}
 aside p{color:#40516f;margin:6px 0 22px}aside small{color:#46577a}strong{display:block;color:#ffcf80;font-size:17px}
 button{color:white;background:#101932;border:0;border-radius:11px;padding:14px;font:inherit;font-weight:700;width:100%;cursor:pointer}
-button:disabled{opacity:.55;cursor:default}#later{margin-top:10px;background:white;color:#101932;border:1px solid #8795ae}#later:hover{background:#e5edfc}button:hover{background:#28467c}button:focus-visible,a:focus-visible{outline:4px solid #ee9b40;outline-offset:4px}
+button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}#later{margin-top:10px;background:white;color:#101932;border:1px solid #8795ae}#later:hover{background:#e5edfc}button:hover{background:#28467c}button:focus-visible,a:focus-visible{outline:4px solid #ee9b40;outline-offset:4px}
 #state{background:#d7f4ed;color:#115e50;border-radius:10px;padding:13px;font-weight:650;margin-bottom:22px}
 #state.open{background:#ffebcf;color:#883e10}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid #49587b;font-size:15px}
+footer{margin-top:32px;padding-top:20px;border-top:1px solid #49587b;font-size:15px}
 footer button{padding:9px 14px;background:#1a2e55;width:auto}
 a{color:#54f5ec}progress{width:100%;height:7px;accent-color:#54f5ec;margin:12px 0 20px}
 @media(max-width:740px){article{grid-template-columns:1fr;gap:24px}header{margin-bottom:12px}footer{margin-top:22px}progress{margin-bottom:6px}p{margin:10px 0}h2{margin-top:12px}}
+@media(max-width:480px){body{font-size:16px}header{gap:4px}small,b{font-size:12px}h1{font-size:31px}h2{font-size:26px}article{gap:18px}aside p{margin-bottom:14px}#state{margin-bottom:14px}strong{font-size:16px}}
 </style>
 <main>
 <header><b>✦ Sparkling Factory</b><small>Interactive example</small></header>
@@ -37,18 +38,18 @@ a{color:#54f5ec}progress{width:100%;height:7px;accent-color:#54f5ec;margin:12px 
 </aside>
 </article>
 <footer><div class="row"><button id="back">Back</button><button id="reset">Restart</button></div>
-<a href="https://github.com/sparklingneuronics/sparkling-factory">Explore the plugin ↗</a></footer>
-<p style="font-size:14px">An illustration based on a booking app trial. No agents run, no data is saved and no code is merged.</p>
+<a href="https://github.com/sparklingneuronics/sparkling-factory/tree/docs/graphical-launch#quick-start">Explore the plugin ↗</a></footer>
+<p style="font-size:14px">Based on a booking app trial. This simulation runs no agents, saves no data and merges no code.</p>
 <noscript>Enable JavaScript to try the booking walkthrough.</noscript>
 </main>
 <script>
 const steps = [
  ['Try the host view.','It’s Friday evening. Lina is running late. Imagine you tap the wrong button while seating another party.','Release table 08 to see the problem.','Friday · Host','Table 08','19:30 · Lina · 4 guests','Reserved','Release table'],
  ['One tap too far.','The table is available again. Lina’s booking has vanished from the host view. The owner caught this in the mock, before the build.','Ask for a way to undo the mistake.','Friday · Host','Table 08','19:30 · No booking','Available','Add Undo to the mock'],
- ['Try the revision.','The factory has revised the mock. Repeat the same mistake and check what the host can do this time.','Release the table again.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Reserved','Release table'],
+ ['Try the revision.','Undo is in the revised mock. Repeat the same mistake and check what the host can do this time.','Release the table again.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Reserved','Release table'],
  ['A way back.','The table is free, but the host can still recover the booking.','Undo the release and check the guest details.','Friday · Revised mock','Table 08','19:30 · No booking','Available','Undo release'],
  ['Check the result.','Lina, four guests, 19:30. You can now hand this flow to a builder and ask a separate reviewer to try it.','Preview the plan before leaving.','Friday · Revised mock','Table 08','19:30 · Lina · 4 guests','Booking restored','Preview Night Shift'],
- ['Set the limits.','“Build and check the approved booking fixes. Leave the merge for me.” The factory records reversible decisions and leaves open questions for you.','This is a simulated shift.','Night Shift · Shift Plan','Booking fixes','Stop by 07:00 · Up to 8 agents, 2 at once','Merges and pushes wait','See the trial report'],
+ ['Set the limits.','“Build and check the approved booking fixes. Leave the merge for me.” The factory records reversible decisions and leaves open questions for you.','No merge without your approval.','Night Shift · Shift Plan','Booking fixes','Stop by 07:00 · Up to 8 agents, 2 at once','Merges and pushes wait','See the trial report'],
  ['Your call.','The trial ended at 05:37. The owner could try the branch and revisit six decisions. One of the open questions was about phone bookings.','Should hosts enter bookings taken by phone?','Morning Report · Trial','213 tests passed','6 decisions logged · 0 merges overnight','PHONE-1 · Waiting for you','Allow phone bookings']
 ];
 const el = id => document.getElementById(id);

@@ -4,7 +4,7 @@
 
 ## Can I try it without installing anything?
 
-Open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file**, then open the downloaded HTML in a browser. Try releasing table 08 twice. The revised mock lets you restore the original reservation. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
+Start with [Release table 08](README.md#try-the-demo) right in the README. Expand **Undo release** and try both answers about phone bookings. For the full walkthrough, open [the booking walkthrough](docs/index.html) on GitHub, click **Download raw file**, then open the downloaded HTML in a browser. Try releasing table 08 twice. The revised mock lets you restore the original reservation. The separate [checkout mock](skills/mock/example.html) has six paths, two layouts and a phone view. Both use fictional data.
 
 ## Is this right for a small fix?
 
@@ -12,7 +12,7 @@ Ask for the correction directly. A small wording change can go straight to a bui
 
 ## Why is setup missing?
 
-Run `claude --version` and check the [requirements](REFERENCE.md#install). Confirm the marketplace and the plugin were both installed. Restart Claude Code in the intended project folder. Run `/sparkling-factory:setup` once and `/sparkling-factory:start` in each new chat. When testing an unreleased branch, use its local checkout as the marketplace source.
+Run `claude --version` and check the [requirements](REFERENCE.md#install). Confirm the marketplace and the plugin were both installed. Restart Claude Code in the intended project folder. Run `/sparkling-factory:setup` once and `/sparkling-factory:start` in each new chat. For the preview, check the [marketplace source](REFERENCE.md#install) and confirm Night Shift appears in the installed skills.
 
 ## Why did the builder or walker stop?
 

@@ -1,8 +1,49 @@
 """Run from the repository root with Playwright and Google Chrome installed."""
+import os
 from pathlib import Path
+from markdown_it import MarkdownIt
 from playwright.sync_api import sync_playwright
 
-url = (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
+root = Path(__file__).resolve().parents[1]
+url = (root / "docs/index.html").as_uri()
+
+
+def check_readme(browser, width):
+    """Check the local Markdown rendering, independent of GitHub hosting."""
+    page = browser.new_page(viewport={"width": width, "height": 900})
+    page.route("https://**/*", lambda route: route.abort())
+    # Use the same local origin as the demo so relative artwork can load.
+    page.goto(url)
+    html = MarkdownIt("commonmark", {"html": True}).enable("table").render(
+        (root / "README.md").read_text(encoding="utf-8"))
+    page.set_content(f'<base href="{root.as_uri()}/"><style>img{{max-width:100%}}</style>' + html)
+    for pic in page.locator("picture img").all():
+        assert pic.evaluate("el => el.complete && el.naturalWidth > 0")
+        assert pic.evaluate("el => el.currentSrc.endsWith('-mobile.svg')") == (width <= 640)
+    for label in ["Release table 08", "Add Undo", "Undo release", "Allow phone bookings",
+                  "Keep online bookings only"]:
+        page.locator("summary").filter(has_text=label).click(timeout=3000)
+    for phrase in ["Restored · Lina", "Next mock", "Next check"]:
+        assert page.get_by_text(phrase, exact=False).first.is_visible(), phrase
+    page.close()
+    print(f"{width}px README artwork, nested demo and both follow-up briefs passed")
+
+
+def record(browser, folder):
+    """Capture the real HTML walkthrough, including both simulated outcomes."""
+    size = {"width": 1280, "height": 900}
+    page = browser.new_page(viewport=size, record_video_dir=folder, record_video_size=size)
+    page.goto(url)
+    for button in ["next"] * 7 + ["back", "later"]:
+        control = page.locator("#" + button)
+        page.wait_for_timeout(4350)
+        control.hover()
+        page.wait_for_timeout(650)
+        control.click()
+    assert "Online only" in page.locator("#name").inner_text()
+    page.wait_for_timeout(5000)
+    page.close()
+    page.video.path().rename(Path(folder) / "booking-walkthrough.webm")
 
 
 def check(browser, width, height):
@@ -42,4 +83,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(channel="chrome")
         for size in [(320, 640), (390, 844), (1280, 800)]:
             check(browser, *size)
+            check_readme(browser, size[0])
+        if folder := os.environ.get("BOOKING_VIDEO_DIR"):
+            record(browser, folder)
         browser.close()

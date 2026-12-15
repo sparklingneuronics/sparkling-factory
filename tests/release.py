@@ -1,5 +1,6 @@
 """Static checks and a disposable Git fixture. Run with Python 3.10+ and PyYAML."""
 import json
+from html.parser import HTMLParser
 import re
 import subprocess
 import tempfile
@@ -80,3 +81,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (project/"CLAUDE.md").read_text() == "Existing instructions"
     assert git("rev-parse","main") == before and not git("status","--porcelain")
 print("Clean Git project and isolated branch fixture passed.")
+
+# GitHub renders the pictures from local files, including separate phone artwork.
+class Pictures(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag in {"source", "img"}:
+            values = dict(attrs)
+            src = values["srcset" if tag == "source" else "src"]
+            assert (root / src).is_file(), src
+            if tag == "img":
+                assert values.get("alt", "").strip(), src
+
+Pictures().feed(read("README.md"))
+assert (root / plugin["icon"]).is_file()
+print("Verified README picture sources, text alternatives and plugin icon.")

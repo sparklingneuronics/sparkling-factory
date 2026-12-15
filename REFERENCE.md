@@ -12,7 +12,9 @@
 - Codex, optional (below).
 - Where things appear: `docs/factory/` in your project, with `decisions.md` and `backlog.md` (what's decided, what waits for you), `mocks/`, `plans/`, `sources/` (documents you gave it), `minds/` (second opinions) and `nights/`.
 
-In Claude Code, one line after the other (instead of the address, a downloaded folder's path works, starting with `./` if relative):
+For the **Night Shift preview**, follow the [branch install](README.md#quick-start). Git must have access to the repository. If a marketplace with the same name is already installed, check its source in `/plugin` first. Use a fresh environment when comparing versions.
+
+For the **default branch**, run these commands separately in Claude Code. That branch may have an earlier set of skills.
 
 ```
 /plugin marketplace add sparklingneuronics/sparkling-factory

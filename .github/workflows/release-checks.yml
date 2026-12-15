@@ -28,15 +28,46 @@ jobs:
           node tests/examples.mjs
       - name: Try the booking walkthrough on desktop and phone
         run: |
-          python -m pip install playwright==1.55.0
+          python -m pip install playwright==1.55.0 markdown-it-py==4.0.0
           python tests/walkthrough.py
       - name: Validate and install the local plugin without starting a model session
         env:
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
         run: |
-          npm install -g @anthropic-ai/claude-code@latest
+          npm install -g @anthropic-ai/claude-code@2.1.347
           claude --version
-          claude plugin validate .
+          claude plugin validate . --strict
           claude plugin marketplace add "$GITHUB_WORKSPACE"
           claude plugin install sparkling-factory@sparkling-factory
           claude plugin list --json | python -c 'import json,sys; assert any(p["id"]=="sparkling-factory@sparkling-factory" and p["enabled"] and not p.get("errors") for p in json.load(sys.stdin))'
+      - name: Check optional plugins side by side
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: python tests/pairings.py
+
+  recording:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Record both paths in the simulated booking walkthrough
+        env:
+          BOOKING_VIDEO_DIR: ${{ runner.temp }}/booking-video
+        run: |
+          python -m pip install playwright==1.55.0 markdown-it-py==4.0.0
+          python -m playwright install ffmpeg
+          python tests/walkthrough.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: booking-walkthrough
+          path: ${{ runner.temp }}/booking-video/booking-walkthrough.webm
+          if-no-files-found: error
+          retention-days: 14

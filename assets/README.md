@@ -6,7 +6,9 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 |---|---|
 | [Hero](hero.svg) and [phone version](hero-mobile.svg) | Isometric factory and the product promise. The phone layout keeps the subtitle readable. |
 | [Booking animation](booking.gif) | Five illustrated scenes inspired by the trial. Names, UI and timing are illustrative. |
-| [Morning Report](night-shift.svg) and [phone version](night-shift-mobile.svg) | Summary of the [booking trial](../GUIDE.md#night-shift) |
+| [Review findings](review.svg) and [phone version](review-mobile.svg) | Four faults in the [shortened trial conversation](../GUIDE.md#from-the-mock-to-a-build). |
+| [Specialist skills](specialists.svg) and [phone version](specialists-mobile.svg) | Examples of optional specialist assignments. See [pairing notes](../COMPATIBILITY.md). |
+| [Morning Report](night-shift.svg) and [phone version](night-shift-mobile.svg) | Illustrative schedule above the reported results of the [booking trial](../GUIDE.md#night-shift) |
 | [Workflow](two-modes.svg) and [phone version](workflow-mobile.svg) | Four consecutive stages. Night Shift covers building and checking. |
 | [Claude Code](claude-code.svg), [optional Codex](codex-optional.svg) and [MIT](license-mit.svg) | Linked metadata labels in the README. These describe the package and its license. |
 | [Project scale](project-scale.svg) | [Owner-reported figures](../showcase/README.md) |
