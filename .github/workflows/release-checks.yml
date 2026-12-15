@@ -1,0 +1,42 @@
+name: Release checks
+on:
+  push:
+    branches: [main, docs/graphical-launch]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check documentation, plugin files and worktrees
+        run: |
+          python -m pip install PyYAML==6.0.2
+          python tests/release.py
+          node tests/examples.mjs
+      - name: Try the booking walkthrough on desktop and phone
+        run: |
+          python -m pip install playwright==1.55.0
+          python tests/walkthrough.py
+      - name: Validate and install the local plugin without starting a model session
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: |
+          npm install -g @anthropic-ai/claude-code@latest
+          claude --version
+          claude plugin validate .
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install sparkling-factory@sparkling-factory
+          claude plugin list --json | python -c 'import json,sys; assert any(p["id"]=="sparkling-factory@sparkling-factory" and p["enabled"] and not p.get("errors") for p in json.load(sys.stdin))'
