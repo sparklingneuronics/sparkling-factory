@@ -194,4 +194,4 @@ The same goes for a brief, a spec or your own ideas: give the path. A file you'v
 
 ## What you can say
 
-Everything above, with what runs behind it and where the result lands: [the README's table](README.md#what-you-say-and-what-runs).
+Everything above, with what runs behind it and where the result lands: [the reference table](REFERENCE.md#what-you-say-and-what-runs).
