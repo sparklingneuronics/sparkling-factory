@@ -158,15 +158,17 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 <sub>`→ debug, then a builder`</sub>
 
-## A night
+<a id="a-night"></a>
 
-Dark mode means working while you're away, not the colour theme. It needs the computer awake and this Claude Code session open.
+## Night Shift
+
+Keep the computer awake and Claude Code open. This trial used the earlier phrase “dark mode”, which still works. You can now say “start the night shift”.
 
 **You:** going to sleep. dark mode for the booking
 
 **Claude:** On until 07:00. Goes on: the open faults, the reviewers' leftovers, the mock against the app. Waits for you: merges, anything that can't be undone, questions of taste. At most 8 agents, 2 at once. Two are working already.
 
-<sub>`→ dark-mode`</sub>
+<sub>`→ night-shift · Shift Plan`</sub>
 
 **You:** resume
 
@@ -176,7 +178,7 @@ Dark mode means working while you're away, not the colour theme. It needs the co
 
 **Claude:** The night ended at 05:37, nothing merged. One branch, `night-days`: Undo for "Arrived", "They've left", the coming evenings, a host sign-in strangers can't lock. 213 tests pass. Six decisions taken in your place, each in the log with its reason, each can be taken back. For you: MRG-3, which also holds MRG-2's two fixes, and PHONE-1: may the host enter bookings taken on the phone?
 
-<sub>`→ dark-mode: the morning page · ops shows the branch running`</sub>
+<sub>`→ night-shift · Morning Report and Decision Log · ops shows the branch running`</sub>
 
 **You:** Mrg-3 a
 

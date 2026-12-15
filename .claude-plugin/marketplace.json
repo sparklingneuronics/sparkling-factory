@@ -6,7 +6,7 @@
     {
       "name": "sparkling-factory",
       "source": "./",
-      "description": "Clickable mocks before code, two models asked apart, separate reviewers, and a dark mode for when you're away.",
+      "description": "A lean dark software factory for Claude Code. Try clickable mocks, let agents build and independently check the work, then use Night Shift to continue approved tasks while you're away.",
       "category": "development"
     }
   ]

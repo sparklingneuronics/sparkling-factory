@@ -62,7 +62,7 @@ You decide, agents build. The road is: idea, decision, mock, plan, build, review
 
 ## Going on
 
-**17. Dark mode.** While you're away the same road goes on, at once, with the work you've approved or named as you left, and every decision is logged. What you've decided stays decided. Merges, money, anything that can't be undone and questions of taste wait for you. Skill: `dark-mode`.
+**17. Night Shift.** While you're away the same road goes on, at once, with the work you've approved or named as you left, and every decision is logged. What you've decided stays decided. Merges, money, anything that can't be undone and questions of taste wait for you. Skill: `night-shift`.
 
 **18. The repository is the memory.** When you correct something that will come up again, it's written down at once, goes into every brief from then on, and becomes a rule in `AGENTS.md`, with the date and the reason, as narrow as you said it, replacing any older rule on the same subject. A rule broken twice needs a command or a setting, not a louder sentence. And a rule isn't a wall: a good idea that breaks one comes to you with the rule named. A correction that stays in a chat is gone tomorrow. *Before this, every new chat had to be taught again.*
 

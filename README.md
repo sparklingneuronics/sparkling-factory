@@ -1,10 +1,10 @@
 ![Sparkling Factory — You decide, agents build. Talk when you want. Let it work when you don't.](assets/hero.svg)
 
-A chat-first software factory for one person building a product. Discuss ideas, try clickable mocks, and let agents build and independently check the work. When you leave, they continue agreed work, make reversible decisions and record why. You retain the final say on merges into your main branch.
+**A lean dark software factory for one person building a product in Claude Code.** Talk through an idea, try a clickable mock, then let agents build it and check each other's work. You decide what merges.
 
-**No workflows to memorize. No agents to manage. No extra orchestration service.**
+**Night Shift** keeps approved work moving while you're away. Come back to a branch you can try, a record of what changed and the next decision that needs you.
 
-[Quick start](#quick-start) · [A real project](showcase/README.md) · [Follow the booking app chat](GUIDE.md) · [How it works](REFERENCE.md)
+[Quick start](#quick-start) · [Night Shift](#night-shift) · [A real project](showcase/README.md) · [Follow the booking app chat](GUIDE.md) · [How it works](REFERENCE.md)
 
 ## Just talk
 
@@ -12,7 +12,7 @@ A chat-first software factory for one person building a product. Discuss ideas, 
 **Claude:** BK-1: booked at once, or does the host say yes? (a) At once for small groups, bigger ones wait for the host (recommended) · (b) everything at once\
 **You:** a. mock it, phone and laptop\
 **You:** looks safe. build it\
-**You:** going to sleep. dark mode for the booking
+**You:** start the night shift. finish the booking fixes and leave the merge for me.
 
 [The guide](GUIDE.md) follows the booking app trial as a shortened chat, including the bugs its reviewers found and what happened while the owner was away.
 
@@ -37,7 +37,7 @@ You need Claude Code 2.1.292 or later, Git and a first commit (setup can make it
 
 ![The owner talks to a main chat, which coordinates build, mock, review, debug and ops work.](assets/two-modes.svg)
 
-**Together:** discuss ideas, decide what matters, tap through a mock and give feedback. **While you're away:** the same team builds, reviews, repairs and logs its delegated decisions.
+**Together:** discuss ideas, decide what matters, tap through a mock and give feedback. **On Night Shift:** the same team builds, reviews, repairs and logs its delegated decisions.
 
 ## Try it before it exists
 
@@ -45,13 +45,21 @@ Say “mock it” and tap through the proposed flow before agents write applicat
 
 [Open the included HTML example](skills/mock/example.html) by downloading the file and opening it locally in a browser. Press Next, switch variants and try the paths. The walker later compares the running application against the accepted mock.
 
-## While you're away
+## Night Shift
 
-Say “I'm going to sleep, go on” or “dark mode”. The factory continues only work you've approved or named. It makes reversible decisions within the agreed limits, checks the work and records decisions, alternatives and reasons. Merges, money, irreversible changes and questions of taste wait.
+> **You** — Start the night shift. Finish the booking fixes and leave the merge for me.
 
-![Booking app trial: 213 passing tests and six delegated decisions logged; main-branch merge waits for the owner.](assets/night-shift.svg)
+The **Shift Plan** lists what can go ahead, what must wait, the agent limits and when to stop. Agents build and check only the work you've approved or named. The **Decision Log** records reversible choices and why they were made. Merges, pushes, real payments, irreversible changes and questions of taste wait for you.
 
-In the [booking app trial](GUIDE.md#a-night), the night produced Undo for arrivals, a departure action, upcoming evenings and safer host sign-in. The guide reports 213 passing tests and six decisions taken for the owner. [Read an illustrative decision log](examples/decision-log.md) to see how alternatives, reasons and open questions are recorded. Keep Claude Code open and the computer awake; a permission prompt or usage limit can interrupt work.
+![Night Shift in the booking trial. 213 tests passed and six decisions were logged. The merge waited for the owner.](assets/night-shift.svg)
+
+**Morning Report** · [From the booking app trial](GUIDE.md#night-shift)
+
+The host could undo an arrival, mark a table free when guests left and see upcoming evenings. The branch was ready to try. One product question was still open.
+
+> Should the host be able to enter bookings taken over the phone?
+
+[See a sample shift from plan to report](examples/decision-log.md) using a fictional checkout. Keep Claude Code open and your computer awake. A permission prompt or usage limit can pause the shift.
 
 ## Built with Sparkling Factory
 
@@ -59,17 +67,25 @@ In the [booking app trial](GUIDE.md#a-night), the night produced Undo for arriva
 
 These are project-reported figures from building a substantial application, not a benchmark against other agents. The simulation harness is excluded. [Read the case study and counting notes](showcase/README.md).
 
+## Bring your own skills
+
+Sparkling Factory uses Claude Code, Git and files in your project. There’s no separate orchestration service to run. If you already use specialist skills, give them a specific job and bring the result into the conversation.
+
+> Use my accessibility review to check the booking mock. Show me where a guest using a keyboard gets stuck before we build.
+
+For a second opinion, the optional [dispatch plugin](https://github.com/sparklingneuronics/sparkling-skills) can ask Codex independently. Without it, a fresh Claude agent takes the second look.
+
 ## Under the hood
 
-The main chat coordinates work without writing application code. Builders use separate Git worktrees. A walker tries new or changed flows as a user would; a blind reviewer checks changes where money, data or privacy are at risk. Small fixes get lighter checks. Optional Codex offers an independent second opinion.
+The main chat coordinates work without writing application code. Builders use separate Git worktrees. A walker tries new or changed flows as a user would; a blind reviewer checks changes where money, data or privacy are at risk. Small fixes get lighter checks.
 
-The repository is the memory: decisions, backlog, mocks, plans and night logs. Corrections can become project rules that future agents follow.
+The repository is the memory: decisions, backlog, mocks, plans and Night Shift reports. Corrections can become project rules that future agents follow.
 
 [What you say, and what runs](REFERENCE.md#what-you-say-and-what-runs) · [The 18 rules](WAY-OF-WORKING.md) · [What lands in your project](REFERENCE.md#what-lands-in-your-project)
 
 ## Limits and trust
 
-This is mostly written guidance followed by a strong model, not a deterministic orchestrator. Git worktrees are not security sandboxes. Permission patterns ask before ordinary merges and pushes, but are not an unbreakable lock; protect important branches on your Git host. Agents can use substantial Claude capacity. The factory has been used on substantial applications, but its comparative speed and cost have not been independently measured.
+This is mostly written guidance followed by a strong model, not a deterministic orchestrator. Git worktrees are not security sandboxes. Permission patterns ask before ordinary merges and pushes, but are not an unbreakable lock; protect important branches on your Git host. Usage varies with the task, models and depth of review. You can limit how many agents run at once. Comparative speed has not been independently measured.
 
 Optional Codex sends relevant project files to OpenAI. External documents copied into the factory's records may be committed with those records; do not provide confidential material unless you have checked what can be stored, committed and sent. [Full limitations and cleanup instructions](REFERENCE.md#what-it-cant-do).
 

@@ -1,6 +1,8 @@
-# Night of 4 March 2027
+# Night Shift — 4 March 2027
 
 *An invented example: the shop from the example mock. This is what `docs/factory/nights/2027-03-04.md` could look like in the morning.*
+
+## Shift Plan
 
 **The owner:** "off to bed. build the checkout like in the mock, I'll look tomorrow"
 
@@ -11,7 +13,7 @@
 
 **Ended** 03:10, nothing left that could go on. 8 agents, about four and a half hours.
 
-## In the morning
+## Morning Report
 
 1. **Ready to look at:** the checkout, branch `one-page`. Put two mugs in the cart, tap "Checkout" and pay with the test card that gets declined: path B1 of the mock.
 2. **Ready too:** the receipt, branch `receipt-day`. You only see it on an order made after 23:00.
@@ -19,7 +21,7 @@
 4. **Not done:** orders whose payment is never confirmed. See CHK-5.
 5. **First question:** CHK-5.
 
-## Index
+## Decision Log
 
 | Code | Question | Decision | Who |
 |---|---|---|---|
@@ -29,22 +31,22 @@
 | CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open |
 | RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat |
 
-## CHK-3: what stays when somebody reloads the page halfway?
+### CHK-3: what stays when somebody reloads the page halfway?
 **Background.** In the mock what Sam typed stays after a declined card (B1). It says nothing about a reload.
 **Options.** (a) Everything but the card stays, until the browser is closed (recommended). Cost: on a shared computer the next person could see an address. (b) Nothing stays. Cost: everybody who reloads types it all again.
 **Decided: (a), by the main chat.** It fits what you liked in the mock, and it's easy to undo.
 
-## CHK-4: when does "Checking your payment" appear?
+### CHK-4: when does "Checking your payment" appear?
 **Background.** Most payments are confirmed in about two seconds. The mock shows the page only when it takes longer (B2), but its ten seconds were a placeholder.
 **Options.** (a) After ten seconds (recommended). Cost: until then there's only "Paying" on the button. (b) At once. Cost: everybody sees a page that sounds like a problem.
 **Decided: (a), by the main chat,** as in the mock. **Least sure:** ten seconds can feel long. Five is a change of one number.
 
-## CHK-5: what happens to an order whose payment is never confirmed?
+### CHK-5: what happens to an order whose payment is never confirmed?
 **Background.** In the mock the answer always comes, if late (B2). The payment service says that, rarely, it doesn't.
 **Options.** (a) The order waits, and you get a list every morning (recommended, until you know how often it happens). Cost: you look at it by hand. (b) After a day the order is cancelled, and the customer gets a message. Cost: if the money arrives later, somebody has to send it back.
 **Not decided.** It's about money and reaches real people, so it waits for you.
 
-## RCP-1: why does the receipt show the wrong day?
+### RCP-1: why does the receipt show the wrong day?
 **Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.
 **Cause, with evidence.** The server works in another time zone, where it's already the next day, and the receipt takes its date from there.
 **Done.** One line changed, and one test that fails without it. No question for you, apart from the merge.

@@ -45,7 +45,7 @@ A skill is instructions the main chat follows; an agent is a separate worker it 
 | A bug, as you'd tell it: "my booking is gone!!" | The `debug` agent, then a builder | The cause, with evidence, before anyone writes a fix |
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
 | "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it, then a merge question ("MRG-1") with the branch, files and checks |
-| "I'm going to sleep, go on", "dark mode" | `dark-mode` | Work goes on while you're away (dark mode isn't the colour theme): approved work only, merges and questions of taste wait; a page in `nights/` and a log of every decision taken for you. Keep the computer awake and the Claude Code session open; a permission question pauses it until you're back |
+| "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Merges and pushes wait. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
 
 ## How it goes
 
@@ -73,11 +73,11 @@ flowchart TD
   L -->|"you like it"| Q["You ask: merge?"]
   Q --> A["Claude answers, then asks:<br/>should ops prepare it?"]
   A -->|"ops prepares, your yes"| G["Merge"]
-  N["You leave:<br/>dark mode"] -.->|"approved work goes on"| B
+  N["You leave:<br/>Night Shift"] -.->|"approved work goes on"| B
   N -.->|"merges wait for you"| L
 ```
 
-A mock shows a wrong idea before anyone builds it: [open the example](skills/mock/example.html) in a browser and press Next. Whoever built something never judges it, and checks fit the change: a small fix gets a quick check, the full set runs once, when something big is done. [A night's log](examples/decision-log.md) shows what dark mode leaves you in the morning.
+A mock shows a wrong idea before anyone builds it: [open the example](skills/mock/example.html) in a browser and press Next. Whoever built something never judges it, and checks fit the change: a small fix gets a quick check, the full set runs once, when something big is done. [An example Night Shift](examples/decision-log.md) shows the plan, decisions and morning handover.
 
 ## What lands in your project
 
@@ -90,7 +90,7 @@ A mock shows a wrong idea before anyone builds it: [open the example](skills/moc
 *These are mostly written rules that a strong model follows. They grew through building products, with one person making the product decisions. They don't replace your judgement, and nobody has measured that this is faster than a simpler set-up. Simulated users as one more reviewer belong to a separate project, Sparkling Humanics.*
 
 - **A merge and a push are asked, not locked.** `setup` adds rules to your project's `.claude/settings.json`: Claude Code asks you before a `git merge` written the usual way (inside a worktree too) or with `-C` and your main folder, and before every push (in auto mode too, says its documentation), and refuses a forced push, `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. They catch only the usual way of writing a command: `bash -c '…'`, `git pull` and `git branch -f` get past them, and so does a yes given by habit. The ops agent is still told to wait for your yes. If `main` goes straight to your users, protect the branch on your git host as well.
-- **Many agents use a lot of your Claude usage.** You hear an estimate before anything big starts. It's a guess, not a limit. Model choice, cache behavior, task complexity and review depth all affect resource use.
+- **Usage varies.** Before larger jobs, the factory estimates the work. Model choice, caching, complexity and review depth affect usage. Night Shift limits how many agents may start and how many may run at once.
 
 - **External documents and project records.** Files copied into `docs/factory/sources/` may be committed by ops along with other factory records. Inspect them before committing or pushing, and do not send confidential content to optional external models without permission. Worktrees are not security sandboxes.
 

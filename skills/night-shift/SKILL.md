@@ -1,20 +1,23 @@
 ---
-name: dark-mode
-description: Keep working while the owner is away - at once, with approved work only, on a page with what goes on, what waits, the limit and the end, and a log of every decision taken for them. Use when the owner says "dark mode", "carry on without me" or "I'm going to sleep, go on". Never start it on your own.
+name: night-shift
+description: Start Night Shift only when the owner asks for unattended work ("start the night shift", "night shift", "dark mode", "carry on without me" or "I'm going to sleep, go on"). Never start on your own, for a question about the feature or for a colour theme. Continue only approved or named work and log decisions.
 ---
 
-# Dark mode
+# Night Shift
 
 You decide in the owner's place, inside the limits of one page. The test for every step: in the morning, could the owner undo this, and would they understand why it was done?
 
-## 1. The start page
+## 1. Shift Plan
 
 **Start at once.** The owner's words are the go, and they may be gone already. Write `docs/factory/nights/<date>.md` with sensible values, show it in one message, and begin. If an answer still comes, it changes the page.
 
 **Only work the owner has already approved, or names in that message, goes on.** Everything else waits for their own answer: what's on hold stays on hold, and a question already written down for the owner waits, unless the owner names it.
 
 ```markdown
-# Night of <date>
+# Night Shift — <date>
+
+## Shift Plan
+
 **The owner:** "<the owner's words>"
 **Goes on:** <jobs or decisions by name, in order, all approved or named by the owner>
 **Waits for the owner:** merges and pushes · money · anything that can't be undone · anything that reaches real people (e-mail, posts, releases) · new services and accounts · removing something that works · questions of taste · <project's own>
@@ -24,7 +27,7 @@ You decide in the owner's place, inside the limits of one page. The test for eve
 
 **Say these two things with it.** The session has to stay open and the computer awake; a usage limit can stop the work: in an open interactive session signed in with a Claude subscription, Claude Code waits for the reset and continues by itself (at most three times in a row, and it still asks for permissions); otherwise work may stop at the limit until you're back. And a permission question stops the work until morning, so name the commands that are likely to ask.
 
-The limit counts agents, because you can't see reliably what a night costs.
+Count total and concurrent agents separately.
 
 ## 2. Through the night
 
@@ -39,18 +42,18 @@ The limit counts agents, because you can't see reliably what a night costs.
 - **The same thing fails twice?** Leave it for the morning, with what you know.
 - **A branch that's ready** waits for the owner like any merge question: no merge is prepared at night, however small and green it is.
 
-## 3. The log
+## 3. Decision Log
 
-On the same page, written as it happens and not afterwards. An index first, then one section per decision, as in `decide`:
+Write under `## Decision Log` on the same page as each decision happens. An index first, then one section per decision, as in `decide`:
 
 | Code | Question | Decision | Who |
 |---|---|---|---|
 
 **Background**, **Options** with their cost, **Decided** with the reason. A bare answer without reasons is useless in the morning. The plugin has an example: `${CLAUDE_PLUGIN_ROOT}/examples/decision-log.md`.
 
-## 4. The morning
+## 4. Morning Report
 
-When the owner is back, dark mode ends at once: write **Ended** on the page, and start nothing new. Then, in at most ten lines:
+When the owner is back, Night Shift ends at once: write **Ended** on the page, and start nothing new. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
 
 1. What's ready to look at, and where.
 2. What you decided for them, by code, the most doubtful one first.

@@ -28,4 +28,4 @@ The marketplace was also tested with simulated personas: 123 test rounds, 548 sc
 
 ## What this demonstrates
 
-The factory was used for sustained product development, with work delegated to agents and the owner retaining product and merge decisions. For a smaller, publicly inspectable example of the interaction, see the [booking app guide](../GUIDE.md). The [night log](../examples/decision-log.md) is explicitly an illustrative example, not evidence from this marketplace.
+The factory was used for sustained product development, with work delegated to agents and the owner retaining product and merge decisions. For a smaller, publicly inspectable example of the interaction, see the [booking app guide](../GUIDE.md). The [Night Shift Decision Log](../examples/decision-log.md) is explicitly an illustrative example, not evidence from this marketplace.
