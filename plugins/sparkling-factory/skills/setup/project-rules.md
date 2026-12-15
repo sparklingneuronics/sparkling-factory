@@ -27,7 +27,7 @@ We use the Sparkling Factory plugin. The main chat starts every session with `/s
 7. Who built it doesn't judge it.
 8. Reports: ten lines at most, ending with **See it:** where to look and what to tap.
 9. Passwords, keys and people's private data are never printed, sent to another service, or copied into a worktree.
-10. Records: a job keeps one journal, `docs/factory/journal/<job>.md`, in its branch. While it works, it is a running log, a short dated line at each milestone. At the end, a short handover block. `ops` keeps its own, `ops.md`. A report in chat is ten lines; the details go into the journal.
+10. Records: a job keeps one journal, `docs/factory/journal/<job>.md`, in its branch. While it works, it is a running log, a short dated line at each milestone. At the end, a short handover block. `ops` keeps its own, `ops.md`, a state page it rewrites (not a log, no handover) and writes before it stops, also after a refusal. A report in chat is ten lines; the details go into the journal.
 
 <!-- sparkling-factory:end -->
 
