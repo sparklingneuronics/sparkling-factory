@@ -25,24 +25,24 @@
 |---|---|---|---|
 | CHK-2 | The checkout on one page, or step by step? | (a) One page, with the total on the pay button | Owner, before the night |
 | CHK-3 | What stays when somebody reloads the page halfway? | (a) Everything but the card | Main chat |
-| CHK-4 | When does "Checking your payment" appear? | (b) After ten seconds | Main chat |
+| CHK-4 | When does "Checking your payment" appear? | (a) After ten seconds | Main chat |
 | CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open |
 | RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat |
 
 ## CHK-3: what stays when somebody reloads the page halfway?
 **Background.** In the mock what Sam typed stays after a declined card (B1). It says nothing about a reload.
-**Options.** (a) Everything but the card stays, until the browser is closed. Cost: on a shared computer the next person could see an address. (b) Nothing stays. Cost: everybody who reloads types it all again.
+**Options.** (a) Everything but the card stays, until the browser is closed (recommended). Cost: on a shared computer the next person could see an address. (b) Nothing stays. Cost: everybody who reloads types it all again.
 **Decided: (a), by the main chat.** It fits what you liked in the mock, and it's easy to undo.
 
 ## CHK-4: when does "Checking your payment" appear?
 **Background.** Most payments are confirmed in about two seconds. The mock shows the page only when it takes longer (B2), but its ten seconds were a placeholder.
-**Options.** (a) At once. Cost: everybody sees a page that sounds like a problem. (b) After ten seconds. Cost: until then there's only "Paying" on the button.
-**Decided: (b), by the main chat,** as in the mock. **Least sure:** ten seconds can feel long. Five is a change of one number.
+**Options.** (a) After ten seconds (recommended). Cost: until then there's only "Paying" on the button. (b) At once. Cost: everybody sees a page that sounds like a problem.
+**Decided: (a), by the main chat,** as in the mock. **Least sure:** ten seconds can feel long. Five is a change of one number.
 
 ## CHK-5: what happens to an order whose payment is never confirmed?
 **Background.** In the mock the answer always comes, if late (B2). The payment service says that, rarely, it doesn't.
-**Options.** (a) After a day the order is cancelled, and the customer gets a message. Cost: if the money arrives later, somebody has to send it back. (b) The order waits, and you get a list every morning. Cost: you look at it by hand.
-**Not decided.** It's about money and reaches real people, so it waits for you. **I'd recommend (b)** until you know how often it happens.
+**Options.** (a) The order waits, and you get a list every morning (recommended, until you know how often it happens). Cost: you look at it by hand. (b) After a day the order is cancelled, and the customer gets a message. Cost: if the money arrives later, somebody has to send it back.
+**Not decided.** It's about money and reaches real people, so it waits for you.
 
 ## RCP-1: why does the receipt show the wrong day?
 **Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.

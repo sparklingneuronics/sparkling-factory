@@ -21,7 +21,7 @@ You decide, agents build. The road is: idea, decision, mock, plan, build, review
 
 **3. Two minds.** For a choice that's hard to undo, Claude and Codex answer the same brief apart, and one note keeps the disagreements. *Codex saw that an icon broke our own rule. Claude caught Codex on a wrong default.* Skill: `second-opinion`.
 
-**4. One decision at a time.** Each has a code, a concrete scenario, options with their cost, and a recommendation. "CHK-2 (a)" is a full answer, and it's logged in your words. *Four questions in one message got no answers at all.* Skill: `decide`.
+**4. One decision at a time.** Each has a code, a concrete scenario, and options with their cost, each on its own line. The recommended one comes first, as (a), marked "(recommended)", with its reason. "CHK-2 (a)" is a full answer, and it's logged in your words. *Four questions in one message got no answers at all.* Skill: `decide`.
 
 **5. A yes covers only what it names.** Don't stretch it to the next option or the next merge. A question isn't a yes either: "could we…?" gets an answer, not an agent. Nothing that works today is removed or changed beyond the request without asking. *A whole panel once vanished because a job "tidied up".*
 

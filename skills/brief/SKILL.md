@@ -78,7 +78,12 @@ yourself, what isn't real or wasn't checked, what needs a decision. Last line, S
 4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge. Only then comes the merge question, with ops' tip, files and checks. Several branches ready? One question can hold them, each with its name, files and checks:
 
 > **MRG-4: merge "checkout on one page"?** Customers now fill in delivery and payment on one page, with the total on the button. Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Checks: 41 passed. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing found. After the merge: nothing else to do.
-> **(a) Merge.** **(b) Not yet:** I look at it again first. **(c) Back to the builder,** with what's wrong. I recommend (a).
+>
+> **(a) Merge (recommended).** The files are the ones expected and the checks are green. It can't be undone without a new change.
+>
+> **(b) Not yet:** I look at it again first. Nothing changes until you've looked.
+>
+> **(c) Back to the builder,** with what's wrong.
 
 A yes is written into `docs/factory/decisions.md` first, then goes to `ops` in the owner's exact words, together with the branch and the tip.
 

@@ -18,14 +18,15 @@ One question per message. If there are more, say "1 of 3" and wait.
 
 > **CHK-2: the checkout on one page, or step by step?**
 > Sam is on the bus, with four things in the cart and one hand free for the phone. In the mock, walk A1 and B1 in both variants.
-> **(a) One page (variant 1).** Sam sees at once how much there is to fill in, and can correct anything before paying. But on a phone it's a long page.
+>
+> **(a) One page, variant 1 (recommended).** It's five fields and a card, and if the card is declined (B1), everything else is still in sight. What it can't do is look short: on a phone it's a long page. About the same to build as (b).
+>
 > **(b) Step by step: delivery, payment, review (variant 2).** Little to look at each time, and a mistake shows up right away. But it's two taps more, and correcting something means going back.
-> **I recommend (a):** it's five fields and a card, and if the card is declined (B1), everything else is still in sight. What it can't do is look short. Both cost about the same to build.
 
 - **The code** is one to three letters for the topic, a hyphen and the next number. Look in `docs/factory/decisions.md` for the last one. Codes are never used twice.
-- **The scenario** has a person and a situation, not a principle.
-- **Each option** says what it means and what it costs the user, then what it costs to build. Two or three options, also for a merge or a yes-or-no question. One may be "leave it as it is".
-- **The recommendation** is what's right for the user, not what's least work for you. Say what it can't do.
+- **The scenario** has a person and a situation, not a principle, in one or two sentences.
+- **Each option** is on its own line: a bold label, then what it costs the user, then what it costs to build. Two or three options, also for a merge or a yes-or-no question (there (a) is the yes). One may be "leave it as it is".
+- **The recommended option comes first, as (a), and is marked "(recommended)" in its label,** with one sentence on why and what it can't do. It is what's right for the user, not what's least work for you. The others follow as (b) and (c).
 
 ## Read the answer
 

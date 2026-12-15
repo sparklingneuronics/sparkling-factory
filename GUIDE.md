@@ -47,7 +47,13 @@ The main chat didn't start redesigning. It proposed three steps: pictures of eve
 
 **Two minds, one question.** Claude and Codex answered apart and agreed on the direction. One note joined them. Then one question:
 
-> **TP-1: how far should the first mock go?** You open a teacher's page on the bus to book a lesson, and it looks like a form. **(a) The four weakest screens.** Shows the idea where it hurts most; cheap to throw away. **(b) The whole group of screens.** One look everywhere, but a bigger mock to judge. **(c) No new layouts, only tidy the buttons.** Quick, but the page stays a form. I recommend (a).
+> **TP-1: how far should the first mock go?** You open a teacher's page on the bus to book a lesson, and it looks like a form.
+>
+> **(a) The four weakest screens (recommended).** Shows the idea where it hurts most, and it's cheap to throw away. It can't show the look everywhere.
+>
+> **(b) The whole group of screens.** One look everywhere, but a bigger mock to judge.
+>
+> **(c) No new layouts, only tidy the buttons.** Quick, but the page stays a form.
 
 The owner answered "Tp1 a". The log keeps it like that, typo included. *Why a code:* it makes a two-letter answer complete. *Why the exact words:* they settle any later argument about what was meant.
 
@@ -85,7 +91,13 @@ This story comes from the trial project, retold in the same setting. The wish: "
 
 **The go.** Between the mock and the build came the seven steps of the `mock` skill: what is taken over (the look, order and behaviour, never the mock's sample words), where every function of today's screens went, the plan page, the open choices settled one at a time, and only then the go, asked like any other question:
 
-> **BK-6: build the booking from the plan page?** One job lays the base (slots, holding, cancelling) alone, Opus at xhigh, because two students can tap the same slot at once. Then the student's and the teacher's screens side by side, Opus at high. First thing to open: after the base. **(a) Go. (b) Change the plan first. (c) Not now.** I recommend (a).
+> **BK-6: build the booking from the plan page?** One job lays the base (slots, holding, cancelling) alone, Opus at xhigh, because two students can tap the same slot at once. Then the student's and the teacher's screens side by side, Opus at high. First thing to open: after the base.
+>
+> **(a) Go (recommended).** Everything on the plan page was settled before this question. Nothing can be opened before the base is done.
+>
+> **(b) Change the plan first.** Nothing starts until you've said what to change.
+>
+> **(c) Not now.** Nothing starts.
 
 **Something still got through.** A student who closed the page never found the booking again: nobody had walked "come back tomorrow". The tester wrote: "my booking is gone!!" The `debug` agent found both bookings, named the real gap with evidence, and said where its own earlier work may have been wrong. Since then the walker's text says: close the page, open the app again from its start, and check that what you did is still there.
 
@@ -95,7 +107,13 @@ This story comes from the trial project, retold in the same setting. The wish: "
 
 You look at the running app first. When you like it, `ops` prepares the merge in the job's worktree (rebase, checks, the list of files) and stops. Then comes the question:
 
-> **MRG-4: merge "somebody was faster"?** A student whose slot was just taken sees why, and picks another time. Branch `booking-faster`, tip `8c1e4d2`. 9 files, all in booking. Checks: 125 passed. Both faults were seen happening before the fix, and not after it. **(a) Merge. (b) Not yet:** I look again first. **(c) Back to the builder.** I recommend (a).
+> **MRG-4: merge "somebody was faster"?** A student whose slot was just taken sees why, and picks another time. Branch `booking-faster`, tip `8c1e4d2`. 9 files, all in booking. Checks: 125 passed. Both faults were seen happening before the fix, and not after it.
+>
+> **(a) Merge (recommended).** The files are the ones expected, and both faults were seen fixed. It can't be undone without a new change.
+>
+> **(b) Not yet:** I look again first. Nothing changes until you've looked.
+>
+> **(c) Back to the builder.** For something you want different.
 
 The owner: "MRG-4 a". The main chat writes those words into `docs/factory/decisions.md`, then hands `ops` the words and the tip. `ops` checks that nothing moved, merges with a fast-forward, and only then commits the records. Claude Code itself asks you once more before the merge command runs: that is the guard setup added, and the answer is yours.
 
@@ -128,13 +146,19 @@ The owner's business partners sent a long pricing brief: what teachers pay for, 
 
 3. **The questions, one at a time,** with the disagreement shown:
 
-   > **FEE-4: what happens to published clips after a move to a smaller plan?** Mia pays for the big plan, has twelve clips, and moves to the small one, which allows five. **(a) As the brief says:** seven clips disappear. Simple rule; Mia loses work she published, and PLN-3 is replaced. **(b) Published clips stay; the limit counts only new ones.** Changes the brief in one line. **(c) Mia picks which five stay.** Fair, but one more screen. I recommend (b). Claude and Codex read this differently; the note shows both.
+   > **FEE-4: what happens to published clips after a move to a smaller plan?** Mia pays for the big plan, has twelve clips, and moves to the small one, which allows five. Claude and Codex read this differently; the note shows both.
+   >
+   > **(a) Published clips stay; the limit counts only new ones (recommended).** Mia keeps what she published, and PLN-3 stands. It changes the brief in one line, and a teacher on the small plan can keep more clips than it allows.
+   >
+   > **(b) As the brief says:** seven clips disappear. Simple rule; Mia loses work she published, and PLN-3 is replaced.
+   >
+   > **(c) Mia picks which five stay.** Fair, but one more screen.
 
 4. **One table,** after your answers, kept with the document:
 
    | The document says | Decided |
    |---|---|
-   | Clips over the limit are removed after a move to a smaller plan | FEE-4 (b): published clips stay; the limit counts new ones |
+   | Clips over the limit are removed after a move to a smaller plan | FEE-4 (a): published clips stay; the limit counts new ones |
    | A teacher on the free plan has a public page | FEE-5 (a): and their own photo stays on it |
    | *Everything else* | *As written* |
 
