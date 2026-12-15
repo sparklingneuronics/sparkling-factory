@@ -1,10 +1,28 @@
-# Visual assets
+# Sparkling Factory visual assets
 
-Editable SVGs, deliberately self-contained, with a fixed midnight background so they remain legible on either GitHub theme. Palette: midnight #101820, mint #92E5C4, warm gold #F3D38C, white #F5F7F9. No external fonts, scripts or images.
+The logo is based on the owner-supplied navy-and-cyan neural factory artwork. The mark is reconstructed as editable vector paths; the original stacked wordmark is typeset alongside it in the horizontal hero. Its geometry is retained with small vector approximations. The white field protects the original navy mark's legibility.
 
-- `hero.svg`: primary wordmark and factory mark.
+## Palette
+
+| Role | Color |
+|---|---|
+| Deep night background | `#0B122E` |
+| Panel | `#152041` |
+| Original logo navy | `#101952` |
+| Original logo cyan | `#03FCFF` |
+| Factory accent (agent activity and evidence) | `#39DFEA` |
+| Human accent (decisions and approvals) | `#FFD18A` |
+| Primary text | `#F5F7FF` |
+| Secondary text | `#C0CCE5` |
+
+The cyan/navy direction is sampled from the supplied logo. The surrounding night palette is a proposed extension, not a verified extraction of the Sparkling Neuronics website CSS. Amber is reserved for owner decisions and matters needing attention.
+
+## Assets
+
+- `logo.svg`: standalone icon, white field.
+- `hero.svg`: horizontal wordmark and primary message.
 - `two-modes.svg`: collaborative and autonomous work.
-- `project-scale.svg`: rounded development-only project figures.
+- `project-scale.svg`: development-only project figures.
 - `decision-log.svg`: illustrative entries adapted from the included example, not actual execution evidence.
 
-Use actual screenshots or recordings for later media additions; do not substitute invented product evidence.
+The SVGs are self-contained, use system fonts and have no external scripts or images. Use real screenshots and recordings for later media additions; do not substitute invented evidence.
