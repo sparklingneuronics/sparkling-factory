@@ -13,20 +13,14 @@
 | Check screens | A running test app and a browser tool for the walker, such as Playwright or agent-browser. Without a tool, the walker reports the missing check. |
 | Get a second opinion | A fresh Claude agent, or [Dispatch with Codex](COMPATIBILITY.md#install-a-specialist). Codex is optional. |
 
-| Source | When to use it | Installation |
-|---|---|---|
-| Preview branch | For the version described here, including Night Shift | [Preview commands](README.md#quick-start) |
-| Default branch | When you want the default release, which may have earlier skills | First command below |
-| Local checkout | When testing your own edits | Replace the first command with `/plugin marketplace add /absolute/path/to/sparkling-factory` |
-
-For the default branch, run each line separately in Claude Code.
+Run each line separately in Claude Code to install from `main`. This includes Night Shift.
 
 ```text
 /plugin marketplace add sparklingneuronics/sparkling-factory
 /plugin install sparkling-factory@sparkling-factory
 ```
 
-Git needs access to the selected source. If the marketplace is already installed, check its source in `/plugin`. Use a clean environment to compare versions.
+If you installed an earlier preview, check the marketplace source in `/plugin`. For local development, replace the first command with `/plugin marketplace add /absolute/path/to/sparkling-factory`.
 
 <details>
 <summary>Optional browser tool setup</summary>

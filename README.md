@@ -5,7 +5,7 @@
   <img src="assets/hero.svg" alt="Sparkling Factory. You decide. Agents build. Your AI software team inside Claude Code. Decide, mock, build, check, try and merge. Your feedback can take a working app back to a mock. Reviewers send bugs back to the builders. After an optional Night Shift, you review the Decision Log, try the update and approve the merge.">
 </picture>
 
-[![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=docs%2Fgraphical-launch)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Adocs%2Fgraphical-launch)
+[![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Amain)
 
 **Sparkling Factory is a lean, interactive AI software factory for Claude Code.** You decide how your product should work. Claude turns those decisions into briefs, coordinates builders and reviewers, and brings the running software back for you to try.
 
@@ -74,10 +74,10 @@ Follow the **coral arrows** when something needs to change. You can return to a 
 
 ## Quick start
 
-To install the **Sparkling Factory preview**, run these lines separately in Claude Code. You need Git and access to this repository. [Requirements and other install options](REFERENCE.md#install)
+Run these two commands separately in Claude Code to install the **Sparkling Factory preview** from `main`. You’ll need Git. [Requirements and other install options](REFERENCE.md#install)
 
 ```text
-/plugin marketplace add sparklingneuronics/sparkling-factory#docs/graphical-launch
+/plugin marketplace add sparklingneuronics/sparkling-factory
 /plugin install sparkling-factory@sparkling-factory
 ```
 

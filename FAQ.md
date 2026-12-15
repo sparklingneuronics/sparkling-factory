@@ -30,7 +30,7 @@ Ask for the correction directly. A small wording change can go straight to a bui
 <details>
 <summary><strong>Why is setup missing?</strong></summary>
 
-Run `claude --version` and check the [requirements](REFERENCE.md#install). Confirm the marketplace and the plugin were both installed. Restart Claude Code in the intended project folder. Run `/sparkling-factory:setup` once and `/sparkling-factory:start` in each new chat. For the preview, check the [marketplace source](REFERENCE.md#install) and confirm Night Shift appears in the installed skills.
+Run `claude --version` and check the [requirements](REFERENCE.md#install). Confirm the marketplace and the plugin were both installed. Restart Claude Code in the intended project folder. Run `/sparkling-factory:setup` once and `/sparkling-factory:start` in each new chat. If you upgraded from an earlier preview, check the [marketplace source](REFERENCE.md#install) and confirm Night Shift appears in the installed skills.
 
 </details>
 
