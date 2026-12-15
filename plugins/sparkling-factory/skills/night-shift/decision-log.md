@@ -43,13 +43,13 @@
 
 ## Decision Log
 
-| Code | Question | Decision | Who |
-|---|---|---|---|
-| CHK-2 | The checkout on one page, or step by step? | (a) One page, with the total on the pay button | Owner, before the night |
-| CHK-3 | What stays when somebody reloads the page halfway? | (a) Everything but the card | Main chat |
-| CHK-4 | When does "Checking your payment" appear? | (a) After ten seconds | Main chat |
-| CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open |
-| RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat |
+| Code | Question | Decision | Who | Undo |
+|---|---|---|---|---|
+| CHK-2 | The checkout on one page, or step by step? | (a) One page, with the total on the pay button | Owner, before the night | Not merged: leave branch `one-page` unmerged |
+| CHK-3 | What stays when somebody reloads the page halfway? | (a) Everything but the card | Main chat | One setting: clear the saved fields on reload |
+| CHK-4 | When does "Checking your payment" appear? | (a) After ten seconds | Main chat | Change one number |
+| CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open | Nothing was done |
+| RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat | Not merged: leave branch `receipt-day` unmerged |
 
 ### CHK-3: what stays when somebody reloads the page halfway?
 **Background.** In the mock what Sam typed stays after a declined card (B1). It says nothing about a reload.

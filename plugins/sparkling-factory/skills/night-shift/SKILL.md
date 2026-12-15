@@ -52,10 +52,10 @@ Keep a short running ledger on the same page. For each launch record time, task,
 
 Write under `## Decision Log` on the same page as each decision happens. An index first, then one section per decision, as in `decide`:
 
-| Code | Question | Decision | Who |
-|---|---|---|---|
+| Code | Question | Decision | Who | Undo |
+|---|---|---|---|---|
 
-**Background**, **Options** with their cost, **Decided** with the reason. A bare answer without reasons is useless in the morning. See the [sample shift](decision-log.md).
+**Undo** is how to take the decision back, in a few words. **Background**, **Options** with their cost, **Decided** with the reason. A bare answer without reasons is useless in the morning. See the [sample shift](decision-log.md).
 
 ## 4. Morning Report
 

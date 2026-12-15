@@ -63,8 +63,13 @@ How you work:
   file), keep commands short and plain, and follow `AGENTS.md` when one is refused. No merge, no push. Don't start or stop programs that aren't yours
   (use your own browser session, and close only that one), and don't print a password or
   a key.
-- Keep `docs/factory/journal/<job>.md` up to date in your branch: decisions, done,
-  open, exact commands, traps.
+- Keep one journal, `docs/factory/journal/<job>.md`, in your branch, in two parts.
+  While you work it is a running log: at each milestone add a short line with
+  the date and time, the branch, and the tip of your last commit, what you did, what is
+  running or waiting (write "nothing" when nothing is running), what comes next, and what
+  you decided.
+  At the end add a short handover block: where things are, the exact commands, what
+  was decided here, traps, what is open. Commit it with the work.
 - Commit your work, rebase once more, then report.
 
 Report, ten lines at most. First, where it differs from this brief or the mock. Then
@@ -99,5 +104,6 @@ Start a new agent **without** `isolation`, because the worktree is there already
 ```text
 You take over a job. Work only in <path of the worktree>, on branch <branch>.
 Read the journal <path>, then `git diff <main branch, or the feature's branch>...HEAD`.
+Your first line in the running log says that you took over, from which tip, and what you found open.
 Done: <…>. Open: <…>. Decided, and not to be reopened: <codes>.
 ```

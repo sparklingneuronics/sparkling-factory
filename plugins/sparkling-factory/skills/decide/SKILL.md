@@ -37,7 +37,7 @@ One question per message. If there are more, say "1 of 3" and wait.
 
 ## Write it down at once
 
-In `docs/factory/decisions.md`: move the code out of **Open**, add a line to the **Index**, and add the section:
+In `docs/factory/decisions.md`: move the code out of **Open**, add a line to the **Index** (Code, Question, Decision, Who, Date, and **Undo**: how to take it back, in a few words; if the Index has no Undo column, add it, and old rows may stay empty). Write Undo as an action ("revert the commits of branch X"); `ops` adds the commit once it is merged. Then add the section:
 
 ```markdown
 ## CHK-2: the checkout on one page, or step by step?
