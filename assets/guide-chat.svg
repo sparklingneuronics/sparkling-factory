@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="228" viewBox="0 0 1080 228" role="img" aria-labelledby="title summary">
+<title id="title">One product, two people using it</title>
+<desc id="summary">The owner asks Claude for a mock. A guest books on a phone and the host manages tables on a laptop. The owner spots a mistake that needs an Undo action.</desc>
+<defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="228" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
+<rect x="135" y="22" width="491" height="53" rx="17" fill="#ffd080" stroke="none" stroke-width="1.6"/>
+<path d="M574 71L609 86L603 66" fill="#ffd080" stroke="#ffd080" stroke-width="1"/>
+<text x="380" y="58" fill="#091633" font-weight="700" font-size="26" text-anchor="middle">“ok mock it. phone and laptop”</text>
+<rect x="32" y="91" width="566" height="52" rx="17" fill="#f5fbff" stroke="none" stroke-width="1.6"/>
+<path d="M88 138L52 154L55 130" fill="#f5fbff" stroke="#f5fbff" stroke-width="1"/>
+<text x="315" y="125" fill="#091633" font-weight="700" font-size="25" text-anchor="middle">A guest on a phone. A host on a laptop.</text>
+<rect x="107" y="159" width="520" height="50" rx="16" fill="#ffd080" stroke="none" stroke-width="1.6"/>
+<path d="M574 205L608 218L604 195" fill="#ffd080" stroke="#ffd080" stroke-width="1"/>
+<text x="367" y="192" fill="#091633" font-weight="700" font-size="25" text-anchor="middle">What if I give away the wrong table?</text>
+<rect x="717" y="37" width="302" height="147" rx="13" fill="#eef5ff" stroke="#6ecfec" stroke-width="3"/>
+<rect x="706" y="182" width="324" height="9" rx="5" fill="#94cfff" stroke="none" stroke-width="1.6"/>
+<rect x="743" y="56" width="73" height="48" rx="9" fill="#17436b" stroke="none" stroke-width="1.6"/>
+<text x="779" y="87" fill="#f5fbff" font-weight="700" font-size="22" text-anchor="middle">04</text>
+<rect x="829" y="56" width="73" height="48" rx="9" fill="#17436b" stroke="none" stroke-width="1.6"/>
+<text x="865" y="87" fill="#f5fbff" font-weight="700" font-size="22" text-anchor="middle">05</text>
+<rect x="915" y="56" width="73" height="48" rx="9" fill="#17436b" stroke="none" stroke-width="1.6"/>
+<text x="951" y="87" fill="#f5fbff" font-weight="700" font-size="22" text-anchor="middle">06</text>
+<rect x="743" y="116" width="73" height="48" rx="9" fill="#17436b" stroke="none" stroke-width="1.6"/>
+<text x="779" y="147" fill="#f5fbff" font-weight="700" font-size="22" text-anchor="middle">07</text>
+<rect x="829" y="116" width="73" height="48" rx="9" fill="#ffd2c9" stroke="none" stroke-width="1.6"/>
+<text x="865" y="147" fill="#091633" font-weight="700" font-size="22" text-anchor="middle">08</text>
+<rect x="915" y="116" width="73" height="48" rx="9" fill="#17436b" stroke="none" stroke-width="1.6"/>
+<text x="951" y="147" fill="#f5fbff" font-weight="700" font-size="22" text-anchor="middle">09</text>
+<rect x="675" y="84" width="86" height="127" rx="13" fill="#091633" stroke="#54f5ec" stroke-width="2"/>
+<rect x="681" y="90" width="74" height="114" rx="10" fill="#fff" stroke="none" stroke-width="1.6"/>
+<circle cx="718" cy="125" r="19" fill="#54f5ec"/>
+<g transform="translate(718 125) scale(0.89)">
+<path d="M-12 0L-4 8L12 -9" fill="none" stroke="#091633" stroke-width="2.8"/>
+</g>
+<rect x="691" y="155" width="46" height="6" rx="3" fill="#5478ae" stroke="none" stroke-width="1.6"/>
+<rect x="691" y="168" width="53" height="6" rx="3" fill="#5478ae" stroke="none" stroke-width="1.6"/>
+<rect x="691" y="181" width="31" height="6" rx="3" fill="#5478ae" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

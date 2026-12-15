@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="293" viewBox="0 0 640 293" role="img" aria-labelledby="title summary">
+<title id="title">One product, two people using it</title>
+<desc id="summary">The owner asks Claude for a mock. A guest books on a phone and the host manages tables on a laptop. The owner spots a mistake that needs an Undo action.</desc>
+<defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="640" height="293" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
+<rect x="92" y="24" width="514" height="56" rx="19" fill="#ffd080" stroke="none" stroke-width="1.6"/>
+<path d="M560 75L594 92L588 66" fill="#ffd080" stroke="#ffd080" stroke-width="1"/>
+<text x="349" y="61" fill="#091633" font-weight="700" font-size="27" text-anchor="middle">“ok mock it. phone and laptop”</text>
+<rect x="25" y="103" width="561" height="62" rx="18" fill="#f5fbff" stroke="none" stroke-width="1.6"/>
+<path d="M77 158L43 177L49 155" fill="#f5fbff" stroke="#f5fbff" stroke-width="1"/>
+<text x="305" y="142" fill="#091633" font-weight="700" font-size="25" text-anchor="middle">A guest on a phone. A host on a laptop.</text>
+<rect x="66" y="201" width="537" height="59" rx="19" fill="#ffd080" stroke="none" stroke-width="1.6"/>
+<path d="M550 255L592 272L583 250" fill="#ffd080" stroke="#ffd080" stroke-width="1"/>
+<text x="335" y="240" fill="#091633" font-weight="700" font-size="26" text-anchor="middle">What if I give away the wrong table?</text>
+</g>
+</svg>

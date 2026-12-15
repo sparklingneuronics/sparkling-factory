@@ -1,5 +1,14 @@
 # Release checklist
 
+[Home](README.md) · [Contributing](CONTRIBUTING.md) · [Pairing checks](COMPATIBILITY.md#what-the-release-checks-cover) · [Artwork](assets/README.md)
+
+| Check | Evidence to keep |
+|---|---|
+| [Repeatable tests](#repeatable-checks) | Passing file, worktree, demo and browser checks for the exact revision |
+| [Browser recording](#browser-recording) | A replay of the simulation, labelled as such |
+| [Live Claude Code check](#live-claude-code-check) | Observed behaviour, versions, skipped checks and unresolved issues |
+| [Publication handoff](#publication-handoff) | Approved release, correct install source and verified public links |
+
 ## What the badge covers
 
 [Release checks](.github/workflows/release-checks.yml) installs the local checkout on a clean runner with Claude Code 2.1.347. It validates manifests and components in strict mode and checks that the installed plugin is enabled. [Pairing checks](tests/pairings.py) install optional plugins together on that disposable runner. These checks use no model credentials. Agent behaviour needs a separate live run.
@@ -16,7 +25,7 @@ python -m playwright install ffmpeg
 BOOKING_VIDEO_DIR=./recording python tests/walkthrough.py
 ```
 
-Omit the environment variable to run the browser checks without recording. The README test renders local Markdown, opens the nested scenario and checks the responsive artwork at 320, 390 and 1280 pixels. Check the final rendering on GitHub too.
+Omit the environment variable to run the browser checks without recording. The README test renders local Markdown, opens the nested scenario and checks the responsive artwork at 320, 390 and 1280 pixels. Check the final rendering on GitHub too. Verify that the comparison and demo expand, the static map stays readable and reduced motion selects the still. Follow the links into the guide, recipes, reference and FAQ.
 
 ## Repeatable checks
 
@@ -53,3 +62,5 @@ After review, merge the approved release and verify installation from the defaul
 Repository description — An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.
 
 Repository topics — `claude-code`, `software-factory`, `ai-agents`, `agent-skills`, `claude-code-plugin`, `multi-agent`, `developer-tools`, `codex`, `prototyping`.
+
+[Return to the README](README.md) · [Check installation instructions](REFERENCE.md#install)

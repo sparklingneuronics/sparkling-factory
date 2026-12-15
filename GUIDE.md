@@ -1,9 +1,22 @@
-# The guide: one booking app, as a chat
+# From the first question to a working app
 
-One restaurant wants guests to book a table on their phone, and the host to see the evening on a laptop. This is the chat that built it, in a trial of the plugin, shortened: what was typed, what came back, and in a small grey line what ran in the background.
-What each step caught is real. You write the way you'd text a colleague; the main chat picks the skill.
+[Home](README.md) · [Recipes](examples/workflows/README.md) · [Reference](REFERENCE.md) · [FAQ](FAQ.md)
+
+A guest books on a phone. The host manages tables on a laptop. **What happens when the host gives away the wrong table?** Follow one restaurant booking trial through the decisions, the mock and the checks that caught four faults.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/guide-chat-mobile.svg">
+  <img src="assets/guide-chat.svg" alt="Booking trial. You ask for a mock on phone and laptop. Claude offers the guest and host views. You spot the risk of a mistaken tap.">
+</picture>
+
+[Decide](#a-wish-becomes-questions) · [Mock](#the-mock) · [Build](#from-the-mock-to-a-build) · [Check](#what-the-reviewers-found) · [Try](#try-the-build) · [Merge](#the-merge) · [Night Shift](#night-shift)
+
+This is the shortened trial transcript. **You** and **Claude** are the conversation. The small lines underneath name the skills and agents working behind it. The illustrations reconstruct key moments. The local addresses and file paths belong to the trial.
 
 ## Setup
+
+<details>
+<summary>Open the first conversation about the project, permissions and initial commit</summary>
 
 **You:** /sparkling-factory:setup
 
@@ -39,6 +52,8 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 <sub>`→ start`</sub>
 
+</details>
+
 ## A wish becomes questions
 
 **You:** guests book a table on their phone and the host sees the evenings tables on a laptop
@@ -63,6 +78,8 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 <sub>`→ decide`</sub>
 
 ## A second opinion
+
+This trial used Dispatch and Codex. Without Dispatch, a fresh Claude agent can give a [second reading](COMPATIBILITY.md).
 
 **You:** what do we do when people are 15 min late? thats where we lose money on a friday. ask both
 
@@ -92,6 +109,13 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 <sub>`→ mock: the same file, changed`</sub>
 
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/guide-undo-mobile.svg">
+  <img src="assets/guide-undo.svg" alt="Before, Give away removes the reservation. After the change, Undo restores the original time, guest and party size.">
+</picture>
+
+[Try the illustrated Undo flow](README.md#try-the-demo)
+
 ## From the mock to a build
 
 **You:** looks safe. build it
@@ -114,11 +138,22 @@ What each step caught is real. You write the way you'd text a colleague; the mai
 
 <sub>`→ brief: a builder (a general-purpose agent) in its own worktree, then two side by side`</sub>
 
+## What the reviewers found
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/review-mobile.svg">
+  <img src="assets/review.svg" alt="Four problems survived passing tests. A lost allergy note, an occupied table, silent cancellations and guests left waiting.">
+</picture>
+
 **Claude:** Built, all tests green. Two checks found what the tests didn't. An allergy note is lost after a dropped connection, and "your table is kept" is said about a table others sit at. Cancellations vanish without a word, and the host page says "Nothing needs you now" while people wait for an overdue table. All four are being fixed.
 
 <sub>`→ blind-reviewer · walker · brief: the fixes`</sub>
 
+## Try the build
+
 **Claude:** Fixed. Open it: the guest at `localhost:8500`, the host at `/host`.
+
+> **Your turn** — In your project, open the addresses Claude supplies. Try the risky action on the working build. Reload and verify the booking still exists. Ask for changes if anything feels wrong.
 
 ## The merge
 
@@ -203,4 +238,4 @@ The same goes for a brief, a spec or your own ideas: give the path. A file you'v
 
 ## What you can say
 
-Everything above, with what runs behind it and where the result lands: [the reference table](REFERENCE.md#what-you-say-and-what-runs).
+Find the skill behind each request in the [reference table](REFERENCE.md#what-you-say-and-what-runs). For another project, [choose a recipe](examples/workflows/README.md) or [start your own conversation](README.md#quick-start).

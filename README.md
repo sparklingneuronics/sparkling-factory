@@ -7,15 +7,45 @@
 
 [![Claude Code plugin](assets/claude-code.svg)](#quick-start) [![Codex optional](assets/codex-optional.svg)](#your-skills-one-factory) [![MIT license](assets/license-mit.svg)](LICENSE) [![Release checks](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml/badge.svg?branch=docs%2Fgraphical-launch)](https://github.com/sparklingneuronics/sparkling-factory/actions/workflows/release-checks.yml?query=branch%3Adocs%2Fgraphical-launch)
 
-**Sparkling Factory is an interactive Claude Code plugin for people building software on their own.** Start a new app or improve an existing one. You work with Claude in one conversation, from the first product decision to the final review.
+**Sparkling Factory is a lean, interactive AI software factory for Claude Code.** You decide how your product should work. Claude turns those decisions into briefs, coordinates builders and reviewers, and brings the running software back for you to try.
 
-Describe what you want. Claude asks one question at a time and makes a **clickable mock** you can try in a browser. Ask for changes, try the revision and approve the plan when you’re ready. Agents write the code and independent reviewers check it. **You try the working software and decide whether to merge.**
-
-[How it works](#inside-the-factory) · [Install](#quick-start) · [Try the demo](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Optional Night Shift](#night-shift)
+[Install](#quick-start) · [Why Sparkling Factory?](#why-sparkling-factory) · [How it works](#inside-the-factory) · [Try the demo](#try-the-demo) · [Plugins and skills](#your-skills-one-factory) · [Recipes](examples/workflows/README.md) · [Documentation](#documentation)
 
 ## Why Sparkling Factory?
 
-You guide the product without managing each agent. Sparkling Factory keeps track of what you agreed, assigns each job and brings the result back for you to try.
+**Keep the product decisions. Hand off the coordination.** Describe a new app, change an existing one or bring a bug you can reproduce. Work through one decision at a time in the same conversation.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/capabilities-mobile.svg">
+  <img src="assets/capabilities.svg" alt="Claude challenges assumptions and offers second opinions. Try clickable mocks before committing to a design. Separate reviewers check new flows. Choose when to start Night Shift, add your own skills and keep project decisions in Git. Seven skills and four agents ship in one plugin.">
+</picture>
+
+Start with **Claude Code and Git**. There’s no separate orchestration service to run. Add a browser tool for screen checks and [specialist skills](#your-skills-one-factory) when you need them.
+
+## How it’s different
+
+In the [booking trial](GUIDE.md#from-the-mock-to-a-build), the tests passed. A separate review still caught **four problems**, including a lost allergy note after a connection dropped. The factory assigns that review when a new screen is ready, without waiting for you to ask.
+
+<details>
+<summary><strong>Compare direct prompting with Sparkling Factory</strong></summary>
+
+You can ask for the same steps in an ordinary chat. The difference is which steps you have to remember and coordinate yourself.
+
+| Task | With direct prompting | With Sparkling Factory |
+|---|---|---|
+| Decide what to build | Choose how to frame the discussion. | Claude challenges assumptions, researches consequential choices and logs your answers. |
+| Validate a design | Request a prototype and specify what to try. | Try a clickable mock for a new flow, roles or layout choice. |
+| Split the work | Assign tasks and coordinate file changes. | Builders get written briefs and separate Git worktrees. Independent jobs can run together. |
+| Check the result | Specify who checks what and how to retry. | A separate reviewer tries new flows. A small wording fix can use the builder’s own checks. |
+| Resume a project | Bring the next chat up to date. | `/sparkling-factory:start` reads decisions and open work from your repository. |
+| Step away | Define scope, stopping rules and handover. | Optional Night Shift records limits, decisions and a morning handover. |
+| Add a specialist | Coordinate the handoff yourself. | Give a design, testing or research skill a specific task within the approved plan. |
+| Merge | Set your own approval process. | Try the result and approve the named merge separately. |
+
+</details>
+
+<details>
+<summary>When does the full workflow help?</summary>
 
 | What you ask for | What happens next |
 |---|---|
@@ -23,24 +53,22 @@ You guide the product without managing each agent. Sparkling Factory keeps track
 | **New feature** · “Let people try our app without an account.” | Try a guest button on the welcome screen. Check the layout on your phone before approving the build. |
 | **Bug fix** · “My draft disappears when I go offline.” | One agent investigates. A separate reviewer tries going offline and reconnecting after the fix. |
 
+For a one-off script, a direct request may be enough. Small corrections can skip the mock.
+
+</details>
+
 ## Inside the factory
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/factory-flow-mobile.svg">
-  <img src="assets/factory-flow.svg" alt="Decide with Claude and try a clickable mock. Your feedback shapes the next revision. Once you approve the plan, agents build and independent reviewers check their work. Bugs go back for a fix and another check. Optional Night Shift can continue approved work while you’re away. Try the working app, then request changes or approve the merge.">
+  <img src="assets/factory-flow.svg" alt="Decide with Claude and try a clickable mock. Your feedback can take you from the working app back to a revised mock. Once you approve the plan, agents build and independent reviewers check their work. Bugs go back for a fix and another check. Optional Night Shift can continue approved work while you’re away. Try the working app, then request changes or approve the merge.">
 </picture>
 
-The **coral arrows** show two feedback loops. Ask for a different approach, even after trying the working app, and Claude can show you a revised mock. If an independent reviewer finds a bug, the builder fixes it and a reviewer checks again.
+Follow the **coral arrows** when something needs to change. You can return to a mock after trying the app. A reviewer can send a bug back for a fix and another check.
 
 **Approving the plan starts the build.** You can stay in the conversation or start [Night Shift](#night-shift) for approved jobs. Either way, you try the working app and can ask for more changes. Merging into `main` takes a separate yes.
 
-**How it stays lean**
-
-- Small fixes can skip the mock. Parallel jobs use separate Git worktrees. You set the agent limits.
-- Decisions, briefs and open questions stay in readable files for the next chat.
-- Claude Code runs the workflow without a separate service. Codex and specialist skills are optional.
-
-[Full workflow](REFERENCE.md#how-it-goes) · [Operating principles](WAY-OF-WORKING.md) · [Project files](REFERENCE.md#what-lands-in-your-project)
+[Full workflow](REFERENCE.md#how-it-goes) · [Factory principles](WAY-OF-WORKING.md) · [Project files](REFERENCE.md#what-lands-in-your-project)
 
 ## Quick start
 
@@ -53,21 +81,23 @@ To install the **Sparkling Factory preview**, run these lines separately in Clau
 
 Run `/sparkling-factory:setup` once per project, then `/sparkling-factory:start` at the start of each chat. An empty folder works. Setup shows you the proposed files first.
 
-Here’s how the guest access example might sound.
+**Try the delivery planner from the animation.** In an empty folder, start with this request.
 
-> **You** — Add a “Try as guest” button to our welcome screen. Can I try it first?
+> Mock a delivery planner with three drivers and six stops. Use fictional data. Let me try the routes before we build anything.
+
+Here’s one way the conversation could go.
+
+> **Claude** — The shortest route makes two deliveries late. Should we prioritise distance or promised times?
 >
-> **Claude** — Phone or desktop?
+> **You** — Promised times. Show me which stops are late.
 >
-> **You** — Show me both.
+> **Claude** — Try the revised map. Each late stop shows how many minutes behind it is.
 >
-> **Claude** — Here’s a clickable mock. Try entering as a guest.
->
-> **You** — I almost missed the button. Make it stand out.
->
-> **Claude** — I’ve made it solid blue on both screens. Try it again.
->
-> **You** — Looks good. Build it and have another agent check both layouts.
+> **You** — That works. Show me the build plan.
+
+Once you approve the plan, agents can build and check the app. Try it, then ask **“What if a driver calls in sick?”** to take the new problem back to a mock.
+
+[Try the full delivery recipe](examples/workflows/README.md#plan-deliveries) · [Start with an existing project](examples/workflows/README.md#reproduce-a-lost-draft)
 
 ## Your skills. One factory.
 
@@ -76,7 +106,7 @@ Here’s how the guest access example might sound.
   <img src="assets/specialists.svg" alt="Example pairings. Frontend Design proposes two layouts, Webapp Testing reproduces a fault, Dispatch brings a Codex second opinion. You decide what ships.">
 </picture>
 
-> Use my frontend design skill to show two layouts for the welcome screen. Keep sign-in easy to find. Stop at the prototype.
+> Use my frontend design skill to compare a map with a timeline. Show the same six stops in each. Make late deliveries easy to spot. Stop at the prototype.
 
 | Bring your own | Give it one job |
 |---|---|
@@ -86,7 +116,7 @@ Here’s how the guest access example might sound.
 | [Superpowers](https://github.com/obra/superpowers) | Finish brainstorming there, then bring the spec here for review. |
 | Your own skill | Check the work against your design system or business rules. |
 
-Dispatch is optional. We [verified installation together](COMPATIBILITY.md#what-the-release-checks-cover). The sample workflows still need live testing. [Try a pairing](examples/workflows/README.md)
+Dispatch is optional. The [pairing checks](COMPATIBILITY.md#what-the-release-checks-cover) verify that the plugins install together. Live delegation still needs testing. [Install a specialist](COMPATIBILITY.md#install-a-specialist) · [Try a pairing](examples/workflows/README.md)
 
 <details>
 <summary><strong>Add Dispatch for Codex second opinions</strong></summary>
@@ -100,9 +130,9 @@ Install the Codex CLI, run `codex login` and ask **“Get a second opinion on th
 
 </details>
 
-## Included skills
+### Included skills
 
-**Seven skills and four agents** come in [one plugin](.claude-plugin/plugin.json). Claude selects them as you work.
+Run Setup and Start yourself. Claude selects the other skills as you work.
 
 | You want to | Skill |
 |---|---|
@@ -119,7 +149,7 @@ Install the Codex CLI, run `codex login` and ask **“Get a second opinion on th
 
 **Night Shift is optional.** Normally you stay in the conversation, try changes and steer the next step. If you want agents to keep working while you’re away, explicitly start a shift and tell Claude which approved jobs to continue.
 
-> Start Night Shift on the approved button fix only. Check that it fits on narrow phones. Stop by 7 am. Use at most four agents in total, two at once. Leave the merge for me.
+> Start Night Shift on the approved route reassignment only. Test what happens when two deliveries overlap. Stop by 7 am. Use at most four agents in total, two at once. Leave overtime decisions and the merge for me.
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/shift-timeline-mobile.svg">
@@ -199,6 +229,13 @@ Now the builder knows what Undo must restore. A separate reviewer can reload the
 
 Agents follow instructions within Claude Code permissions. Worktrees share repository resources. Protect important branches. Usage varies with scope and review depth. Project records can include documents you supply. Check what may be committed or shared with optional providers.
 
-[FAQ](FAQ.md) · [Files and permissions](REFERENCE.md#what-lands-in-your-project) · [Contribute](CONTRIBUTING.md) · [Release checks](RELEASE.md) · [MIT license](LICENSE)
+## Documentation
+
+| I want to… | Start here |
+|---|---|
+| Follow a project from the first question to a merge | [Illustrated guide](GUIDE.md) · [Eight recipes](examples/workflows/README.md) |
+| Understand the decisions behind the workflow | [18 principles](WAY-OF-WORKING.md) · [Morning handover](examples/decision-log.md) |
+| Install, extend or troubleshoot | [Reference](REFERENCE.md) · [Skill pairings](COMPATIBILITY.md) · [FAQ](FAQ.md) |
+| Contribute or verify a release | [Contributing](CONTRIBUTING.md) · [Release checks](RELEASE.md) · [MIT license](LICENSE) |
 
 Independent project. Claude Code belongs to Anthropic and Codex to OpenAI.

@@ -1,6 +1,13 @@
 # Night Shift — 4 March 2027
 
-*An invented example: the shop from the example mock. This is what `docs/factory/nights/2027-03-04.md` could look like in the morning.*
+[Home](../README.md) · [Night Shift](../README.md#night-shift) · [Recipes](workflows/README.md) · [Resume a shift](../FAQ.md#what-if-a-shift-stops)
+
+**Fictional checkout example.** This is what `docs/factory/nights/2027-03-04.md` could look like the next morning. Start with the [Morning Report](#morning-report), inspect the [Decision Log](#decision-log), then compare the results with the [Shift Plan](#shift-plan).
+
+<picture>
+  <source media="(max-width: 640px)" srcset="../assets/handover-mobile.svg">
+  <img src="../assets/handover.svg" alt="Eight agent starts, zero merges. Two checkout faults passed independent rechecks. The receipt date has a regression test only. Review two reversible choices and decide how to handle an unconfirmed payment.">
+</picture>
 
 ## Shift Plan
 
@@ -72,3 +79,5 @@
 **Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.
 **Cause, with evidence.** The server works in another time zone, where it's already the next day, and the receipt takes its date from there.
 **Done.** One line changed, and one test that fails without it. No question for you, apart from the merge.
+
+[Try a bounded shift](workflows/README.md#leave-one-job-for-night-shift) · [Read the real booking trial](../GUIDE.md#night-shift)

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="426" viewBox="0 0 1080 426" role="img" aria-labelledby="title summary">
+<title id="title">Why Sparkling Factory?</title>
+<desc id="summary">Challenge the idea. Compare options. Ask for a second opinion. Try it early. Explore a clickable mock before you commit. Get a fresh check. A separate agent tries the new flow. Work on your terms. Set the limits for an optional Night Shift. Bring your skills. Add design, testing or your own specialist. Resume in a new chat. Keep decisions and open work in the repository.</desc>
+<defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="426" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
+<g transform="translate(180 43) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#ffd080" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M-6 7Q-6 4 -11 -2A13 13 0 1 1 11 -2Q6 4 6 7ZM-5 12H5M-2 17H2M0 6V-2M-4 -5L0 -2L4 -5" fill="none" stroke="#ffd080" stroke-width="2.8"/>
+</g>
+</g>
+<text x="180" y="95" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Challenge the idea</text>
+<text x="180" y="126" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">Compare options. Ask for</text>
+<text x="180" y="153" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">a second opinion.</text>
+<path d="M360 24v133" fill="none" stroke="#426295" stroke-width="2"/>
+<g transform="translate(540 43) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#ffd080" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M-19 -13H18V3M-19 -13V11H-7M-19 -6H17M0 1L4 18L9 12L17 7ZM10 12L15 17" fill="none" stroke="#ffd080" stroke-width="2.8"/>
+</g>
+</g>
+<text x="540" y="95" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Try it early</text>
+<text x="540" y="126" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">Explore a clickable mock</text>
+<text x="540" y="153" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">before you commit.</text>
+<path d="M720 24v133" fill="none" stroke="#426295" stroke-width="2"/>
+<g transform="translate(900 43) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#54f5ec" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M6 6L14 14M9 -3A12 12 0 1 1 -15 -3A12 12 0 1 1 9 -3M-8 -3L-4 1L3 -6" fill="none" stroke="#54f5ec" stroke-width="2.8"/>
+</g>
+</g>
+<text x="900" y="95" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Get a fresh check</text>
+<text x="900" y="126" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">A separate agent tries</text>
+<text x="900" y="153" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">the new flow.</text>
+<path d="M25 177H1055" fill="none" stroke="#426295" stroke-width="2"/>
+<g transform="translate(180 216) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#ffd080" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M4 -16A16 16 0 1 0 16 8A17 17 0 0 1 4 -16ZM12 -15V-5M7 -10H17" fill="none" stroke="#ffd080" stroke-width="2.8"/>
+</g>
+</g>
+<text x="180" y="268" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Work on your terms</text>
+<text x="180" y="299" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">Set the limits for an</text>
+<text x="180" y="326" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">optional Night Shift.</text>
+<path d="M360 197v133" fill="none" stroke="#426295" stroke-width="2"/>
+<g transform="translate(540 216) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#54f5ec" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M-14 -14H-5A5.2 5.2 0 1 1 5 -14H14V-5A5.2 5.2 0 1 0 14 5V14H5A5.2 5.2 0 1 0 -5 14H-14V5A5.2 5.2 0 1 0 -14 -5Z" fill="none" stroke="#54f5ec" stroke-width="2.8"/>
+</g>
+</g>
+<text x="540" y="268" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Bring your skills</text>
+<text x="540" y="299" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">Add design, testing or</text>
+<text x="540" y="326" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">your own specialist.</text>
+<path d="M720 197v133" fill="none" stroke="#426295" stroke-width="2"/>
+<g transform="translate(900 216) scale(0.84)">
+<path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#54f5ec" stroke-width="2"/>
+<g transform="translate(0 0) scale(1)">
+<path d="M0 -10Q-9 -16 -18 -12V12Q-10 8 0 14Q10 8 18 12V-12Q10 -16 0 -10V14M-13 -5L-6 -4M6 -4L13 -5" fill="none" stroke="#54f5ec" stroke-width="2.8"/>
+</g>
+</g>
+<text x="900" y="268" fill="#f5fbff" font-weight="700" font-size="26" text-anchor="middle">Resume in a new chat</text>
+<text x="900" y="299" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">Keep decisions and open</text>
+<text x="900" y="326" fill="#c5d6ef" font-weight="400" font-size="22" text-anchor="middle">work in the repository.</text>
+<rect x="16" y="358" width="1048" height="56" rx="16" fill="#0b1c3b" stroke="#426295" stroke-width="1.6"/>
+<text x="540.0" y="395" fill="#54f5ec" font-weight="700" font-size="26" text-anchor="middle">7 skills     ·     4 agents     ·     1 plugin</text>
+</g>
+</svg>

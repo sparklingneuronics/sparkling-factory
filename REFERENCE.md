@@ -1,51 +1,66 @@
 # Sparkling Factory reference
 
-[Back to the README](README.md) · [Follow the example chat](GUIDE.md)
+[Home](README.md) · [Guide](GUIDE.md) · [Recipes](examples/workflows/README.md) · [FAQ](FAQ.md)
+
+[Install](#install) · [First steps](#first-steps) · [Requests](#what-you-say-and-what-runs) · [Workflows](#how-it-goes) · [Files](#what-lands-in-your-project) · [Limits](#what-it-cant-do)
 
 ## Install
 
-**Before you start:**
+| What you want to do | What you need |
+|---|---|
+| Start a project | [Claude Code](https://code.claude.com/docs) 2.1.292 or later and Git. Run `claude --version` in your project folder. |
+| Build on a branch | An initial Git commit. Setup can propose one for an empty folder. A remote is optional. |
+| Check screens | A running test app and a browser tool for the walker, such as Playwright or agent-browser. Without a tool, the walker reports the missing check. |
+| Get a second opinion | A fresh Claude agent, or [Dispatch with Codex](COMPATIBILITY.md#install-a-specialist). Codex is optional. |
 
-- [Claude Code](https://code.claude.com/docs) 2.1.292 or later (`claude --version` shows yours), opened in your project's folder. An empty folder will do: the first build creates the app.
-- git, and a first commit: agents build in worktrees, and a worktree starts from a commit. `setup` offers to make it.
-- For an app with screens, a browser tool for the walker: agent-browser (`npm i -g agent-browser`, then `agent-browser install`) or Playwright. Without one, the walker says so and stops.
-- Codex, optional (below).
-- Where things appear: `docs/factory/` in your project, with `decisions.md` and `backlog.md` (what's decided, what waits for you), `mocks/`, `plans/`, `sources/` (documents you gave it), `minds/` (second opinions) and `nights/`.
+| Source | When to use it | Installation |
+|---|---|---|
+| Preview branch | For the version described here, including Night Shift | [Preview commands](README.md#quick-start) |
+| Default branch | When you want the default release, which may have earlier skills | First command below |
+| Local checkout | When testing your own edits | Replace the first command with `/plugin marketplace add /absolute/path/to/sparkling-factory` |
 
-For the **Night Shift preview**, follow the [branch install](README.md#quick-start). Git must have access to the repository. If a marketplace with the same name is already installed, check its source in `/plugin` first. Use a fresh environment when comparing versions.
+For the default branch, run each line separately in Claude Code.
 
-For the **default branch**, run these commands separately in Claude Code. That branch may have an earlier set of skills.
-
-```
+```text
 /plugin marketplace add sparklingneuronics/sparkling-factory
 /plugin install sparkling-factory@sparkling-factory
 ```
 
-For a local checkout, replace the first command with `/plugin marketplace add /absolute/path/to/sparkling-factory` and use the same install command.
+Git needs access to the selected source. If the marketplace is already installed, check its source in `/plugin`. Use a clean environment to compare versions.
 
-**Codex is optional.** The separate plugin [dispatch](https://github.com/sparklingneuronics/sparkling-skills) runs OpenAI's [Codex CLI](https://github.com/openai/codex) (signed in with `codex login`) from Claude Code: `/plugin marketplace add sparklingneuronics/sparkling-skills`, then `/plugin install dispatch@sparkling-skills`. Your project's files then go to OpenAI. Without it, a fresh Claude agent answers. Both readers may share the same blind spots.
+<details>
+<summary>Optional browser tool setup</summary>
+
+If your project already has a working browser tool, keep it. To install agent-browser globally with npm, run the following in a terminal.
+
+```sh
+npm i -g agent-browser
+agent-browser install
+```
+
+</details>
 
 ## First steps
 
-1. **Set up, once per project.** Type `/sparkling-factory:setup`. It looks at the project and asks up to four questions: what it is and for whom, how it's started and checked, what's off limits, and where you look at results. It adds a few files and never overwrites one without asking.
-2. **Start.** Type `/sparkling-factory:start`, now and at the start of every new chat. It says where things stand and what waits for you.
-3. **Then talk.** Those are the only two factory commands to remember after installation. After them, say what you want in your own words, and the main chat picks what runs, as in the table below. Claude Code asks before agents start your app or open a browser: say yes, or they stop. To look on your phone, say so: the computer then shows the app in your home network.
+1. **Set up the project once.** Run `/sparkling-factory:setup`. Claude asks up to four questions about the product and its users, how to run and check it, what’s off limits and where you’ll try it. Review the [proposed files](#what-lands-in-your-project) before approving them.
+2. **Start each chat.** Run `/sparkling-factory:start` to see what’s done, what’s open and which decisions are yours.
+3. **Describe the change.** Claude selects the skills and agents. Review any permission request before starting the app or opening a browser. To try the app on your own phone, ask for a preview on your local network.
 
 ## What you say, and what runs
 
-A skill is instructions the main chat follows; an agent is a separate worker it starts.
+A **skill** gives the main chat instructions for a task. An **agent** works on a separate assignment. After installation, Setup and Start are the only factory commands you need to remember.
 
 | You say | What runs | What you get, and where |
 |---|---|---|
 | A question: "could we…?", "why?", "your view?" | The main chat | An answer with options; no agent starts |
 | A wish, in your words | `decide` | What it understood, a challenge, then one coded question at a time ("BK-1"), logged in `decisions.md` |
 | "bk1 a", or "a" when one question is open; a "but" is fine | `decide` | Your answer logged in your words |
-| "ask both", "two minds", or a choice that's hard to undo | `second-opinion`: Claude and Codex, apart | One note in `minds/`: where they agree, where they don't, who has the better evidence |
+| "ask both", "two minds", or a choice that's hard to undo | `second-opinion` with two independent readers | One note in `minds/`: where they agree, where they don't, who has the better evidence |
 | A path: "here's the brief: ~/Downloads/x.pdf, check it against what we have" | `second-opinion` | A copy in `sources/` (your original stays), read whole; conflicts come back as questions; nothing is built until you ask |
 | "mock it", "show me how it would look", then "C2 looks wrong" | `mock` | One HTML file to tap, `mocks/<topic>/index.html`, on a phone and a desktop |
 | "build it" | `mock` part 5, then `brief` | A plan page in `plans/` and a go question; on your go, builders (Claude Code's general-purpose agent), each in its own worktree under `.claude/worktrees/`, with a model and effort for the job |
-| A wording, a style, a small fix | `brief` | A builder, at once |
-| Nothing: a build is done | The `walker` agent; the `blind-reviewer` agent for money, data and privacy | What doesn't work, fixed before you look |
+| A wording, a style, a small fix | `brief` | A scoped correction with checks suited to the change |
+| A new screen is ready | The `walker` agent; the `blind-reviewer` agent for money, data and privacy | Findings and rechecks, with anything unverified called out |
 | A bug, as you'd tell it: "my booking is gone!!" | The `debug` agent, then a builder | The cause, with evidence, before anyone writes a fix |
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
 | "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it, then a merge question ("MRG-1") with the branch, files and checks |
@@ -53,53 +68,98 @@ A skill is instructions the main chat follows; an agent is a separate worker it 
 
 ## How it goes
 
+[New feature](#new-feature) · [Bug fix](#bug-fix) · [Night Shift](#night-shift)
+
+### New feature
+
+You decide which problem to solve. For a consequential choice, Claude can consult a second reader. Use a mock to check a flow or compare designs before committing to the implementation.
+
 ```mermaid
 flowchart TD
-  SU["setup<br/>once"] -.-> ST["start<br/>every chat"]
-  ST --> I["Idea<br/>challenged, researched"]
-  I --> T["SECOND OPINION<br/>Claude and Codex, apart"]
-  DOC["A path you give:<br/>a document, notes, feedback"] -.-> T
-  T --> D["Decision<br/>one at a time"]
-  D --> M["MOCK<br/>you tap it"]
-  M -->|"not what I meant"| D
-  M -->|"yes"| P["Plan page, the seven steps<br/>your go"]
-  P --> B["Build<br/>one worktree per job"]
-  ST -.->|"a small change: no mock"| B
-  BUG["A bug"] -.-> DBG["debug<br/>finds the cause"]
-  DBG -.->|"then a fix"| B
-  B --> V["SEPARATE<br/>REVIEWERS"]
-  V -->|fix| B
-  V -.->|"a small fix"| F["A fresh, cheaper agent"]
-  F -.-> V
-  V --> L["You look"]
-  L -->|"don't like it"| D
-  L -.->|"something's wrong"| BUG
-  L -->|"you like it"| Q["You ask: merge?"]
-  Q --> A["Claude answers, then asks:<br/>should ops prepare it?"]
-  A -->|"ops prepares, your yes"| G["Merge"]
-  N["You leave:<br/>Night Shift"] -.->|"approved work goes on"| B
-  N -.->|"merges wait for you"| L
+  A["Discuss a change"] --> B["Decide"]
+  A -.->|Optional| O["Second opinion"]
+  O --> B
+  B --> C["Try a mock"]
+  C -->|Revise| B
+  C -->|Approve the plan| D["Build"]
+  D --> E["Independent check"]
+  E -->|Fix| D
+  E -->|Ready| F["Try the app"]
+  F -->|Change the flow| C
+  F -->|Accept| G["Ops prepares the merge"]
+  G -->|Your explicit approval| M["Merge into main"]
 ```
 
-A mock shows a wrong idea before anyone builds it: [open the example](skills/mock/example.html) in a browser and press Next. Whoever built something never judges it, and checks fit the change: a small fix gets a quick check, the full set runs once, when something big is done. [An example Night Shift](examples/decision-log.md) shows the plan, decisions and morning handover.
+A small correction can skip the mock and use the builder’s own targeted checks. A question about a possible change gets an answer before anyone starts work. [Try the checkout mock](skills/mock/example.html) or [follow the booking trial](GUIDE.md#the-mock).
+
+### Bug fix
+
+```mermaid
+flowchart TD
+  B["Report a symptom"] --> D["Reproduce the problem"]
+  D -->|Cause unclear| E["Collect more evidence"]
+  E --> D
+  D -->|Cause identified| F["Fix on a branch"]
+  F --> C["Repeat the failing steps"]
+  C -->|Still broken| D
+  C -->|Pass| T["Try the fix before merge"]
+```
+
+[Walk through a phone bug](GUIDE.md#a-bug-from-a-phone) · [Try the lost draft recipe](examples/workflows/README.md#reproduce-a-lost-draft)
+
+### Night Shift
+
+```mermaid
+flowchart TD
+  S["You start a shift"] --> P["Record jobs and limits"]
+  P --> B["Build approved work"]
+  B --> R["Check the result"]
+  R -->|Fix within limits| B
+  B -->|Owner decision needed| D["Log the open question"]
+  D --> H["Morning handover"]
+  R -->|Done or limit reached| H
+  H --> Y["You review and decide"]
+```
+
+A permission request or interruption can pause the shift before a report is written. Keep the computer awake and the session open. [Resume a shift](FAQ.md#what-if-a-shift-stops) · [Inspect a sample handover](examples/decision-log.md)
 
 ## What lands in your project
 
-`AGENTS.md` gets the facts about your project and a few standing rules; a one-line `CLAUDE.md` points to it. `.gitignore` gets `.claude/worktrees/`, `.claude/settings.json` the guard rules below, and, if something acts by itself (timers, e-mail, payments), `scripts/job-settings.sh` is added. The rest goes into `docs/factory/`. To leave, delete that folder, those lines and that script, the guard rules (listed in the plugin's `templates/settings.json`), and remove the plugin.
+**Setup shows the proposed edits before writing.** Existing project instructions and unrelated settings should stay intact. Review the [setup instructions](skills/setup/SKILL.md) before approving changes.
 
-**Read next:** [the way of working](WAY-OF-WORKING.md), the 18 rules in about six minutes. Change the ones that don't suit you, in your project's `AGENTS.md`: what's written there wins.
+| Location | Purpose |
+|---|---|
+| `AGENTS.md` and `CLAUDE.md` | Project facts, checks and rules. Claude reads the reference to `AGENTS.md`. |
+| `.claude/settings.json` | Permission prompts and denials from [the template](templates/settings.json). |
+| `.gitignore` | Excludes `.claude/worktrees/`, the working copies builders use. |
+| `scripts/job-settings.sh` | For projects with automatic side effects, prepares a job’s settings with those effects disabled. |
+
+Inside **`docs/factory/`**, the files grow as you work.
+
+| When you need… | Look in | What to inspect |
+|---|---|---|
+| The last decision | `decisions.md` | Your answer and its context |
+| The next action | `backlog.md` | Current jobs, holds and open questions |
+| A prototype | `mocks/<topic>/index.html` | The paths you can try |
+| The approved approach | `plans/` | Scope, risks and rollback |
+| An original brief | `sources/` | A copy of the document you supplied |
+| Two independent readings | `minds/` | Agreements, disagreements and evidence |
+| An overnight handover | `nights/` | Limits, decisions, checks and remaining work |
+
+[How to remove the plugin](FAQ.md#how-do-i-leave) · [Adapt the 18 principles](WAY-OF-WORKING.md)
 
 ## What it can't do
 
-*These are mostly written rules that a strong model follows. They grew through building products, with one person making the product decisions. They don't replace your judgement, and nobody has measured that this is faster than a simpler set-up. Simulated users as one more reviewer belong to a separate project, Sparkling Humanics.*
+**Approvals rely on a combination of instructions and settings.** The rules request confirmation for common merge and push commands and deny some destructive commands. They do not cover every way to change Git history. Check the actual command, protect important branches on your host and keep worktrees separate from live data. Worktrees share Git resources.
 
-- **A merge and a push are asked, not locked.** `setup` adds rules to your project's `.claude/settings.json`: Claude Code asks you before a `git merge` written the usual way (inside a worktree too) or with `-C` and your main folder, and before every push (in auto mode too, says its documentation), and refuses a forced push, `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. They catch only the usual way of writing a command: `bash -c '…'`, `git pull` and `git branch -f` get past them, and so does a yes given by habit. The ops agent is still told to wait for your yes. If `main` goes straight to your users, protect the branch on your git host as well.
-- **Usage varies.** Before larger jobs, the factory estimates the work. Model choice, caching, complexity and review depth affect usage. Night Shift limits how many agents may start and how many may run at once.
+**Limit the work.** You can cap agent starts and concurrency and give Night Shift a cutoff. Model choice, caching, complexity and review depth affect usage. A job already running may finish after the cutoff.
 
-- **External documents and project records.** Files copied into `docs/factory/sources/` may be committed by ops along with other factory records. Inspect them before committing or pushing, and do not send confidential content to optional external models without permission. Worktrees are not security sandboxes.
+**Choose what to share.** Claude Code uses its configured provider. Dispatch can send project context to OpenAI. Inspect documents before involving an external reader. Copies in `sources/` can be committed with the project records.
+
+**Review the evidence.** The project has no controlled productivity comparison with direct prompting. Simulated user research belongs to a separate effort. See [the marketplace case study](showcase/README.md) for what the figures cover.
 
 ## As it is
 
-Shared as it is, with no support. Copy it, change it, make it yours. [MIT licence](LICENSE).
+The plugin is provided as is under the [MIT license](LICENSE), without a support commitment. Claude Code belongs to Anthropic and Codex to OpenAI. This is an independent project.
 
-Claude Code is Anthropic's product and Codex is OpenAI's. This project belongs to neither.
+[Start a project](README.md#quick-start) · [Troubleshoot](FAQ.md) · [Review the release checks](RELEASE.md)

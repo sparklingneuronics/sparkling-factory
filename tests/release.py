@@ -26,10 +26,30 @@ for f in root.glob("assets/*.svg"):
     ET.parse(f)
 assert (root/"assets/booking.gif").read_bytes().startswith(b"GIF8")
 assert (root/"assets/social-preview.png").read_bytes().startswith(b"\x89PNG")
+
+# GitHub renders the pictures from local files, including separate phone artwork.
+class Pictures(HTMLParser):
+    def __init__(self, doc):
+        super().__init__()
+        self.doc = doc
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"source", "img"}:
+            values = dict(attrs)
+            src = values["srcset" if tag == "source" else "src"]
+            target = (self.doc.parent / src).resolve()
+            assert target.is_relative_to(root) and target.is_file(), (self.doc, src)
+            if tag == "img":
+                assert values.get("alt", "").strip(), src
+
 for f in root.rglob("*.md"):
     if any(p.startswith(".") for p in f.relative_to(root).parts):
         continue
-    for link in re.findall(r'\]\(([^ )]+)\)', f.read_text()):
+    content = f.read_text(encoding="utf-8")
+    pictures = Pictures(f)
+    pictures.feed(content)
+    pictures.close()
+    for link in re.findall(r'\]\(([^ )]+)\)', content):
         if "://" in link:
             continue
         path, _, anchor = link.partition("#")
@@ -82,17 +102,5 @@ with tempfile.TemporaryDirectory() as tmp:
     assert git("rev-parse","main") == before and not git("status","--porcelain")
 print("Clean Git project and isolated branch fixture passed.")
 
-# GitHub renders the pictures from local files, including separate phone artwork.
-class Pictures(HTMLParser):
-    def handle_starttag(self, tag, attrs):
-        if tag in {"source", "img"}:
-            values = dict(attrs)
-            src = values["srcset" if tag == "source" else "src"]
-            assert (root / src).is_file(), src
-            if tag == "img":
-                assert values.get("alt", "").strip(), src
-
-for doc in ["README.md", "GUIDE.md"]:
-    Pictures().feed(read(doc))
 assert (root / plugin["icon"]).is_file()
-print("Verified README and guide picture sources, text alternatives and plugin icon.")
+print("Verified plugin icon and picture sources and text alternatives throughout the documentation.")

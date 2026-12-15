@@ -1,10 +1,32 @@
-# Built with Sparkling Factory
+# One owner building a mobile marketplace
 
-[Back to the README](../README.md)
+[Sparkling Factory](../README.md) · [Guide](../GUIDE.md) · [Recipes](../examples/workflows/README.md) · [Reference](../REFERENCE.md) · [FAQ](../FAQ.md)
 
-![Project scale](../assets/project-scale.svg)
+One product owner used Sparkling Factory to coordinate development of a mobile marketplace. The owner kept product and merge decisions while coding agents worked on the implementation. At the busiest point, the owner reports **17 development agents running at once**.
 
-A mobile marketplace built by one product owner working with AI coding agents. This is a project case study, not a controlled comparison with stock agents or other factories.
+<picture>
+  <source media="(max-width: 640px)" srcset="../assets/project-scale-mobile.svg">
+  <img src="../assets/project-scale.svg" alt="The owner reports 496,189 production lines and 397,586 test lines, about 2,780 development agent runs and 17 agents at peak concurrency. The identified simulation harness is excluded.">
+</picture>
+
+## How one owner coordinates the work
+
+The figures below describe the marketplace. The diagram shows the factory’s general method for coordinating that kind of work. The private project logs and screens are unavailable for publication.
+
+```mermaid
+flowchart TD
+  O["Owner approves the scope"] --> C["Claude assigns separate briefs"]
+  C --> A["Builder A"]
+  C --> B["Builder B"]
+  A --> R["Independent review"]
+  B --> R
+  R -->|Issue found| C
+  R -->|Ready| T["Owner tries the result"]
+  T -->|Change requested| C
+  T -->|Approved| M["Merge into main"]
+```
+
+A brief assigns one owner to each file. Jobs can run together when their work is independent. A dependency changes the order. In the [public booking trial](../GUIDE.md#from-the-mock-to-a-build), the shared booking logic came first. Then the guest and host screens could progress together.
 
 ## Product development
 
@@ -18,14 +40,16 @@ A mobile marketplace built by one product owner working with AI coding agents. T
 | Development agent runs | ~2,780 (estimated range 2,680–2,870) |
 | Peak concurrent development agents | 17 |
 
-The line counts exclude the identified simulation harness. Commit subjects are deduplicated and are not a count of all individual commits. The early split between development and persona work was estimated because older session logs were unavailable; the aggregate run count is therefore approximate. A small amount of early simulation tooling work could not be separated from development effort.
+The line counts exclude the identified simulation harness. Commit subjects are deduplicated and are not a count of all individual commits. The early split between development and persona work was estimated because older session logs were unavailable. The aggregate run count is therefore approximate. A small amount of early simulation tooling work could not be separated from development effort.
 
-Code size and test size establish scale, not quality, test coverage or productivity. Concurrent agents show orchestration capacity, not a speed multiplier. Figures are from the project owner's accounting and have not been independently audited.
+These are **owner-reported figures** without an independent audit or a control group. Code volume alone cannot establish quality, test coverage or productivity. Peak concurrency does not measure speedup.
 
 ## A separate behavioral testing effort
 
-The marketplace was also tested with simulated personas: 123 test rounds, 548 scenario runs and 1,230 simulated user sessions. That effort, including its simulation harness, is tracked separately from the factory's product development and is not required to use Sparkling Factory. It belongs to the complementary Sparkling Humanics approach.
+The marketplace was also tested with simulated personas across 123 test rounds, 548 scenario runs and 1,230 simulated user sessions. That effort, including its simulation harness, is tracked separately from the factory's product development and is not required to use Sparkling Factory. It belongs to the complementary Sparkling Humanics approach.
 
-## What this demonstrates
+## What to take away
 
-The factory was used for sustained product development, with work delegated to agents and the owner retaining product and merge decisions. For a smaller, publicly inspectable example of the interaction, see the [booking app guide](../GUIDE.md). The [Night Shift Decision Log](../examples/decision-log.md) is explicitly an illustrative example, not evidence from this marketplace.
+The figures document sustained use on a sizeable codebase. They don’t establish how long another team would take. Start with one change in your own project and judge the result by what you can try, inspect and reproduce.
+
+[Follow an actual trial](../GUIDE.md) · [Pick a recipe](../examples/workflows/README.md) · [Read the principles](../WAY-OF-WORKING.md)

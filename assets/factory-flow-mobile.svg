@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="1220" viewBox="0 0 640 1220" role="img" aria-labelledby="title summary">
 <title id="title">Inside Sparkling Factory</title>
-<desc id="summary">Decide with Claude, try a clickable mock and ask for changes. You approve the plan before agents build. Independent reviewers check the work, send bugs back to the builders and check the fixes. Optional Night Shift keeps approved work moving while you’re away. Try the working app and ask for changes or approve the merge.</desc>
+<desc id="summary">Decide with Claude, try a clickable mock and ask for changes. You approve the plan before agents build. Independent reviewers check the work, send bugs back to the builders and check the fixes. Optional Night Shift keeps approved work moving while you’re away. Try the working app. Return to the mock for a change or approve the merge.</desc>
 <defs>
 <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#08112b"/><stop offset="1" stop-color="#122952"/></linearGradient>
 <linearGradient id="human" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#302d45"/><stop offset="1" stop-color="#202541"/></linearGradient>
@@ -11,8 +11,8 @@
 </defs>
 <rect width="640" height="1220" rx="24" fill="url(#sky)"/>
 <g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(133 48) scale(0.86)">
-<path d="M-7 7C-7 1 -14 0 -14 -9A14 14 0 0 1 14 -9C14 0 7 1 7 7Z M-6 14H6 M-3 20H3 M0 6V-5M-4 -9L0 -5L4 -9" fill="none" stroke="#ffcf80" stroke-width="3"/>
+<g transform="translate(133 48) scale(1)">
+<path d="M-6 7Q-6 4 -11 -2A13 13 0 1 1 11 -2Q6 4 6 7ZM-5 12H5M-2 17H2M0 6V-2M-4 -5L0 -2L4 -5" fill="none" stroke="#ffcf80" stroke-width="3"/>
 </g>
 <text x="316" y="58" font-size="30" fill="#f7faff" font-weight="700" text-anchor="middle" letter-spacing="0">Your idea or change</text>
 <path d="M288 80V147" fill="none" stroke="#ffcf80" stroke-width="3.5"/>
@@ -59,41 +59,54 @@
 <g fill="#03FCFF"><path d="M243.5 78 L240.5 77 L195 127.5 L200.5 131.5 L202.5 137.5 L250.5 84.5 Z"/><path d="M236 62 L227 55.5 L161 128 L177 128.5 L236.5 63.5 Z"/><path d="M260 1.5 L250.5 29 L222 39.5 L249.5 48.5 L260.5 77 L271 48.5 L299 39 L270.5 30 Z"/></g></g><rect x="397" y="222" width="58" height="8" rx="4" fill="#233c75" stroke="none" stroke-width="1"/><rect x="397" y="237" width="42" height="6" rx="3" fill="#87a6da" stroke="none" stroke-width="1"/><rect x="399" y="258" width="62" height="27" rx="13.5" fill="#17368a" stroke="none" stroke-width="1"/><rect x="399" y="255" width="62" height="27" rx="13.5" fill="#295de3" stroke="none" stroke-width="1"/>
 <g transform="translate(430 268.5) scale(1)"><path d="M-10 0H10M3 -7L10 0L3 7" fill="none" stroke="#f6fbff" stroke-width="3"/></g>
 </g>
-<text x="226" y="970" font-size="30" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="1.8">TRY</text>
+<g transform="translate(246 960) scale(1)">
+<path d="M-12 -11H12Q18 -11 18 -6V7Q18 12 12 12H-12Q-18 12 -18 7V-6Q-18 -11 -12 -11ZM-5 -5L7 0L-5 6Z" fill="none" stroke="#ffcf80" stroke-width="3"/>
+</g>
+<text x="280" y="970" font-size="30" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="1.8">TRY</text>
 <text x="226" y="1005" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Use the working app.</text>
-<text x="226" y="1038" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Ask for changes if needed.</text>
+<text x="226" y="1038" font-size="25" fill="#ff8d8a" font-weight="700" text-anchor="start" letter-spacing="0">Return to the mock</text>
 <path d="M320 1067V1095" fill="none" stroke="#ffcf80" stroke-width="3.5"/>
 <path d="M-8 -9L0 0L8 -9" transform="translate(320 1095) rotate(0)" stroke="#ffcf80" fill="none" stroke-width="3.5"/>
 <rect x="28" y="1100" width="584" height="98" rx="18" fill="url(#human)" stroke="#ffcf80" stroke-width="2"/>
-<g transform="translate(77 1149) scale(1.08)">
-<path d="M-12 -11V10M12 -11V-5Q12 4 3 4H-3Q-12 4 -12 10M-7 -16A5 5 0 1 1 -17 -16A5 5 0 1 1 -7 -16 M17 -16A5 5 0 1 1 7 -16A5 5 0 1 1 17 -16 M-7 15A5 5 0 1 1 -17 15A5 5 0 1 1 -7 15" fill="none" stroke="#ffcf80" stroke-width="3"/>
+<g transform="translate(77 1149) scale(1.24)">
+<path d="M-9 -9V9M9 -9V-5Q9 2 0 2H-1Q-9 2 -9 9M-6 -12A3 3 0 1 1 -12 -12A3 3 0 1 1 -6 -12M12 -12A3 3 0 1 1 6 -12A3 3 0 1 1 12 -12M-6 12A3 3 0 1 1 -12 12A3 3 0 1 1 -6 12" fill="none" stroke="#ffcf80" stroke-width="3"/>
 </g>
 <text x="122" y="1144" font-size="30" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="1.8">MERGE</text>
 <text x="122" y="1176" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Only with your approval</text>
 <rect x="28" y="152" width="520" height="98" rx="18" fill="url(#human)" stroke="#ffcf80" stroke-width="2"/>
-<g transform="translate(77 201) scale(1.08)">
-<path d="M-21 -15H21V11H-3L-14 21V11H-21Z M-11 -5H11 M-11 2H4" fill="none" stroke="#ffcf80" stroke-width="3"/>
+<g transform="translate(77 201) scale(1.24)">
+<path d="M-6 7Q-6 4 -11 -2A13 13 0 1 1 11 -2Q6 4 6 7ZM-5 12H5M-2 17H2M0 6V-2M-4 -5L0 -2L4 -5" fill="none" stroke="#ffcf80" stroke-width="3"/>
 </g>
 <text x="122" y="196" font-size="30" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="1.8">DECIDE</text>
 <text x="122" y="228" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">You and Claude talk it through</text>
 <rect x="28" y="312" width="520" height="98" rx="18" fill="url(#human)" stroke="#ffcf80" stroke-width="2"/>
-<g transform="translate(77 361) scale(1.08)">
-<path d="M-21 -15H10V-6 M-21 -15V12H-5 M-20 -7H3 M0 0L21 8L12 12L8 21Z M12 12L20 20" fill="none" stroke="#ffcf80" stroke-width="3"/>
+<g transform="translate(77 361) scale(1.24)">
+<path d="M-19 -13H18V3M-19 -13V11H-7M-19 -6H17M0 1L4 18L9 12L17 7ZM10 12L15 17" fill="none" stroke="#ffcf80" stroke-width="3"/>
 </g>
 <text x="122" y="356" font-size="30" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="1.8">MOCK</text>
 <text x="122" y="388" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Try a clickable prototype</text>
 <rect x="28" y="510" width="520" height="98" rx="18" fill="url(#agents)" stroke="#54f5ec" stroke-width="2"/>
-<g transform="translate(77 559) scale(1.08)">
-<path d="M-11 -11L-22 0L-11 11M11 -11L22 0L11 11 M6 -18L-6 18" fill="none" stroke="#54f5ec" stroke-width="3"/>
+<g transform="translate(77 559) scale(1.24)">
+<path d="M-8 -8L-16 0L-8 8M8 -8L16 0L8 8M4 -13L-4 13" fill="none" stroke="#54f5ec" stroke-width="3"/>
+</g>
+<path d="M455 525V530H422V536 M422 582V588H455V593" fill="none" stroke="#54f5ec" stroke-width="2.4"/>
+<rect x="396" y="538" width="52" height="42" rx="9" fill="#102140" stroke="#54f5ec" stroke-width="1.5"/>
+<g transform="translate(422 559) scale(0.86)">
+<path d="M-8 -8L-16 0L-8 8M8 -8L16 0L8 8M4 -13L-4 13" fill="none" stroke="#54f5ec" stroke-width="3"/>
+</g>
+<path d="M455 525V530H488V536 M488 582V588H455V593" fill="none" stroke="#54f5ec" stroke-width="2.4"/>
+<rect x="462" y="538" width="52" height="42" rx="9" fill="#102140" stroke="#54f5ec" stroke-width="1.5"/>
+<g transform="translate(488 559) scale(0.86)">
+<path d="M-8 -8L-16 0L-8 8M8 -8L16 0L8 8M4 -13L-4 13" fill="none" stroke="#54f5ec" stroke-width="3"/>
 </g>
 <text x="122" y="554" font-size="30" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="1.8">BUILD</text>
-<text x="122" y="586" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Agents can work in parallel</text>
+<text x="122" y="586" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Parallel builders</text>
 <rect x="28" y="670" width="520" height="98" rx="18" fill="url(#agents)" stroke="#54f5ec" stroke-width="2"/>
-<g transform="translate(77 719) scale(1.08)">
-<path d="M10 10L22 22M14 -3A17 17 0 1 1 -20 -3A17 17 0 1 1 14 -3 M-11 -3L-5 3L5 -8" fill="none" stroke="#54f5ec" stroke-width="3"/>
+<g transform="translate(77 719) scale(1.24)">
+<path d="M6 6L14 14M9 -3A12 12 0 1 1 -15 -3A12 12 0 1 1 9 -3M-8 -3L-4 1L3 -6" fill="none" stroke="#54f5ec" stroke-width="3"/>
 </g>
 <text x="122" y="714" font-size="30" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="1.8">CHECK</text>
-<text x="122" y="746" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Independent reviewers test the app</text>
+<text x="122" y="746" font-size="25" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Reviewers test the app and code</text>
 <path d="M131 250V307" fill="none" stroke="#ffcf80" stroke-width="3.5"/>
 <path d="M-8 -9L0 0L8 -9" transform="translate(131 307) rotate(0)" stroke="#ffcf80" fill="none" stroke-width="3.5"/>
 <path d="M131 608V665" fill="none" stroke="#54f5ec" stroke-width="3.5"/>
@@ -102,12 +115,15 @@
 <path d="M-8 -9L0 0L8 -9" transform="translate(288 505) rotate(0)" stroke="#ffcf80" fill="none" stroke-width="3.5"/>
 <rect x="129" y="432" width="318" height="46" rx="23" fill="#ffcf80" stroke="none" stroke-width="2"/>
 <text x="288" y="463" font-size="25" fill="#080f28" font-weight="700" text-anchor="middle" letter-spacing="0">You approve the plan</text>
-<path d="M548 361H563Q593 361 593 331V231Q593 201 563 201H554" fill="none" stroke="#ff8d8a" stroke-width="4"/>
+<path d="M548 361H553Q583 361 583 331V231Q583 201 553 201H554" fill="none" stroke="#ff8d8a" stroke-width="4"/>
 <path d="M-8 -9L0 0L8 -9" transform="translate(554 201) rotate(90)" stroke="#ff8d8a" fill="none" stroke-width="3.5"/>
 <circle cx="548" cy="361" r="6.5" fill="#ff8d8a"/>
 <text x="346" y="290" font-size="25" fill="#ff8d8a" font-weight="700" text-anchor="middle" letter-spacing="0">Revise the mock</text>
-<path d="M548 719H563Q593 719 593 689V589Q593 559 563 559H554" fill="none" stroke="#ff8d8a" stroke-width="4"/>
+<path d="M548 719H553Q583 719 583 689V589Q583 559 553 559H554" fill="none" stroke="#ff8d8a" stroke-width="4"/>
 <path d="M-8 -9L0 0L8 -9" transform="translate(554 559) rotate(90)" stroke="#ff8d8a" fill="none" stroke-width="3.5"/>
 <circle cx="548" cy="719" r="6.5" fill="#ff8d8a"/>
 <text x="346" y="648" font-size="25" fill="#ff8d8a" font-weight="700" text-anchor="middle" letter-spacing="0">Fix and recheck</text>
+<path d="M487 1030H605Q624 1030 624 1011V409Q624 389 605 389H554" fill="none" stroke="#ff8d8a" stroke-width="3.8"/>
+<path d="M-8 -9L0 0L8 -9" transform="translate(554 389) rotate(90)" stroke="#ff8d8a" fill="none" stroke-width="3.5"/>
+<circle cx="487" cy="1030" r="5" fill="#ff8d8a"/>
 </g></svg>
