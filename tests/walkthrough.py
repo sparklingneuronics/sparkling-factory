@@ -20,6 +20,17 @@ def check_readme(browser, width):
     for pic in page.locator("picture img").all():
         assert pic.evaluate("el => el.complete && el.naturalWidth > 0")
         assert pic.evaluate("el => el.currentSrc.endsWith('-mobile.svg')") == (width <= 640)
+    # Compare rendered pixels in the embedded SVG, without saving screenshots.
+    if width in (390, 1280):
+        hero = page.locator("picture img").first
+        for mode in ("no-preference", "reduce"):
+            page.emulate_media(reduced_motion=mode)
+            page.wait_for_timeout(180)
+            before = hero.screenshot(animations="allow")
+            page.wait_for_timeout(1850)
+            changed = hero.screenshot(animations="allow") != before
+            assert changed == (mode == "no-preference"), (width, mode)
+        print(f"{width}px hero motion and reduced-motion still passed")
     for label in ["Release table 08", "Add Undo", "Undo release", "Allow phone bookings",
                   "Keep online bookings only"]:
         page.locator("summary").filter(has_text=label).click(timeout=3000)
