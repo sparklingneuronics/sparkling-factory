@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="482" viewBox="0 0 480 482" role="img" aria-labelledby="title"><title id="title">Decide, then build, then check, then approve. Night Shift covers building and checking.</title>
+<defs><radialGradient id="sky" cx="90%" cy="85%" r="85%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient></defs>
+<rect width="480" height="482" rx="20" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M50 85v47m-7 -10 7 10 7 -10" fill="none" stroke="#94a9ce" stroke-width="2"/>
+<circle cx="50" cy="55" r="26" fill="#ffcf80"/>
+<text x="50" y="64" font-size="25" fill="#080f28" font-weight="700" text-anchor="middle">1</text>
+<text x="103" y="56" font-size="30" fill="#f7faff" font-weight="700" text-anchor="start">Decide</text>
+<text x="103" y="90" font-size="24" fill="#b9c9e6" font-weight="400" text-anchor="start">Try the mock</text>
+<path d="M50 196v47m-7 -10 7 10 7 -10" fill="none" stroke="#94a9ce" stroke-width="2"/>
+<circle cx="50" cy="166" r="26" fill="#54f5ec"/>
+<text x="50" y="175" font-size="25" fill="#080f28" font-weight="700" text-anchor="middle">2</text>
+<text x="103" y="167" font-size="30" fill="#f7faff" font-weight="700" text-anchor="start">Build</text>
+<text x="103" y="201" font-size="24" fill="#b9c9e6" font-weight="400" text-anchor="start">Separate branches</text>
+<path d="M50 307v47m-7 -10 7 10 7 -10" fill="none" stroke="#94a9ce" stroke-width="2"/>
+<circle cx="50" cy="277" r="26" fill="#54f5ec"/>
+<text x="50" y="286" font-size="25" fill="#080f28" font-weight="700" text-anchor="middle">3</text>
+<text x="103" y="278" font-size="30" fill="#f7faff" font-weight="700" text-anchor="start">Check</text>
+<text x="103" y="312" font-size="24" fill="#b9c9e6" font-weight="400" text-anchor="start">Separate reviewers</text>
+<circle cx="50" cy="388" r="26" fill="#ffcf80"/>
+<text x="50" y="397" font-size="25" fill="#080f28" font-weight="700" text-anchor="middle">4</text>
+<text x="103" y="389" font-size="30" fill="#f7faff" font-weight="700" text-anchor="start">Approve</text>
+<text x="103" y="423" font-size="24" fill="#b9c9e6" font-weight="400" text-anchor="start">Review the merge</text>
+<path d="M430 139h12v153h-12" fill="none" stroke="#54f5ec" stroke-width="2"/>
+<text x="103" y="468" font-size="21" fill="#54f5ec" font-weight="400" text-anchor="start">Night Shift builds and checks.</text>
+</g></svg>

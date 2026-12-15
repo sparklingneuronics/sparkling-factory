@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img" aria-labelledby="title">
+<title id="title">Booking project · Four repairs recorded during Night Shift</title>
+<defs>
+<radialGradient id="sky" cx="98%" cy="80%" r="94%"><stop stop-color="#20386e"/><stop offset="1" stop-color="#080f28"/></radialGradient>
+<linearGradient id="dawn"><stop stop-color="#3e6493"/><stop offset=".5" stop-color="#54f5ec"/><stop offset="1" stop-color="#ffcf80"/></linearGradient>
+</defs>
+<rect width="640" height="510" rx="22" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="31" y="46" font-size="22" fill="#becfec" font-weight="700" text-anchor="start" letter-spacing="2">NIGHT SHIFT</text>
+<circle cx="395" cy="38" r="12" fill="#54f5ec"/>
+<path d="M390 38l4 4 7 -8" fill="none" stroke="#080f28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="609" y="46" font-size="27" fill="#54f5ec" font-weight="700" text-anchor="end" letter-spacing="0">Four fixes</text>
+<path d="M32 70H608" fill="none" stroke="#456492" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(65 126) scale(1.14)">
+<circle cx="0" cy="0" r="29" fill="#1b305a"/>
+<path d="M-12 -14H4L12 -6V14H-12Z M4 -14V-6H12 M-6 -1H5 M-6 6H0" fill="none" stroke="#ffcf80" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="122" y="120" font-size="31" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Older data files</text>
+<text x="122" y="156" font-size="27" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">Copy before upgrading.</text>
+<g transform="translate(65 232) scale(1.14)">
+<circle cx="0" cy="0" r="29" fill="#1b305a"/>
+<path d="M-15 -6H15V0H-15Z M-11 0V12 M11 0V12 M-6 -12L-6 -16M6 -12V-16" fill="none" stroke="#ffcf80" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="122" y="226" font-size="31" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Guests still seated</text>
+<text x="122" y="262" font-size="27" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">Keep their table occupied.</text>
+<g transform="translate(65 338) scale(1.14)">
+<circle cx="0" cy="0" r="29" fill="#1b305a"/>
+<path d="M-11 -12H11Q14 -12 14 -9V5Q14 8 11 8H-3L-10 14V8H-12Q-14 8 -14 5V-9Q-14 -12 -11 -12 M-4 -6L4 2 M-4 2L4 -6" fill="none" stroke="#ffcf80" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="122" y="332" font-size="31" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Two notices at once</text>
+<text x="122" y="368" font-size="27" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">Keep the days visible.</text>
+<g transform="translate(65 444) scale(1.14)">
+<circle cx="0" cy="0" r="29" fill="#1b305a"/>
+<path d="M0 -14A14 14 0 1 1 0 14A14 14 0 1 1 0 -14 M0 -8V0L6 4" fill="none" stroke="#ffcf80" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="122" y="438" font-size="31" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Undo disappears</text>
+<text x="122" y="474" font-size="27" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">Tell the host who took the table.</text>
+</g></svg>

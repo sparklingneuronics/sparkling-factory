@@ -1,8 +1,11 @@
 {
   "name": "sparkling-factory",
-  "version": "0.1.0",
-  "description": "A lean way of building software with Claude Code and Codex: you decide, agents build. Clickable mocks before code, two models asked apart, separate reviewers, and a dark mode for when you're away.",
+  "version": "0.2.0-rc.1",
+  "displayName": "Sparkling Factory",
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://github.com/sparklingneuronics/sparkling-factory#readme",
+  "description": "An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.",
   "author": { "name": "Dimitar Stoyanov" },
   "license": "MIT",
-  "keywords": ["workflow", "agents", "mocks", "second-opinion", "code-review", "codex"]
+  "keywords": ["night-shift", "prototyping", "workflow", "agents", "mocks", "second-opinion", "code-review", "codex"]
 }

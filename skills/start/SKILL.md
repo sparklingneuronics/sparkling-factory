@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start or resume a session in a project that uses Sparkling Factory - read the rules and the records, say where things stand and what waits for the owner. Use only when the project's AGENTS.md has a sparkling-factory part: at the start of a chat, after the conversation was compacted, and when you're unsure who should do something.
+description: "Start or resume a session in a project that uses Sparkling Factory - read the rules and the records, say where things stand and what waits for the owner. Use only when the project's AGENTS.md has a sparkling-factory part: at the start of a chat, after the conversation was compacted, and when you're unsure who should do something."
 ---
 
 # Start a session
@@ -15,7 +15,7 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 4. Look at the facts: `git status --short`, `git worktree list`, and the branches that aren't merged yet. Where the records and git disagree, git is right. Say so. No commit yet? Say so, with (a) to (c): the first commit is the first step of any build.
 5. Tell the owner in at most eight lines: where things stand, what waits for a decision (with codes), what's ready to look at and where, and the next step you suggest.
 
-**Start no agents yet.** Looking isn't a reason to begin.
+**Start no agents yet.** If the backlog points to an unfinished Night Shift, open that exact file even across midnight. Reconcile its ledger with branch tips and actual running work. Report unknown outcomes as unverified. A new chat must not automatically restart the shift. On an authorised continuation, retain the original cutoff and counts. A new shift gets a new file.
 
 ## During the session
 
@@ -32,7 +32,7 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 | "I don't like it" | Back to the decision or the mock, not a patch |
 | "merge?", "is it ready?" | An answer from the records and git: what's ready and what's missing. Then ask, with (a) to (c), whether `ops` should prepare the merge. Start no agent: a question merges nothing, and `ops` prepares a merge only on the owner's word |
 | A yes to a merge question | Write the yes into `docs/factory/decisions.md` word for word, then the `ops` agent, with those words and the tip; the records stay uncommitted until the merge is done |
-| "I'm going to sleep, go on", "carry on without me", "dark mode" | `dark-mode`, at once |
+| A request to work while the owner is away ("start the night shift", "night shift", "I'm going to sleep, go on", "carry on without me", "dark mode") | Start `night-shift` at once. A question about the feature or a request for a dark colour theme does not start a shift. |
 | A correction that will come up again | Write it into `docs/factory/decisions.md` at once, and put it into every brief from now on. Then it becomes a rule in `AGENTS.md`, with the date, the reason and the owner's words, as narrow as they said it (could it reach further? ask). It replaces any rule on the same subject. Broken twice although it's written? Then it needs a command, a setting or a line in the brief, not a louder sentence. Writing the rule is a small job like any other, merged together with the next one |
 
 **After a build,** in this order: ops shows the branch running; the walker, if a screen or a flow is new or changed, with the mock beside it; at the same time the blind reviewer, if it touches money, data or privacy; the fixes; then the owner looks. Only after the owner likes it does ops prepare the merge, and then you ask about it, with ops' tip, files and checks.
@@ -40,6 +40,10 @@ You are the main chat. You brief agents, pass on their results and ask the owner
 **Agents:** give each one its type, or its model and effort. `sparkling-factory:ops`, `:walker`, `:blind-reviewer` and `:debug` carry their own; for a conflict, a failed check or a change to stored data, start `ops` at high. While agents work, stay free to talk; don't check on them in a loop. Say unasked, in one line, when a job starts (what, and until about when), when there's something to open, finished or not, and when a job ends, stalls, waits or is stopped by a limit. Otherwise two lines at most, and a question only once.
 
 **Talking to the owner:** plain words and short sentences. What changed, where to look, what to tap. Read an agent's report before you pass it on, and never paste it whole. Stay on the owner's subject: other results and questions go into `docs/factory/backlog.md`; only something broken interrupts.
+
+## Specialist skills
+
+When the owner requests a specialist, check that it is available. Name the task, permitted files, expected output and approval boundaries in the brief. If the intended worker cannot access the skill, pass along its reviewed output or report the gap. A specialist may advise on a mock or supply checks. Keep implementation with the assigned builder, independent review with a separate worker and merging with ops. If two workflows both require control of planning, finish one first and pass its written result to the next.
 
 ## At the end
 

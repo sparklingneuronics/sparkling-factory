@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="830" viewBox="0 0 640 830" role="img" aria-labelledby="title">
+<title id="title">Night Shift · Booking project, 14 December 2026</title>
+<defs>
+<radialGradient id="sky" cx="98%" cy="80%" r="94%"><stop stop-color="#20386e"/><stop offset="1" stop-color="#080f28"/></radialGradient>
+<linearGradient id="dawn"><stop stop-color="#3e6493"/><stop offset=".5" stop-color="#54f5ec"/><stop offset="1" stop-color="#ffcf80"/></linearGradient>
+</defs>
+<rect width="640" height="830" rx="22" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="32" y="46" font-size="22" fill="#becfec" font-weight="700" text-anchor="start" letter-spacing="2">14 DEC 2026</text>
+<circle cx="296" cy="27" r="1.6" fill="#7190c9"/>
+<circle cx="371" cy="41" r="1.6" fill="#7190c9"/>
+<circle cx="483" cy="22" r="1.6" fill="#7190c9"/>
+<circle cx="555" cy="52" r="1.6" fill="#7190c9"/>
+<circle cx="451" cy="55" r="1.6" fill="#7190c9"/>
+<circle cx="391" cy="18" r="1.6" fill="#7190c9"/>
+<circle cx="513" cy="36" r="1.6" fill="#7190c9"/>
+<path d="M58 103V393" fill="none" stroke="#5892b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="58" cy="105" r="28" fill="#080f28"/>
+<path d="M62 85a20 20 0 1 0 16 31a21 21 0 0 1 -16 -31" fill="#ffcf80"/>
+<text x="101" y="114" font-size="26" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="0">01:21</text>
+<text x="205" y="114" font-size="26" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">First two agents start</text>
+<circle cx="58" cy="175" r="14" fill="#080f28"/>
+<circle cx="58" cy="175" r="11" fill="#54f5ec"/>
+<circle cx="58" cy="175" r="6" fill="#080f28"/>
+<text x="101" y="184" font-size="26" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">02:25</text>
+<text x="205" y="184" font-size="26" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Final review starts</text>
+<circle cx="58" cy="245" r="14" fill="#080f28"/>
+<circle cx="58" cy="245" r="11" fill="#54f5ec"/>
+<circle cx="58" cy="245" r="6" fill="#080f28"/>
+<text x="101" y="254" font-size="26" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">02:32</text>
+<text x="205" y="254" font-size="26" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Code review finds two faults</text>
+<circle cx="58" cy="315" r="14" fill="#080f28"/>
+<circle cx="58" cy="315" r="11" fill="#54f5ec"/>
+<circle cx="58" cy="315" r="6" fill="#080f28"/>
+<text x="101" y="324" font-size="26" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">05:36</text>
+<text x="205" y="324" font-size="26" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Last two repairs complete</text>
+<circle cx="58" cy="385" r="28" fill="#080f28"/>
+<circle cx="58" cy="385" r="13" fill="#ffcf80"/>
+<circle cx="80.0" cy="385.0" r="2.4" fill="#ffcf80"/>
+<circle cx="73.6" cy="400.6" r="2.4" fill="#ffcf80"/>
+<circle cx="58.0" cy="407.0" r="2.4" fill="#ffcf80"/>
+<circle cx="42.4" cy="400.6" r="2.4" fill="#ffcf80"/>
+<circle cx="36.0" cy="385.0" r="2.4" fill="#ffcf80"/>
+<circle cx="42.4" cy="369.4" r="2.4" fill="#ffcf80"/>
+<circle cx="58.0" cy="363.0" r="2.4" fill="#ffcf80"/>
+<circle cx="73.6" cy="369.4" r="2.4" fill="#ffcf80"/>
+<text x="101" y="394" font-size="26" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="0">05:37</text>
+<text x="205" y="394" font-size="26" fill="#f7faff" font-weight="400" text-anchor="start" letter-spacing="0">Eight agents used. Shift ends.</text>
+<path d="M32 435H608" fill="none" stroke="#456492" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="491" font-size="34" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Morning Report</text>
+<text x="608" y="489" font-size="21" fill="#becfec" font-weight="700" text-anchor="end" letter-spacing="1">BOOKING APP</text>
+<text x="32" y="576" font-size="62" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">213</text>
+<text x="32" y="611" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">tests</text>
+<text x="32" y="641" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">passed</text>
+<text x="237" y="576" font-size="62" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">6</text>
+<text x="237" y="611" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">decisions</text>
+<text x="237" y="641" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">logged</text>
+<text x="442" y="576" font-size="62" fill="#54f5ec" font-weight="700" text-anchor="start" letter-spacing="0">0</text>
+<text x="442" y="611" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">merges</text>
+<text x="442" y="641" font-size="26" fill="#becfec" font-weight="400" text-anchor="start" letter-spacing="0">overnight</text>
+<rect x="25" y="671" width="590" height="132" rx="14" fill="#142344" stroke="#41608d"/>
+<text x="46" y="707" font-size="22" fill="#ffcf80" font-weight="700" text-anchor="start" letter-spacing="0">PHONE-1</text>
+<text x="46" y="745" font-size="28" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">Can the host enter bookings</text>
+<text x="46" y="781" font-size="28" fill="#f7faff" font-weight="700" text-anchor="start" letter-spacing="0">taken over the phone?</text>
+</g></svg>

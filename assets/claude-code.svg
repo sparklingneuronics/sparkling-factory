@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="28" viewBox="0 0 150 28" role="img" aria-labelledby="title"><title id="title">Claude Code plugin</title>
+<defs><radialGradient id="sky" cx="90%" cy="85%" r="85%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient></defs>
+<rect width="150" height="28" rx="20" fill="url(#sky)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="75.0" y="19" font-size="13" fill="#54f5ec" font-weight="700" text-anchor="middle">Claude Code plugin</text>
+</g></svg>

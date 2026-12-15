@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img" aria-labelledby="title summary">
+<title id="title">One decision, two outcomes</title>
+<desc id="summary">C2 seats Priya, so Daniel cannot reclaim table 9. C3 restores his original booking.</desc>
+<defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="640" height="510" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
+<text x="30" y="44" fill="#ff9488" font-weight="700" font-size="27" text-anchor="start">C2  ·  Seat Priya first</text>
+<rect x="24" y="63" width="592" height="173" rx="16" fill="#f1f7ff" stroke="none" stroke-width="1.6"/>
+<text x="47" y="105" fill="#091633" font-weight="700" font-size="28" text-anchor="start">Table 9</text>
+<text x="592" y="104" fill="#a43441" font-weight="700" font-size="24" text-anchor="end">Occupied</text>
+<path d="M48 123h544" fill="none" stroke="#b6cbdf" stroke-width="2"/>
+<text x="47" y="158" fill="#091633" font-weight="400" font-size="25" text-anchor="start">Priya’s party is seated.</text>
+<text x="47" y="204" fill="#873944" font-weight="700" font-size="23" text-anchor="start">Undo is no longer available.</text>
+<text x="30" y="288" fill="#54f5ec" font-weight="700" font-size="27" text-anchor="start">C3  ·  Undo immediately</text>
+<rect x="24" y="307" width="592" height="173" rx="16" fill="#f1f7ff" stroke="none" stroke-width="1.6"/>
+<text x="47" y="349" fill="#091633" font-weight="700" font-size="28" text-anchor="start">Table 9</text>
+<text x="592" y="348" fill="#006e58" font-weight="700" font-size="24" text-anchor="end">Restored</text>
+<path d="M48 367h544" fill="none" stroke="#b6cbdf" stroke-width="2"/>
+<text x="47" y="402" fill="#091633" font-weight="400" font-size="25" text-anchor="start">Daniel  ·  4 guests  ·  20:00</text>
+<rect x="46" y="415" width="152" height="48" rx="12" fill="#085d53" stroke="none" stroke-width="1.6"/>
+<g transform="translate(77 438) scale(0.8)">
+<path d="M-15 -4L-7 -12M-15 -4L-7 4M-15 -4H7Q16 -4 16 4T7 12H0" fill="none" stroke="#f5fbff" stroke-width="2.8"/>
+</g>
+<text x="106" y="446" fill="#f5fbff" font-weight="700" font-size="24" text-anchor="start">Undo</text>
+<text x="211" y="446" fill="#091633" font-weight="700" font-size="22" text-anchor="start">Still 15 minutes late.</text>
+</g>
+</svg>

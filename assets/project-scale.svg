@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="title summary">
+<title id="title">One owner, one mobile marketplace</title>
+<desc id="summary">Owner-reported figures. 496,189 lines of production code, 397,586 test lines, about 2,780 development agent runs, 17 agents at peak concurrency. Known simulation harness excluded.</desc>
+<defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="360" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
+<text x="32" y="51" fill="#f5fbff" font-weight="700" font-size="33" text-anchor="start">Mobile marketplace</text>
+<text x="1045" y="50" fill="#c5d6ef" font-weight="400" font-size="24" text-anchor="end">Owner-reported figures</text>
+<rect x="32" y="91" width="1016" height="18" rx="9" fill="#ffd080" stroke="none" stroke-width="1.6"/>
+<rect x="32" y="91" width="564" height="18" rx="9" fill="#54f5ec" stroke="none" stroke-width="1.6"/>
+<text x="34" y="198" fill="#54f5ec" font-weight="700" font-size="45" text-anchor="start">496,189</text>
+<text x="34" y="238" fill="#c5d6ef" font-weight="400" font-size="24" text-anchor="start">Production lines</text>
+<text x="292" y="198" fill="#ffd080" font-weight="700" font-size="45" text-anchor="start">397,586</text>
+<text x="292" y="238" fill="#c5d6ef" font-weight="400" font-size="24" text-anchor="start">Test lines</text>
+<text x="550" y="198" fill="#f5fbff" font-weight="700" font-size="45" text-anchor="start">~2,780</text>
+<text x="550" y="238" fill="#c5d6ef" font-weight="400" font-size="24" text-anchor="start">Agent runs</text>
+<text x="808" y="198" fill="#f5fbff" font-weight="700" font-size="45" text-anchor="start">17</text>
+<text x="808" y="238" fill="#c5d6ef" font-weight="400" font-size="24" text-anchor="start">Agents at peak</text>
+<path d="M32 274H1048" fill="none" stroke="#426295" stroke-width="2"/>
+<text x="32" y="323" fill="#c5d6ef" font-weight="400" font-size="23" text-anchor="start">Development runs are estimates.</text>
+<text x="518" y="323" fill="#c5d6ef" font-weight="400" font-size="23" text-anchor="start">Known simulation harness excluded.</text>
+</g>
+</svg>

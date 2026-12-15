@@ -48,4 +48,4 @@ In `docs/factory/decisions.md`: move the code out of **Open**, add a line to the
 
 **The owner's words stay word for word,** typos included. Your reading of them goes after the quote, marked as yours. If a later decision changes an earlier one, add a new code and a line "replaced by CHK-9" to the old one. Nothing is deleted.
 
-Decisions you take in the owner's place, in dark mode, have the same form, with "by the main chat" and the reasons.
+Decisions you take in the owner's place, during Night Shift, have the same form, with "by the main chat" and the reasons.

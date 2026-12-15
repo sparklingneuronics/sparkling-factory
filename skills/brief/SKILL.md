@@ -11,7 +11,9 @@ The agent knows only what the brief says. It hasn't read this chat.
 
 **Split the work** only where the parts don't need each other. Each file has one owner. If two jobs need the same file, they run one after the other. One heavy job at a time on the owner's computer: the full set of tests, many browsers, large media.
 
-**A big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. It reaches the main branch in one piece, with one merge question.
+**During Night Shift**, mark each handoff as Night Shift and include the approved scope and stopping limits. Do not prepare or perform any merge, including between feature branches. Start dependent work from the prior branch or leave it for the owner.
+
+**During attended work, a big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. It reaches the main branch in one piece, with one merge question.
 
 **A new approach for many things** (texts, pages, a style)? Brief one to four of them, show them, and only then the rest.
 

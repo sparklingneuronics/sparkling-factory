@@ -1,8 +1,17 @@
-# The way of working
+# The Sparkling Factory Principles
 
-You decide, agents build. The road is: idea, decision, mock, plan, build, review, your look, merge. It goes backwards whenever you say "that's not what I meant", and that's cheap until something is built.
+[Sparkling Factory](README.md) · [Guide](GUIDE.md) · [Recipes](examples/workflows/README.md) · [Reference](REFERENCE.md) · [FAQ](FAQ.md)
 
-**Who does what**
+**You own the product decisions.** The factory records them, assigns work and checks the result. These 18 rules grew out of real projects. The examples explain the mistakes that prompted them.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/principles-mobile.svg">
+  <img src="assets/principles.svg" alt="Five commitments. The owner decides. Prototype new flows. Check work independently. Limit autonomous work to approved jobs. Keep the project history in the repository.">
+</picture>
+
+[Decide · 1–5](#deciding) · [Mock · 6–8](#before-code) · [Build · 9–12](#building) · [Check and merge · 13–16](#checking) · [Continue · 17–18](#going-on)
+
+## Who does what
 
 | Who | Does | Never |
 |---|---|---|
@@ -19,7 +28,7 @@ You decide, agents build. The road is: idea, decision, mock, plan, build, review
 
 **2. Research, don't guess.** When a choice shapes the product, look at how others solved it, with sources, and say what you couldn't verify. *Looking at a dozen apps, we found two clear families of menu, and that settled ours.*
 
-**3. Two minds.** For a choice that's hard to undo, Claude and Codex answer the same brief apart, and one note keeps the disagreements. *Codex saw that an icon broke our own rule. Claude caught Codex on a wrong default.* Skill: `second-opinion`.
+**3. Two minds.** For a choice that's hard to undo, two readers answer the same brief independently. Use Claude and Codex when Dispatch is available, or two separate Claude readers. Record who answered and where they disagree. *Codex saw that an icon broke our own rule. Claude caught Codex on a wrong default.* Skill: `second-opinion`.
 
 **4. One decision at a time.** Each has a code, a concrete scenario, and options with their cost, each on its own line. The recommended one comes first, as (a), marked "(recommended)", with its reason. "CHK-2 (a)" is a full answer, and it's logged in your words. *Four questions in one message got no answers at all.* Skill: `decide`.
 
@@ -27,7 +36,7 @@ You decide, agents build. The road is: idea, decision, mock, plan, build, review
 
 ## Before code
 
-**6. A mock before code,** for a new flow, two roles, or a choice between layouts. Not for a button, an animation or a wording. *We showed three menus on one switch. After tapping them the owner drew a fourth, and that one was built.* Skill: `mock`.
+**6. Try a mock before building a new flow.** Use one to compare layouts or see how two roles interact. A simple wording or styling change can go straight to a builder. *We showed three menus on one switch. After tapping them the owner drew a fourth, and that one was built.* Skill: `mock`.
 
 **7. Try it on a few.** Do one to four real examples and show them before doing forty. *Twelve texts were once written in a style nobody had approved.*
 
@@ -52,17 +61,17 @@ You decide, agents build. The road is: idea, decision, mock, plan, build, review
 
 ## Checking
 
-**13. Separate reviewers.** Who built it doesn't judge it. A new or changed screen or flow gets the walker. A wording, a style or a small fix gets the builder's checks only, unless data or a main flow changes. Checks fit the change: the quick check for each job, the full set once, before something big is merged. The blind reviewer is for money, data and privacy only, because it's slow and thorough. *The tests were green, and the walker found that the fix never worked on the real page.*
+**13. Separate reviewers.** A builder never serves as the independent reviewer of its own work. A new or changed screen or flow gets the walker. A wording, a style or a small fix gets the builder's checks only, unless data or a main flow changes. Checks fit the change: the quick check for each job, the full set once, before something big is merged. The blind reviewer is for money, data and privacy only, because it's slow and thorough. *The tests were green, and the walker found that the fix never worked on the real page.*
 
 **14. Find the cause before the fix.** Measure where it happens. No evidence means a small diagnostic comes first, not a fix. *Two fixes built on theories failed. One measurement on the phone showed the cause.*
 
-**15. Green isn't accepted.** Tests say it runs. You say whether it's right, and you look at it running before you get a merge question. *A correct fix turned out to be very annoying, and went back.*
+**15. You accept the working result.** Tests say it runs. You say whether it's right, and you look at it running before you get a merge question. *A correct fix turned out to be very annoying, and went back.*
 
 **16. One ops agent merges, with your yes.** Ops prepares the merge first, then the question names the branch, what changes for users, the files it touches and the checks, as ops found them. The yes is written down, in your words, before the merge, and the records are committed after it. The yes is for that merge only. It covers later repairs in the files you were asked about, in tests and in docs; any other file is asked again. It also covers pushing that merge if the project's `AGENTS.md` says so ("After a merge"), and any other push needs its own yes. Every command names its folder, and a chain of commands stops at the first failure. *One command failed, the next ones ran in the wrong folder, and three branches were merged without a yes.*
 
 ## Going on
 
-**17. Dark mode.** While you're away the same road goes on, at once, with the work you've approved or named as you left, and every decision is logged. What you've decided stays decided. Merges, money, anything that can't be undone and questions of taste wait for you. Skill: `dark-mode`.
+**17. Night Shift is optional.** When you start a shift, agents can continue only the work you approved or named. The main chat logs each decision. What you've decided stays decided. Merges, money, anything that can't be undone and questions of taste wait for you. Skill: `night-shift`.
 
 **18. The repository is the memory.** When you correct something that will come up again, it's written down at once, goes into every brief from then on, and becomes a rule in `AGENTS.md`, with the date and the reason, as narrow as you said it, replacing any older rule on the same subject. A rule broken twice needs a command or a setting, not a louder sentence. And a rule isn't a wall: a good idea that breaks one comes to you with the rule named. A correction that stays in a chat is gone tomorrow. *Before this, every new chat had to be taught again.*
 
@@ -75,7 +84,7 @@ These came from one person's habits. Change them freely in your `AGENTS.md`:
 - Reports of ten lines, and the exact models above.
 - Looking at everything on a phone.
 
-**No screens in your project?** Mock the output instead: the text a command prints, the e-mail, the answer an API gives. The walker then runs the commands.
+**No screens in your project?** Mock the output you expect, such as the text a command prints, the e-mail, the answer an API gives. The walker then runs the commands.
 
 ## Words used here
 
@@ -83,6 +92,8 @@ These came from one person's habits. Change them freely in your `AGENTS.md`:
 - **Main chat:** the conversation you type in; it briefs agents and asks you, and does no building.
 - **Ops:** the agent that does merges, pushes, previews and clean-up, one at a time.
 - **Walker:** the agent that uses the finished change the way its users would, in a browser tool (such as agent-browser or Playwright) or by running commands.
-- **Worktree:** a second copy of your project folder on its own branch, made by git. Agents can't get in each other's way.
+- **Worktree:** a second copy of your project folder on its own branch, made by git. Each job has its own files. Worktrees still share Git resources.
 - **Brief:** the written task an agent gets. It knows nothing else.
 - **Blast radius:** the list of files a merge would change, compared with what the job was supposed to touch.
+
+[See how a decision gets recorded](examples/decision-log.md#decision-log) · [Follow the booking project](GUIDE.md) · [Adapt the setup](REFERENCE.md#what-lands-in-your-project)

@@ -1,12 +1,12 @@
 {
   "name": "sparkling-factory",
-  "description": "Sparkling Factory: you decide, agents build.",
+  "description": "Build software interactively with Claude Code. Try clickable mocks, guide the build and review the result.",
   "owner": { "name": "Dimitar Stoyanov" },
   "plugins": [
     {
       "name": "sparkling-factory",
       "source": "./",
-      "description": "Clickable mocks before code, two models asked apart, separate reviewers, and a dark mode for when you're away.",
+      "description": "An interactive Claude Code plugin for building software. Talk through decisions, try clickable mocks and guide agents as they build and check your changes. Optional Night Shift continues approved work while you’re away.",
       "category": "development"
     }
   ]
