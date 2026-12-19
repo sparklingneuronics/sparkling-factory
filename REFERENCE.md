@@ -47,6 +47,7 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | "ask both", "two minds", or a choice that's hard to undo | `second-opinion` with two independent readers | One note in `minds/`: where they agree, where they don't, who has the better evidence |
 | A path: "here's the brief: ~/briefs/x.pdf, check it against what we have" | `second-opinion` | A copy in `sources/` (your original stays), read whole; conflicts come back as questions; nothing is built until you ask |
 | "mock it", "show me how it would look", then "C2 looks wrong" | `mock` | One HTML file to tap, `mocks/<topic>/index.html`, on a phone and a desktop |
+| "score the spec", "compare the two versions" | `mock`, then the scoring workflow | One note in `mocks/<topic>/notes/`: headlines against targets, wrong-state risks, excess taps and the weakest scenarios, which become decisions. AI role-play, not user evidence |
 | "build it" | `mock` part 5, then `brief` | A plan page in `plans/` and a go question; on your go, builders (Claude Code's general-purpose agent), each in its own worktree under `.claude/worktrees/`, with a model and effort for the job |
 | A wording, a style, a small fix | `brief` | A scoped correction with checks suited to the change |
 | A new screen is ready | The `walker` agent; the `blind-reviewer` agent for money, data and privacy | Findings and rechecks, with anything unverified called out |
