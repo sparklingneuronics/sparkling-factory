@@ -34,6 +34,7 @@ expected = {
     manifest, "LICENSE", "README.md", "assets/logo.svg",
     "skills/setup/project-rules.md", "skills/setup/decisions.md", "skills/setup/guards.md",
     "skills/start/principles.md", "skills/night-shift/decision-log.md",
+    "skills/mock/flow-scoring/rubric.md", "skills/mock/flow-scoring/scenarios.json", "skills/mock/flow-scoring/score.js",
     *(f.relative_to(package).as_posix() for f in skills + agents),
 }
 paths = list(package.rglob("*"))
