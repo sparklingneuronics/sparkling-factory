@@ -33,6 +33,20 @@ Create a self-contained prototype from the approved spec. For example, a checkou
 3. **Get the app's look:** colours, type, corners and spacing from its code, and a screenshot of the nearest screen. If there's no app yet, ask for one screenshot of something the owner likes.
 4. Say that you'd build it with one agent, and wait for a go, unless the owner has just asked for it.
 
+## Score the spec first (optional)
+
+Role-play readers score the spec's words against a rubric before the mock exists. The look doesn't change the taps, and a wrong state costs one sentence to fix now and a screen later.
+
+**Worth it** for a flow with two people, or with states that change (asked, agreed, sent, taken back). **Not** for one person on one screen, a choice between layouts or a small change. It starts one Opus agent per group of persona pairs per version, so say what would start and wait for a go.
+
+**The scores are AI role-play, not user evidence.** Raters share one model's blind spots. They show where a spec is weakest and whether a new version is better than the last. Only the owner tapping the mock, or real users, show that people find it easy.
+
+1. **Write the scenario set once,** from the goal and before reading the spec, never to suit it: `docs/factory/mocks/<topic>/scenarios.json`, from the [template](flow-scoring/scenarios.json). It has **persona pairs** (the person who starts and the one who answers: age, comfort with the app, what worries them), and under each pair scenarios in three categories: **core** (the ordinary path), **everyday** (a change of mind, an answer that comes late) and **edge** (a slip, two people at once, coming back a week later). Ids are never reused. A scenario added later means every version is scored again.
+2. **Optional: a `second-opinion`** on the set and the spec: which scenario is missing, what does the spec get wrong?
+3. **Score,** with Claude Code's Workflow tool, [`flow-scoring/score.js`](flow-scoring/score.js) in this skill's folder (its header lists the arguments) and the [rubric](flow-scoring/rubric.md). Name the targets for core, everyday and edge before the run. Put every version to compare in **one run**: across runs, part of a gap is the raters. The only file it writes is one note: the headlines against the targets, wrong-state risks, excess taps and the weakest scenarios. No Workflow tool? [Without it](https://github.com/sparklingneuronics/sparkling-factory/blob/main/COMPATIBILITY.md#flow-scoring), ask a fresh agent per group to follow the rubric.
+4. **The weakest scenarios become decisions,** one at a time through `decide`, each named by its id and its title. Change the spec as the owner answers.
+5. **Rescore the next rev on the same set,** together with the one before it, so that the note compares like with like. Then build the mock from the better spec.
+
 ## 2. The brief for the builder
 
 One agent, Opus at high effort, no worktree: the mock is a record, not app code. Give it the full paths and the Mock controls requirements above.

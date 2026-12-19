@@ -2,7 +2,7 @@
 
 [Sparkling Factory](README.md) · [Guide](GUIDE.md) · [Recipes](examples/workflows/README.md) · [Reference](REFERENCE.md) · [FAQ](FAQ.md)
 
-[Choose a skill](#choose-a-skill) · [Install](#install-a-specialist) · [Verification](#what-the-release-checks-cover) · [Local trial](#check-a-combination-locally)
+[Choose a skill](#choose-a-skill) · [Install](#install-a-specialist) · [Flow scoring](#flow-scoring) · [Verification](#what-the-release-checks-cover) · [Local trial](#check-a-combination-locally)
 
 Give each specialist a specific task and an output you can inspect. Keep the factory responsible for approvals, branches and handover.
 
@@ -69,6 +69,10 @@ Finish brainstorming before giving the factory the resulting brief.
 [Turn a spec into decisions](examples/workflows/README.md#turn-a-spec-into-decisions)
 
 </details>
+
+## Flow scoring
+
+The optional [flow scoring](plugins/sparkling-factory/skills/mock/SKILL.md#score-the-spec-first-optional) step of the mock skill runs [its script](plugins/sparkling-factory/skills/mock/flow-scoring/score.js) with Claude Code's Workflow tool. It starts several Opus agents in parallel, one per group of persona pairs per version, and writes one note. It needs no other plugin. The release checks don't run it. Without the Workflow tool, give each group of persona pairs to a fresh agent with the [rubric](plugins/sparkling-factory/skills/mock/flow-scoring/rubric.md), one agent per version, and write the comparison note yourself. The scores are AI role-play, not user evidence.
 
 ## What the release checks cover
 

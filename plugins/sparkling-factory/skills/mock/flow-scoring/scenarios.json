@@ -1,0 +1,23 @@
+{
+  "evaluators": [
+    {
+      "key": "booking-regulars",
+      "first": "Sam, 34: at ease with apps, books on the phone between meetings. Saved: name, phone, usual party size of four. Worries about double bookings.",
+      "second": "Lee, the host of a small restaurant: answers requests from a tablet at the door, between customers, with about ten seconds for each. Wants to know at a glance what is agreed and whose move it is.",
+      "scenarios": [
+        {
+          "id": "A1",
+          "title": "Happy path: a table for four at 19:00",
+          "setup": "Sam asks for a table for four at 19:00 on Friday. Lee has a free table and confirms. Both want to know, at every moment, whose move it is and what was agreed.",
+          "category": "core"
+        },
+        {
+          "id": "A2",
+          "title": "Sam changes the time after Lee has confirmed",
+          "setup": "Lee has confirmed 19:00. An hour later Sam learns that his guests can't arrive before 20:00 and wants to move the booking. At the same moment Lee, seeing the busy evening, is about to give the table to a walk-in.",
+          "category": "edge"
+        }
+      ]
+    }
+  ]
+}
