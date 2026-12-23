@@ -54,6 +54,7 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | A bug, as you'd tell it: "my booking is gone!!" | The `debug` agent, then a builder | The cause, with evidence, before anyone writes a fix |
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
 | "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it (after a night it's prepared), then a merge question ("MRG-1") with the branch, the files, and which checks ran and which didn't |
+| "Pause", "stop everything for now" | The main chat | Where each job stopped and its next step, under "Paused" in `backlog.md`; a new chat goes on from there |
 | "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. Finished jobs are joined on their feature's branch and the merge is prepared. `main` and every push wait for your yes. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
 
 ## How it goes
@@ -147,6 +148,8 @@ Inside **`docs/factory/`**, the files grow as you work.
 ## What it can't do
 
 **Approvals rely on a combination of instructions and settings.** The rules request confirmation for common merge and push commands and deny some destructive commands. They do not cover every way to change Git history. Check the actual command, protect important branches on your host and keep worktrees separate from live data. Worktrees share Git resources.
+
+**Require the full set of tests in your project, if you want it.** The merge question says which checks ran and which didn’t. It doesn’t stop you. A pre-push hook or a required check in CI does, and the factory never goes around one.
 
 **Limit the work.** You can cap agent starts and concurrency and give Night Shift a cutoff. Model choice, caching, complexity and review depth affect usage. A job already running may finish after the cutoff.
 
