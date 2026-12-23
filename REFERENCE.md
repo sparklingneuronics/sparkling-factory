@@ -53,8 +53,9 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | A new screen is ready | The `walker` agent; the `blind-reviewer` agent for money, data and privacy | Findings and rechecks, with anything unverified called out |
 | A bug, as you'd tell it: "my booking is gone!!" | The `debug` agent, then a builder | The cause, with evidence, before anyone writes a fix |
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
-| "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it, then a merge question ("MRG-1") with the branch, files and checks |
-| "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Merges and pushes wait. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
+| "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it (after a night it's prepared), then a merge question ("MRG-1") with the branch, the files, and which checks ran and which didn't |
+| "Pause", "stop everything for now" | The main chat | Where each job stopped and its next step, under "Paused" in `backlog.md`; a new chat goes on from there |
+| "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. Finished jobs are joined on their feature's branch and the merge is prepared; with "keep the branches separate", each job gets its own. `main` and every push wait for your yes. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
 
 ## How it goes
 
@@ -109,8 +110,11 @@ flowchart TD
   R -->|Fix within limits| B
   B -->|Owner decision needed| D["Log the open question"]
   D --> H["Morning handover"]
-  R -->|Done or limit reached| H
-  H --> Y["You review and decide"]
+  R -->|Done| J["Join the feature's jobs, prepare the merge"]
+  J --> H
+  R -->|Limit reached| H
+  H --> Y["You try it"]
+  Y -->|Your explicit approval| M["Merge into main"]
 ```
 
 A permission request or interruption can pause the shift before a report is written. Keep the computer awake and the session open. [Resume a shift](FAQ.md#what-if-a-shift-stops) · [Inspect a sample handover](examples/decision-log.md)
@@ -144,6 +148,8 @@ Inside **`docs/factory/`**, the files grow as you work.
 ## What it can't do
 
 **Approvals rely on a combination of instructions and settings.** The rules request confirmation for common merge and push commands and deny some destructive commands. They do not cover every way to change Git history. Check the actual command, protect important branches on your host and keep worktrees separate from live data. Worktrees share Git resources.
+
+**Require the full set of tests in your project, if you want it.** The merge question says which checks ran and which didn’t. It doesn’t stop you. A pre-push hook or a required check in CI does, and the factory never goes around one.
 
 **Limit the work.** You can cap agent starts and concurrency and give Night Shift a cutoff. Model choice, caching, complexity and review depth affect usage. A job already running may finish after the cutoff.
 

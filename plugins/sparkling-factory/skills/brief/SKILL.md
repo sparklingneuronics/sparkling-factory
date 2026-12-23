@@ -7,13 +7,13 @@ description: Hand a job to an agent so that it can't go wrong quietly - the writ
 
 The agent knows only what the brief says. It hasn't read this chat.
 
-**First, is there a go?** For anything bigger than a small fix the owner asked for, say what would start (jobs, models, a rough time with the checks and fixes in it) and wait. AI run over many items: count them first, then name the model, the cost and a ceiling.
+**First, is there a go?** For anything bigger than a small fix the owner asked for, say what the app already has that does it, or part of it, and what would start (jobs, models, a rough time with the checks and fixes in it), and wait. AI run over many items: count them first, then name the model, the cost and a ceiling.
 
-**Split the work** only where the parts don't need each other. Each file has one owner. If two jobs need the same file, they run one after the other. One heavy job at a time on the owner's computer: the full set of tests, many browsers, large media.
+**Split the work** only where the parts don't need each other. Each file has one owner. If two jobs need the same file, they run one after the other. Heavy jobs on the owner's computer (the full set of tests, many browsers): look at the load first, and run up to two at once while there's room. Big local work, such as a video or an export, is asked first, with how many and how long.
 
-**During Night Shift**, mark each handoff as Night Shift and include the approved scope and stopping limits. Do not prepare or perform any merge, including between feature branches. Start dependent work from the prior branch or leave it for the owner.
+**During Night Shift**, mark each handoff as Night Shift and include the approved scope and stopping limits. `ops` joins a feature's jobs and prepares merges as by day; if the owner keeps the branches separate, say so in its brief. The merge into the main branch and every push wait for the owner.
 
-**During attended work, a big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. It reaches the main branch in one piece, with one merge question.
+**A big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. Each job's own branch stays until the feature is on the main branch. It reaches the main branch in one piece, with one merge question.
 
 **A new approach for many things** (texts, pages, a style)? Brief one to four of them, show them, and only then the rest.
 
@@ -35,7 +35,9 @@ Must still work: <what the owner has approved around here>
 Checks: the quick check from AGENTS.md, once, when you're done; the full set only if
   this brief says so. Open your screen once to see that it works: walking it is the
   walker's job. Send the output to a file outside the project and open it only for a
-  failure you're fixing. Report counts and failing names, not logs.
+  failure you're fixing. A red test runs once more, alone; still red and not from your
+  change? Say so, and `ops` compares it with the main branch. Report which checks ran and
+  which didn't, counts and failing names, not logs.
 Time: about <n> minutes. If it takes twice that, stop and report where you are.
 
 How you work:
@@ -46,13 +48,16 @@ How you work:
   with external side effects disabled. Never read or copy private settings. If a required profile
   is missing, stop and report it. A job that needs a database makes its own with the
   command in AGENTS.md and drops it at the end. No such command? Stop and report.
-- Take the simplest design that works and can be extended. Add no filter, limit, step or
+- Look first for the part that already does it, or some of it, and extend that. Take the
+  simplest design that works and can be extended. Add no filter, limit, step or
   extra nobody asked for: that, and what only a bigger scale needs, is a "later" line in
   your report, not code. "Like X" means X's own parts, never a look-alike:
   say which ones you reused.
 - The server enforces every rule (limits, money, who may do what); the screen only mirrors it.
   A rule without a test that calls the server directly isn't done.
 - No change to stored data and no new dependency that isn't named here.
+- A screen: as soon as it opens, commit and tell the main chat how to open it (a message,
+  if you have a tool for it, otherwise a line in the running log). Then go on building.
 - Build first, test once at the end. Commit after each piece, so a cut-off leaves work behind,
   with the docs that describe it.
 - Use the mock for look, order and behaviour: the chosen variant, and every path by its code.
@@ -80,14 +85,16 @@ yourself, what isn't real or wasn't checked, what needs a decision. Last line, S
 
 ## When the report comes
 
+**Before that, by day:** when a builder says that its screen opens, `ops` shows it, half-finished as it is, so that the owner can correct it early.
+
 1. Read it against the goal, not against its tone. "Should work" means it wasn't checked. Before you call anything ready, tell the owner first where it differs from what they asked for or from the mock, then what was removed, what is only pretended, what wasn't checked and what was decided without them.
 2. Have `ops` show the branch running. A new or changed screen or flow? The `walker` gets that address, the goal and the roles. Does it touch money, data or privacy? The `blind-reviewer`, with the branch, the spec and the risks. **Neither gets this report.** They can run at the same time. A small thing gets neither (factory rule 13): `ops` shows it and the owner looks.
 3. Fixes go back to the same agent, with the findings word for word. A fix that adds something new is a question for the owner. If the job as a whole came back wrong, its fix goes one step up (factory rule 11), to a fresh agent, because a resumed one keeps its model and effort. After a review, a small fix goes to a fresh, cheaper agent that reads the journal and the diff, even if an Opus agent built the job; if it comes back wrong, one step up, never two. A fault that got past the checks is fixed with the test that would have caught it. The third fix in the same place isn't a fix: look at the whole area and bring one proposal.
-4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge. Only then comes the merge question, with ops' tip, files and checks. Several branches ready? One question can hold them, each with its name, files and checks:
+4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge (after a night it's prepared already). Only then comes the merge question, with ops' tip and files, a change to stored data if there is one, and one line that says which checks ran and which didn't, in this form: "Quick check: green. Full set: not run." If the project requires the full set, its own hook or CI enforces it. Several branches ready? `ops` joins them as one release, and one question names each, with its files:
 
-> **MRG-4: merge "checkout on one page"?** Customers now fill in delivery and payment on one page, with the total on the button. Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Checks: 41 passed. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing found. After the merge: nothing else to do.
+> **MRG-4: merge "checkout on one page"?** Customers now fill in delivery and payment on one page, with the total on the button. Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Quick check: green. Full set: not run. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing found. After the merge: nothing else to do.
 >
-> **(a) Merge (recommended).** The files are the ones expected and the checks are green. It can't be undone without a new change.
+> **(a) Merge (recommended).** The files are the ones expected and the quick check is green. It can't be undone without a new change.
 >
 > **(b) Not yet:** I look at it again first. Nothing changes until you've looked.
 >

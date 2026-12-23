@@ -17,7 +17,7 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 | [Morning Report](night-shift.svg) and [phone version](night-shift-mobile.svg) | Recorded timings from the [booking project](../GUIDE.md#night-shift). |
 | [Factory flow](factory-flow.svg) and [phone version](factory-flow-mobile.svg) | Feedback on the mock, the independent review loop, optional Night Shift and owner approval. |
 | [Example shift](shift-timeline.svg) and [phone version](shift-timeline-mobile.svg) | Illustrative timeline for any project. The booking project results live in the guide. |
-| [Workflow](two-modes.svg) and [phone version](workflow-mobile.svg) | Four consecutive stages. Night Shift covers building and checking. |
+| [Workflow](two-modes.svg) and [phone version](workflow-mobile.svg) | Four consecutive stages. Night Shift builds, checks and prepares the merge. |
 | [Claude Code](claude-code.svg), [optional Codex](codex-optional.svg) and [MIT](license-mit.svg) | Linked metadata labels in the README. These describe the package and its license. |
 | [Project scale](project-scale.svg) and [phone version](project-scale-mobile.svg) | [Owner-reported figures](../showcase/README.md) |
 | [Decision Log](decision-log.svg) | Fictional checkout choices |

@@ -80,7 +80,7 @@ The [shift log](https://github.com/sparklingneuronics/sparkling-factory-booking-
 
 ## The merge
 
-**213 tests passed on the candidate branch.** The last repairs had only been checked by their builder. A real iPhone and Safari still needed testing. With those limits recorded in [MRG-5](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#mrg-5-merge-the-nights-work-into-main), the owner approved the merge and ran it by hand.
+**213 tests passed on the candidate branch.** The last repairs had only been checked by their builder. A real iPhone and Safari still needed testing. With those limits recorded in [MRG-5](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/decisions.md#mrg-5-merge-the-nights-work-into-main), the owner approved the merge and ran it by hand. Today a shift goes one step further: it also prepares the merge, so that the morning starts with trying the result and one yes.
 
 One question remained for the owner. If a guest calls, should the host be able to enter or cancel a booking for them? **PHONE-1** is listed in the [project backlog](https://github.com/sparklingneuronics/sparkling-factory-booking-example/blob/058980358c18550a8308c64900c02f47bae689f1/docs/factory/backlog.md#waits-for-the-owner), alongside the work needed before real guests could use the app.
 

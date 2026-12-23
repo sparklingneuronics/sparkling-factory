@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="242" viewBox="0 0 960 242" role="img" aria-labelledby="title"><title id="title">Decide, then build, then check, then approve. Night Shift covers building and checking.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="242" viewBox="0 0 960 242" role="img" aria-labelledby="title"><title id="title">Decide, then build, then check, then approve. Night Shift builds, checks and prepares the merge.</title>
 <defs><radialGradient id="sky" cx="90%" cy="85%" r="85%"><stop stop-color="#213771"/><stop offset="1" stop-color="#080f28"/></radialGradient></defs>
 <rect width="960" height="242" rx="20" fill="url(#sky)"/>
 <g font-family="Arial, Liberation Sans, sans-serif">

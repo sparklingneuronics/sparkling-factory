@@ -33,6 +33,7 @@ One question per message. If there are more, say "1 of 3" and wait.
 - "CHK-2 a", "a" and "yes" after a single question are full answers. "Yes, but first…" isn't yet a yes.
 - If the answer is unclear or fits two questions, ask in one line. Don't guess.
 - The answer covers what it names, nothing next to it. If you need more, that's a new question.
+- A question without an answer stays open. Don't plan or build on an assumed answer, and don't drop the question yourself. Only during Night Shift may you answer some of them, as that skill says.
 - The owner may pick something that isn't on your list. That's often the best answer. Write it down as theirs.
 
 ## Write it down at once

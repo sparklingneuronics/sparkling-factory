@@ -40,7 +40,7 @@ You can ask for the same steps in an ordinary chat. The difference is which step
 | Split the work | Assign tasks and coordinate file changes. | Builders get written briefs and separate Git worktrees. Independent jobs can run together. |
 | Check the result | Specify who checks what and how to retry. | A separate reviewer tries new flows. A small wording fix can use the builder’s own checks. |
 | Resume a project | Bring the next chat up to date. | `/sparkling-factory:start` reads decisions and open work from your repository. |
-| Step away | Define scope, stopping rules and handover. | Optional Night Shift records limits, decisions and a morning handover. |
+| Step away | Define scope, stopping rules and handover. | Optional Night Shift works within your limits, prepares the merge and hands over in the morning. |
 | Add a specialist | Coordinate the handoff yourself. | Give a design, testing or research skill a specific task within the approved plan. |
 | Merge | Set your own approval process. | Try the result and approve the named merge separately. |
 
@@ -143,7 +143,7 @@ Run Setup and Start yourself. Claude selects the other skills as you work.
 | Try a flow before building | [Mock](plugins/sparkling-factory/skills/mock/SKILL.md) |
 | Assign a build | [Brief](plugins/sparkling-factory/skills/brief/SKILL.md) |
 | Compare independent answers | [Second opinion](plugins/sparkling-factory/skills/second-opinion/SKILL.md) |
-| Continue approved work while away | [Night Shift](plugins/sparkling-factory/skills/night-shift/SKILL.md) |
+| Continue approved work and get it ready to merge | [Night Shift](plugins/sparkling-factory/skills/night-shift/SKILL.md) |
 
 [Walker](plugins/sparkling-factory/agents/walker.md) tries the app. [Blind reviewer](plugins/sparkling-factory/agents/blind-reviewer.md) checks consequential changes. [Debug](plugins/sparkling-factory/agents/debug.md) finds causes. [Ops](plugins/sparkling-factory/agents/ops.md) handles previews and integration. Builders use Claude Code’s general-purpose agent.
 
@@ -158,7 +158,9 @@ Run Setup and Start yourself. Claude selects the other skills as you work.
   <img src="assets/shift-timeline.svg" alt="Illustrative shift. You approve the work, agents build it, a reviewer finds a fault, a fresh reviewer checks the fix and the factory leaves a report.">
 </picture>
 
-The **Shift Plan** records your limits. The **Decision Log** explains reversible choices. The **Morning Report** tells you which branch to try, what passed, what remains unverified and what needs your decision. Merges, pushes, real payments and customer messages wait.
+The **Shift Plan** records your limits. The **Decision Log** explains reversible choices. The **Morning Report** tells you which branch to try, what passed, what remains unverified and what needs your decision.
+
+**In the morning, one yes is enough.** During the night the finished jobs of a feature are joined on its own branch and the merge is prepared, with its checks and the list of files. Try the result and say yes. Each job’s own branch stays until then, so you can go back to one. Want them apart from the start? Say **“keep the branches separate”**, for one night or as a line in your project’s rules. Until then `main` stays as you left it. Pushes, real payments and customer messages wait too.
 
 Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause work. [See a sample handover](examples/decision-log.md) · [How to resume](FAQ.md#what-if-a-shift-stops)
 

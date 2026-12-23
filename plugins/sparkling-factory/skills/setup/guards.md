@@ -21,6 +21,7 @@ Show the owner these additions before changing the project. Substitute the absol
       "Bash(git -* push -f*)",
       "Bash(git -* push * -f*)",
       "Bash(git -* push * +*)",
+      "Bash(git *--no-verify*)",
       "Bash(git reset --hard*)",
       "Bash(git -* reset --hard*)",
       "Bash(git clean*)",

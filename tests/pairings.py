@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 # The official Anthropic marketplace requires a branch or tag. Pin the other two.
 sources = [
-    ("sparklingneuronics/sparkling-skills", "4e55709fc0f0c650eb6abc16054baa5aec3aae1d",
+    ("sparklingneuronics/sparkling-skills", "f35566c7bf1ea49996c6bf98be9e34aa4faf6da0",
      "dispatch@sparkling-skills", ["codex"]),
     ("anthropics/skills", "main",
      "example-skills@anthropic-agent-skills", ["frontend-design", "webapp-testing"]),

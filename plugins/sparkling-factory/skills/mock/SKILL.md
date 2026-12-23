@@ -110,7 +110,7 @@ Then be quiet. Let the owner tap.
 
 ## 4. After that
 
-- **"That's not what I meant"** is the mock doing its job. Change the same file and show it again. If the owner draws a variant of their own, it goes on the switch beside the others.
+- **"That's not what I meant"** is the mock doing its job. Change the same file, only what was named, and show it again. If the owner draws a variant of their own, it goes on the switch beside the others.
 - **When it's right,** ask the question through `decide`: which variant, and what's left out. Write the answer into the spec, then go on at once with part 5: the plan page first, with the open choices settled before the go, never after it. In questions, the decision log, briefs and reports, name a path by its code and name ("B1, the card is declined").
 
 ## 5. From the mock to the app
@@ -118,10 +118,10 @@ Then be quiet. Let the owner tap.
 Seven steps, always in this order. For a small change they're short, never skipped (below).
 
 1. **A yes to the mock isn't a go.** It's a yes to the idea. Building needs its own go, in step 6.
-2. **What's taken over:** the look, built from the app's own parts; the order; the behaviour. **Never taken over:** words, names, numbers, titles, sample data and the floating window: they're placeholders. Say so in the builder's brief: a mock's title once ended up as a real label. Can't tell which it is? Ask the owner in one line.
-3. **Where every function went:** what today's screens can do, each with its place in the mock. A function without a place is a question for the owner, never a silent removal. Then what the mock doesn't show: loading, errors, empty lists, people who aren't signed in, the other screen size.
-4. **The important parts** (how data is stored, who may see what, money): the architecture, with a diagram, for the owner to read before anything is built (factory rule 8), and a second look through `second-opinion`.
-5. **The plan page,** `docs/factory/plans/<topic>.md`, with steps 2 and 3 in it: what differs from the mock and why, what's left out, and the jobs, few and large, each with what the owner can do after it, its files, its paths of the mock and when there's first something to open. Where page and mock disagree, the page counts.
+2. **An opinion first:** put today's screen and the mock side by side, say which is better where, and why, and propose the best of both. The mock isn't a target to match. **What's taken over from it:** the look, built from the app's own parts; the order; the behaviour. **Never taken over:** words, names, numbers, titles, sample data and the floating window: they're placeholders. Say so in the builder's brief: a mock's title once ended up as a real label. Can't tell which it is? Ask the owner in one line.
+3. **Where every function went:** what today's screens can do, each with its place in the mock. A function without a place is a question for the owner, never a silent removal. So is every change in how something behaves, screen by screen. Then what the mock doesn't show: loading, errors, empty lists, people who aren't signed in, the other screen size.
+4. **The important parts** (how data is stored, who may see what, money): the architecture, with a diagram, for the owner to read before anything is built (factory rule 8), and a second look through `second-opinion`. The go question says in one line what that look changed.
+5. **The plan page,** `docs/factory/plans/<topic>.md`, with steps 2 and 3 in it: what the app already has that does it, or part of it; what differs from the mock and why, what's left out, and the jobs, few and large, each with what the owner can do after it, its files, its paths of the mock and when there's first something to open. Where page and mock disagree, the page counts.
 6. **The owner decides** what's still open, one question at a time through `decide`, then says go.
 7. **At the end** the walker goes through every path, mock beside app, at the same size. Each difference is fixed or listed for the owner, before the merge question.
 

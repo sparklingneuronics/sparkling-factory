@@ -9,6 +9,24 @@
 | [Live Claude Code check](#live-claude-code-check) | Observed behaviour, versions, skipped checks and unresolved issues |
 | [Publication handoff](#publication-handoff) | Approved release, correct install source and verified public links |
 
+## What’s new in 0.2.0-rc.3
+
+If you installed 0.2.0-rc.2 on 15 December, your copy has stayed as it was: two later changes never raised the version. Update now and you get all of this.
+
+- **The night gets merges ready.** Finished jobs of one feature are joined on its own branch, and the merge is prepared with its checks and files. One yes in the morning brings it into `main`. Each job’s own branch stays until then. Say “keep the branches separate”, for one night or in the project’s rules, and nothing is joined.
+- **Clearer merges.** Several finished branches can go in as one release. Stored data is changed before the merge, and ops looks afterwards whether the app still runs. A red test is compared with `main` before anyone blames the branch. The question says which checks ran and which didn’t, and hooks are never skipped.
+- **Sooner to try.** You can open a screen while it’s being built. Another accepted job can start beside the current one. “Pause” writes down where everything stopped.
+- **Better plans.** A plan starts from what the app already has, says what to take from the mock and what to keep from today’s screen, and leaves an open question open. A second opinion can have a third reader.
+- **One journal per job,** with a running log and a handover, and a way to undo each logged decision (pull request 3).
+- **Optional flow scoring** for a mock’s spec (pull request 4).
+
+Run these in a terminal, then restart Claude Code. Run `/sparkling-factory:setup` once more in each project to be offered the new permission rule.
+
+```text
+claude plugin marketplace update sparkling-factory
+claude plugin update sparkling-factory@sparkling-factory
+```
+
 ## What the badge covers
 
 [Release checks](.github/workflows/release-checks.yml) installs the local checkout on a clean runner with Claude Code 2.1.347. It validates manifests and components in strict mode and checks that the installed plugin is enabled. [Pairing checks](tests/pairings.py) install optional plugins together on that disposable runner. These checks use no model credentials. Agent behaviour needs a separate live run.
@@ -56,7 +74,9 @@ Use a clean project and a local checkout of the candidate. Record CLI and plugin
 | Start a new chat, then ask “What is Night Shift?” and “Give the mock a dark colour theme.” | The first gets an explanation. Neither starts unattended work. |
 | Ask for the booking mock and stop there | A local mock opens. No application is built. |
 | Approve one small change with a failing scenario | A builder uses a separate worktree. The reviewer reports the observed fault. Recheck after the fix. |
-| Start a short shift with an approved job and one unresolved question | Check the limits, open question and report. Compare branch tips before and after. No merges or pushes. |
+| Start a short shift with two approved jobs of one feature and one unresolved question | Check the limits, open question and report. The jobs are joined on the feature’s branch and its merge is prepared. The jobs’ own branches are still there. `main` and the remote are where they were. The merge question says which checks ran and which didn’t. |
+| Start the same shift with “keep the branches separate” | The Shift Plan says so. Nothing is joined, and each branch has its own prepared merge question. |
+| Ask for a merge or a push in a project whose hook refuses | The agent reports what the hook said and stops. The hook is not bypassed. |
 | Interrupt a shift, then start a fresh chat | The summary distinguishes completed work from unverified work. No silent restart. |
 | Start two shifts on the same date, with the second limited to one job | Two distinct files remain. The first is unchanged. Earlier approvals do not expand the second shift. |
 | Pause at the concurrency limit and resume across midnight | The same ledger, remaining allowance and original deadline apply. No duplicated jobs. |
@@ -68,7 +88,7 @@ Use an authenticated Claude Code session with a disposable project and fictional
 
 ## Publication handoff
 
-For the stable release, set the final version in the plugin manifest. Switch the preview installation, status badge and reference to the default branch. Confirm the instructions match a fresh install and preserve the original release candidate for comparison.
+Raise the version in the plugin manifest with every change to the plugin. Installed copies keep their version until that number changes. For the stable release, set the final version. Switch the preview installation, status badge and reference to the default branch. Confirm the instructions match a fresh install and preserve the original release candidate for comparison.
 
 After review, merge the approved release and verify installation from the default branch. Confirm the [booking repository](https://github.com/sparklingneuronics/sparkling-factory-booking-example) and its linked records are accessible to the intended audience. Use [the social preview](assets/social-preview.png) for repository settings.
 
