@@ -26,6 +26,8 @@ You decide in the owner's place, inside the limits of one page. The test for eve
 
 **Waits for the owner:** the merge into `main` · every push · money · anything that can't be undone · anything that reaches real people (e-mail, posts, releases) · new services and accounts · removing something that works · questions of taste · <project's own>
 
+**Branches:** <the jobs of one feature are joined on its own branch, the usual way; say "keep the branches separate" to switch it off | kept separate, as the owner said or `AGENTS.md` says>
+
 **Limit:** at most <n> agents in all, the last two of the <n> held back, one for checking the last fixes and one for `ops`, which gets the merges ready; <n> at once; models up to <…>
 
 **End:** <local date, time and time zone>, or when nothing on the list can go on
@@ -37,7 +39,7 @@ Keep a short running ledger on the same page. For each launch record time, task,
 
 ## 2. Through the night
 
-- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. Jobs of one feature that don't need each other run side by side, each on its own branch, and `ops` joins them. A job that needs another one starts from that one's branch.
+- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. Jobs of one feature that don't need each other run side by side, each on its own branch. A job that needs another one starts from that one's branch.
 - **Before each new job,** check the time (`date`), the count and the page. At or beyond the cutoff or total limit, start nothing new. If only concurrency is full, wait for a result. Keep the last two launches, for verification and for `ops`. If the remaining allowance cannot cover the required checks, defer the job and explain why. Let running jobs finish.
 - **When an agent reports,** do the next thing on the list. Don't wait in a loop.
 - **A question comes up:**
@@ -46,7 +48,7 @@ Keep a short running ledger on the same page. For each launch record time, task,
   - On the waiting list, or you're unsure which kind it is? Write it down as a question with your recommendation, and go on with something else.
 - **Something decided turns out to be impossible?** Stop that job. Don't decide it again in the owner's place.
 - **The same thing fails twice?** Leave it for the morning, with what you know.
-- **Finished and checked?** `ops` joins the jobs of one feature on that feature's own branch and prepares the merge into `main`: rebase, checks, files compared. One start of `ops` can do it for all of them. Write the merge question on this page, as in `brief`, with the tip and the line on the checks. Then it waits: at night `main` doesn't move and nothing is pushed. No launch left for `ops`? The report says that the merge isn't prepared.
+- **Finished and checked?** `ops` joins the jobs of one feature on that feature's own branch and prepares its merge into `main`: up to date with `main`, checks, files compared. Each job's own branch stays, so the owner can go back to one. **If the owner says "keep the branches separate", for tonight or in `AGENTS.md`, nothing is joined:** `ops` prepares each job's branch by itself, each with its own merge question. Jobs of different features are never joined. One start of `ops` can do it for all of them. Write the merge question on this page, as in `brief`, with the tip and the line on the checks. Then it waits: at night `main` doesn't move and nothing is pushed. No launch left for `ops`? The report says that the merge isn't prepared.
 
 ## 3. Decision Log
 

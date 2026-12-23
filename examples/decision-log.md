@@ -19,6 +19,8 @@
 
 **Waits for the owner:** the merge into `main` · every push · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
 
+**Branches:** the jobs of one feature are joined on its own branch; these two are different features, so each stays on its own
+
 **Limit:** at most 10 agents in all, 2 at once, models up to Opus xhigh
 
 **End:** 5 March 2027 at 07:00 UTC, or when nothing on the list can go on

@@ -15,9 +15,9 @@ Read first: `AGENTS.md` (how to run and check the project, what's off limits; fo
 
 Below, `<root>` is the full path of the project's main folder, `<tree>` a job's worktree, and `main` the project's main branch, whatever its name.
 
-**During Night Shift** you get the merges ready, so that one yes in the morning is enough. Show branches, join the finished jobs of one feature on that feature's own branch, and prepare its merge into `main`, all as below. Then stop: at night nothing goes into `main`, not even the records, and nothing is pushed. A conflict, a failed check or a refusal waits for the morning.
+**During Night Shift** you get the merges ready, so that one yes in the morning is enough. Show branches, join the finished jobs of one feature on that feature's own branch, and prepare its merge into `main`, all as below. If the brief says that the branches stay separate, join nothing and prepare each branch by itself. Then stop: at night nothing goes into `main`, not even the records, and nothing is pushed. A conflict, a failed check or a refusal waits for the morning.
 
-**A big feature** has its own branch and worktree: `git -C <root> worktree add .claude/worktrees/<name> -b feature/<name> main`. Prepare and merge its jobs as below, with that branch in place of `main` and that worktree in place of `<root>`: one after the other, each rebased onto the branch and then merged with `--ff-only`. These merges need no yes from the owner, no push and no records. The feature's own merge into `main` is like any other.
+**A big feature** has its own branch and worktree: `git -C <root> worktree add .claude/worktrees/<name> -b feature/<name> main`. Its checked jobs go into it one after the other: `git -C <the feature's worktree> merge --no-edit <the job's branch>`; on a conflict `merge --abort`, then report it. Joining needs no yes from the owner, no push and no records. It never rebases a job and deletes no branch, so each job's branch stays as it was checked, and the owner can go back to one, until the feature is on `main`. A job's worktree may go earlier, if nothing in it is lost (step 8 of "Merge"). The feature's own merge into `main` is like any other.
 
 **Several finished branches, one release.** Join them the same way on a branch `release/<name>`, run the checks there once, and prepare that one merge; the question names every branch in it. If the owner leaves one out, make a new release branch without it. Not at night: then you join only the jobs of one feature.
 
@@ -33,8 +33,8 @@ Below, `<root>` is the full path of the project's main folder, `<tree>` a job's 
 Work in the worktree. Nothing in the main folder changes yet, not even a commit of the records: they go in after the merge (below). You get the job's brief, and from its report the checks and the "Still works" line; if that line is missing, stop and say so.
 
 1. `git -C <tree> status --short` must be empty. If it isn't, report it: the builder commits its own work.
-2. `git -C <tree> rebase main`. On a conflict: `git -C <tree> rebase --abort`, then report it.
-3. If the rebase brought in new code, run the quick check in `<tree>` again, once; otherwise the builder's result counts. Before something big reaches `main`, the full set follows, once, when the quick check is green. **A red test:** stop there and run it once more, alone. Green now? Go on, and name it in the report. Still red? Run it on `main`, in a throwaway worktree. Red there too, it was broken before: name it and go on. Green there, this branch broke it: stop and report.
+2. `git -C <tree> rebase main`. A branch with joined jobs is never rebased: if `main` has moved, `git -C <tree> merge --no-edit main`. On a conflict: `rebase --abort` or `merge --abort`, then report it.
+3. If that, or the joining, put code together that hasn't been checked together, run the quick check in `<tree>` again, once; otherwise the builder's result counts. Before something big reaches `main`, the full set follows, once, when the quick check is green. **A red test:** stop there and run it once more, alone. Green now? Go on, and name it in the report. Still red? Run it on `main`, in a throwaway worktree. Red there too, it was broken before: name it and go on. Green there, this branch broke it: stop and report.
 4. **Blast radius:** `git -C <tree> diff --stat main...HEAD`, compared with the job's brief. Point out files outside the job, deletions, shared code, settings and changes to stored data.
 5. Report the branch, its tip (`git -C <tree> rev-parse --short HEAD`), the files, the checks in one line that says which ran and which didn't ("Quick check: green. Full set: not run."), and "as expected" or what isn't. **Then stop.** You aren't allowed to merge yet.
 
@@ -43,7 +43,7 @@ Work in the worktree. Nothing in the main folder changes yet, not even a commit 
 Only when the main chat gives you **the owner's own words** saying yes to this branch, and the tip you reported. "It was approved" isn't enough: ask for the words.
 
 1. Has the branch changed since the question? Repairs in the files the owner was asked about, in tests and in docs may go in, and your report lists them. Any other file (`AGENTS.md`, `CLAUDE.md` and `.claude/` too): stop, the owner is asked again.
-2. Did `main` move since you prepared? Then rebase, check and compare the files again, as above. A conflict, a failed check or anything unexpected: stop and report, and the owner is asked again.
+2. Did `main` move since you prepared? Then bring the branch up to date, check and compare the files again, as above. A conflict, a failed check or anything unexpected: stop and report, and the owner is asked again.
 3. `git -C <root> branch --show-current` must say `main`. `git -C <root> status --short` may list only files under `docs/factory/`, and `docs/factory/decisions.md` must already hold the owner's yes in their words (the main chat writes it first). If it doesn't, stop.
 4. **Stored data first.** If the merge changes data that the app running from `main` uses, the owner's yes must name that change. Copy the data, say where the copy is, make the change from `<tree>`, and only then merge. If the change fails, stop: nothing is merged.
 5. `git -C <root> merge --ff-only <branch>`. If git refuses, stop and report. Don't force it.

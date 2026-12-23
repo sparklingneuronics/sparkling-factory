@@ -160,7 +160,7 @@ Run Setup and Start yourself. Claude selects the other skills as you work.
 
 The **Shift Plan** records your limits. The **Decision Log** explains reversible choices. The **Morning Report** tells you which branch to try, what passed, what remains unverified and what needs your decision.
 
-**In the morning, one yes is enough.** During the night the finished jobs of a feature are joined on its own branch and the merge is prepared, with its checks and the list of files. Try the result and say yes. Until then `main` stays as you left it. Pushes, real payments and customer messages wait too.
+**In the morning, one yes is enough.** During the night the finished jobs of a feature are joined on its own branch and the merge is prepared, with its checks and the list of files. Try the result and say yes. Each job’s own branch stays until then, so you can go back to one. Want them apart from the start? Say **“keep the branches separate”**, for one night or as a line in your project’s rules. Until then `main` stays as you left it. Pushes, real payments and customer messages wait too.
 
 Keep Claude Code open and the computer awake. A permission prompt or usage limit can pause work. [See a sample handover](examples/decision-log.md) · [How to resume](FAQ.md#what-if-a-shift-stops)
 

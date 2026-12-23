@@ -55,7 +55,7 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
 | "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it (after a night it's prepared), then a merge question ("MRG-1") with the branch, the files, and which checks ran and which didn't |
 | "Pause", "stop everything for now" | The main chat | Where each job stopped and its next step, under "Paused" in `backlog.md`; a new chat goes on from there |
-| "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. Finished jobs are joined on their feature's branch and the merge is prepared. `main` and every push wait for your yes. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
+| "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. Finished jobs are joined on their feature's branch and the merge is prepared; with "keep the branches separate", each job gets its own. `main` and every push wait for your yes. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
 
 ## How it goes
 
