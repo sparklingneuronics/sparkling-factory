@@ -37,7 +37,7 @@ Keep a short running ledger on the same page. For each launch record time, task,
 
 ## 2. Through the night
 
-- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. A job that needs another one starts from that one's branch, or from the feature's branch once it's joined there.
+- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. Jobs of one feature that don't need each other run side by side, each on its own branch, and `ops` joins them. A job that needs another one starts from that one's branch.
 - **Before each new job,** check the time (`date`), the count and the page. At or beyond the cutoff or total limit, start nothing new. If only concurrency is full, wait for a result. Keep the last two launches, for verification and for `ops`. If the remaining allowance cannot cover the required checks, defer the job and explain why. Let running jobs finish.
 - **When an agent reports,** do the next thing on the list. Don't wait in a loop.
 - **A question comes up:**
