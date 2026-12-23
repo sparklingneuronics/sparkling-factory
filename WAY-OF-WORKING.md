@@ -46,7 +46,7 @@
 
 **9. The main chat briefs, passes on and asks.** Code and logs stay out of it, so it stays readable and lasts longer. Before anything big it says what would start, with which models and roughly how long, and waits for a go. Reports are ten lines at most and end with **See it:** where to look and what to tap. Skill: `brief`.
 
-**10. One worktree per job, one owner per file.** Jobs run side by side only when neither needs the other. Nobody works in the main folder, because whatever runs from there breaks. The exception is `docs/factory/`, which holds the records. A big feature has its own branch: its jobs are merged into that one, and it reaches `main` in one piece, after your yes. *A branch switch in the main folder once took down the running app.*
+**10. One worktree per job, one owner per file.** Jobs run side by side only when neither needs the other. Nobody works in the main folder, because whatever runs from there breaks. The exception is `docs/factory/`, which holds the records. A big feature has its own branch: its jobs are merged into that one, at night too, and it reaches `main` in one piece, after your yes. *A branch switch in the main folder once took down the running app.*
 
 **11. Match the model to the difficulty.** A job that comes back wrong goes one step up, never two.
 
@@ -71,7 +71,7 @@
 
 ## Going on
 
-**17. Night Shift is optional.** When you start a shift, agents can continue only the work you approved or named. The main chat logs each decision. What you've decided stays decided. Merges, money, anything that can't be undone and questions of taste wait for you. Skill: `night-shift`.
+**17. Night Shift is optional.** When you start a shift, agents can continue only the work you approved or named. They also get it ready to go in: the finished jobs of one feature are joined on its own branch, and the merge into `main` is prepared, so one yes in the morning is enough. The main chat logs each decision. What you've decided stays decided. The merge into `main`, every push, money, anything that can't be undone and questions of taste wait for you. Skill: `night-shift`.
 
 **18. The repository is the memory.** When you correct something that will come up again, it's written down at once, goes into every brief from then on, and becomes a rule in `AGENTS.md`, with the date and the reason, as narrow as you said it, replacing any older rule on the same subject. A rule broken twice needs a command or a setting, not a louder sentence. And a rule isn't a wall: a good idea that breaks one comes to you with the rule named. A correction that stays in a chat is gone tomorrow. *Before this, every new chat had to be taught again.*
 

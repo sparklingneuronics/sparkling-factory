@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="../assets/handover-mobile.svg">
-  <img src="../assets/handover.svg" alt="Eight agent starts, zero merges. Two checkout faults passed independent rechecks. The receipt date has a regression test only. Review two reversible choices and decide how to handle an unconfirmed payment.">
+  <img src="../assets/handover.svg" alt="Nine agent starts, two merges prepared, none done. Two checkout faults passed independent rechecks. The receipt date has a regression test only. Review two reversible choices and decide how to handle an unconfirmed payment.">
 </picture>
 
 ## Shift Plan
@@ -17,14 +17,14 @@
 
 **Goes on:** build CHK-2 (the checkout on one page, variant 1 of the mock, all paths from A1 to C2), with the payment service's test mode · the receipt that shows the wrong day, reported on Monday: find out why, and fix it
 
-**Waits for the owner:** merges and pushes · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
+**Waits for the owner:** the merge into `main` · every push · money, so no real payments · anything that can't be undone · messages to real customers · new services · removing something that works · questions of taste
 
 **Limit:** at most 10 agents in all, 2 at once, models up to Opus xhigh
 
 **End:** 5 March 2027 at 07:00 UTC, or when nothing on the list can go on
 
 <details>
-<summary>Agent ledger · 8 starts, 2 at once at most</summary>
+<summary>Agent ledger · 9 starts, 2 at once at most</summary>
 
 | Start UTC | Finish UTC | Job | Branch | Result |
 |---|---|---|---|---|
@@ -36,16 +36,17 @@
 | 01:21 | 01:39 | Fresh blind reviewer | one-page | No further findings |
 | 02:00 | 02:25 | Debug | receipt-day | Reproduced the wrong date on a late order |
 | 02:30 | 03:10 | Receipt builder | receipt-day | Regression test passed for a 23:30 order |
+| 03:12 | 03:25 | Ops | both | Both merges prepared: rebased, files as expected |
 
 </details>
 
-**Ended** 5 March 2027 at 03:10 UTC, nothing left that could go on. 8 agents, about four and a half hours.
+**Ended** 5 March 2027 at 03:25 UTC, nothing left that could go on. 9 agents, about four and three-quarter hours.
 
 ## Morning Report
 
 1. **Ready to look at:** the checkout, branch `one-page`. Put two mugs in the cart, tap "Checkout" and pay with the test card that gets declined: path B1 of the mock.
 2. **Ready too:** the receipt, branch `receipt-day`. You only see it on an order made after 23:00.
-3. **Checks:** 38 initial checks passed. Fresh reviewers verified the B1 and B2 fixes. The receipt regression test passed. No separate receipt walkthrough ran.
+3. **Checks:** 38 initial checks passed. Fresh reviewers verified the B1 and B2 fixes. The receipt regression test passed. No separate receipt walkthrough ran. Both merges are prepared, MRG-1 and MRG-2, and `main` hasn't moved.
 4. **Decided for you:** Review CHK-4 first, then CHK-3.
 5. **Not done:** orders whose payment is never confirmed. See CHK-5.
 6. **First question:** CHK-5. What should happen if the payment service never confirms an order?
@@ -58,6 +59,8 @@
 | CHK-3 | What stays when somebody reloads the page halfway? | (a) Everything but the card | Main chat | One setting: clear the saved fields on reload |
 | CHK-4 | When does "Checking your payment" appear? | (a) After ten seconds | Main chat | Change one number |
 | CHK-5 | What happens to an order whose payment is never confirmed? | Waits: it's about money | Open | Nothing was done |
+| MRG-1 | Merge the checkout, `one-page`? | Prepared, asked once you've tried it | Open | Nothing was done |
+| MRG-2 | Merge the receipt date, `receipt-day`? | Prepared, asked once you've tried it | Open | Nothing was done |
 | RCP-1 | Why does the receipt show the wrong day? | Cause found, fixed on a branch | Main chat | Not merged: leave branch `receipt-day` unmerged |
 
 ### CHK-3: what stays when somebody reloads the page halfway?
@@ -74,6 +77,11 @@
 **Background.** In the mock the answer always comes, if late (B2). The payment service says that, rarely, it doesn't.
 **Options.** (a) The order waits, and you get a list every morning (recommended, until you know how often it happens). Cost: you look at it by hand. (b) After a day the order is cancelled, and the customer gets a message. Cost: if the money arrives later, somebody has to send it back.
 **Not decided.** It's about money and reaches real people, so it waits for you.
+
+### MRG-1: merge "checkout on one page"?
+**Prepared.** Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Quick check: green. Full set: not run. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing open.
+**Options.** (a) Merge (recommended, once CHK-5 is answered). Cost: it can't be undone without a new change. (b) Not yet. (c) Back to the builder, with what's wrong.
+**Not decided.** `main` waits for your yes. MRG-2 is written the same way.
 
 ### RCP-1: why does the receipt show the wrong day?
 **Background.** You reported it on Monday. `debug` made it happen with an order at 23:30.

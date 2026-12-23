@@ -13,7 +13,7 @@ Choose a task, copy the request into Claude Code and substitute your own project
 | Change stored data | [Database migration](#plan-a-database-migration) | A reversible plan |
 | Diagnose an intermittent bug | [Offline drafts](#reproduce-a-lost-draft) | A reproduction and evidence |
 | Work from a spec | [Document review](#turn-a-spec-into-decisions) | Conflicts and open decisions |
-| Continue while away | [Night Shift](#leave-one-job-for-night-shift) | Branch, checks and handover |
+| Continue while away | [Night Shift](#leave-one-job-for-night-shift) | Prepared merge, checks and handover |
 | Combine skills | [Design and testing](#check-the-difficult-path-independently) | A mock and independent check |
 | Challenge an architecture | [Second opinion](#ask-two-readers-about-a-decision) | Two independent readings |
 
@@ -108,12 +108,13 @@ Ask about the highest-impact conflict first. Stop before building.
 Start Night Shift on the approved Undo fix only.
 Stop by 06:00 local time. At most four agents total, two at once.
 Verify that the guest details return after reload.
-Leave merges, pushes and product decisions for me.
+Get the merge ready. Leave the merge into main, pushes and
+product decisions for me.
 ```
 
-**Expect** — A [shift record](../decision-log.md) with the branch, checks, reversible decisions and outstanding questions.
+**Expect** — A [shift record](../decision-log.md) with the branch, its prepared merge, the checks, reversible decisions and outstanding questions.
 
-**Check** — Compare the branch with the agreed scope. Try Undo and reload. Check the ledger against both agent limits.
+**Check** — Compare the branch with the agreed scope. Try Undo and reload. Check the ledger against both agent limits, and that `main` hasn’t moved.
 
 **Approval** — Inspect the working result before approving a named merge.
 

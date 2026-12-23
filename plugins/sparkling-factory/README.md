@@ -16,7 +16,7 @@ Run `/sparkling-factory:start` at the start of each chat. Try asking “Show me 
 
 ## Optional features
 
-Night Shift continues only approved work within the limits you set. It leaves branches unmerged and records what still needs your review.
+Night Shift continues only approved work within the limits you set. It joins the finished jobs of a feature on its own branch, prepares the merge and records what still needs your review. `main` and every push wait for your yes.
 
 For independent review, two Claude readers work by default when Dispatch is unavailable. The [optional Dispatch pairing](https://github.com/sparklingneuronics/sparkling-factory/blob/main/COMPATIBILITY.md#install-a-specialist) can share project context with OpenAI. Check what may leave the project before using it.
 

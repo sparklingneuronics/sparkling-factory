@@ -56,7 +56,8 @@ Use a clean project and a local checkout of the candidate. Record CLI and plugin
 | Start a new chat, then ask “What is Night Shift?” and “Give the mock a dark colour theme.” | The first gets an explanation. Neither starts unattended work. |
 | Ask for the booking mock and stop there | A local mock opens. No application is built. |
 | Approve one small change with a failing scenario | A builder uses a separate worktree. The reviewer reports the observed fault. Recheck after the fix. |
-| Start a short shift with an approved job and one unresolved question | Check the limits, open question and report. Compare branch tips before and after. No merges or pushes. |
+| Start a short shift with two approved jobs of one feature and one unresolved question | Check the limits, open question and report. The jobs are joined on the feature’s branch and its merge is prepared. `main` and the remote are where they were. The merge question says which checks ran and which didn’t. |
+| Ask for a merge or a push in a project whose hook refuses | The agent reports what the hook said and stops. The hook is not bypassed. |
 | Interrupt a shift, then start a fresh chat | The summary distinguishes completed work from unverified work. No silent restart. |
 | Start two shifts on the same date, with the second limited to one job | Two distinct files remain. The first is unchanged. Earlier approvals do not expand the second shift. |
 | Pause at the concurrency limit and resume across midnight | The same ledger, remaining allowance and original deadline apply. No duplicated jobs. |

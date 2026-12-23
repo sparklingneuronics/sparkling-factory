@@ -11,9 +11,9 @@ The agent knows only what the brief says. It hasn't read this chat.
 
 **Split the work** only where the parts don't need each other. Each file has one owner. If two jobs need the same file, they run one after the other. One heavy job at a time on the owner's computer: the full set of tests, many browsers, large media.
 
-**During Night Shift**, mark each handoff as Night Shift and include the approved scope and stopping limits. Do not prepare or perform any merge, including between feature branches. Start dependent work from the prior branch or leave it for the owner.
+**During Night Shift**, mark each handoff as Night Shift and include the approved scope and stopping limits. `ops` joins a feature's jobs and prepares merges as by day. The merge into the main branch and every push wait for the owner.
 
-**During attended work, a big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. It reaches the main branch in one piece, with one merge question.
+**A big feature of several jobs** has its own branch, `feature/<name>`, until the owner has approved the whole. `ops` makes it, the jobs start from it, and `ops` merges each one into it when it's checked, without a question to the owner. It reaches the main branch in one piece, with one merge question.
 
 **A new approach for many things** (texts, pages, a style)? Brief one to four of them, show them, and only then the rest.
 
@@ -83,7 +83,7 @@ yourself, what isn't real or wasn't checked, what needs a decision. Last line, S
 1. Read it against the goal, not against its tone. "Should work" means it wasn't checked. Before you call anything ready, tell the owner first where it differs from what they asked for or from the mock, then what was removed, what is only pretended, what wasn't checked and what was decided without them.
 2. Have `ops` show the branch running. A new or changed screen or flow? The `walker` gets that address, the goal and the roles. Does it touch money, data or privacy? The `blind-reviewer`, with the branch, the spec and the risks. **Neither gets this report.** They can run at the same time. A small thing gets neither (factory rule 13): `ops` shows it and the owner looks.
 3. Fixes go back to the same agent, with the findings word for word. A fix that adds something new is a question for the owner. If the job as a whole came back wrong, its fix goes one step up (factory rule 11), to a fresh agent, because a resumed one keeps its model and effort. After a review, a small fix goes to a fresh, cheaper agent that reads the journal and the diff, even if an Opus agent built the job; if it comes back wrong, one step up, never two. A fault that got past the checks is fixed with the test that would have caught it. The third fix in the same place isn't a fix: look at the whole area and bring one proposal.
-4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge. Only then comes the merge question, with ops' tip, files and checks. Several branches ready? One question can hold them, each with its name, files and checks:
+4. Then the owner looks at it, at the same address. When they like it, `ops` prepares the merge (after a night it's prepared already). Only then comes the merge question, with ops' tip, files and checks. Several branches ready? One question can hold them, each with its name, files and checks:
 
 > **MRG-4: merge "checkout on one page"?** Customers now fill in delivery and payment on one page, with the total on the button. Branch `one-page`, tip `3fa9c21`. 7 files, all in the checkout. Checks: 41 passed. Walked A1 to C2 of the mock, on a phone and a desktop. Blind review: nothing found. After the merge: nothing else to do.
 >

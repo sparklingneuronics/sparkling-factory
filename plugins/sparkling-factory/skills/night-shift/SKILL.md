@@ -24,9 +24,9 @@ You decide in the owner's place, inside the limits of one page. The test for eve
 
 **Goes on:** <jobs or decisions by name, in order, all approved or named by the owner>
 
-**Waits for the owner:** merges and pushes · money · anything that can't be undone · anything that reaches real people (e-mail, posts, releases) · new services and accounts · removing something that works · questions of taste · <project's own>
+**Waits for the owner:** the merge into `main` · every push · money · anything that can't be undone · anything that reaches real people (e-mail, posts, releases) · new services and accounts · removing something that works · questions of taste · <project's own>
 
-**Limit:** at most <n> agents in all, the last of the <n> held back for checking the last fixes; <n> at once; models up to <…>
+**Limit:** at most <n> agents in all, the last two of the <n> held back, one for checking the last fixes and one for `ops`, which gets the merges ready; <n> at once; models up to <…>
 
 **End:** <local date, time and time zone>, or when nothing on the list can go on
 ```
@@ -37,8 +37,8 @@ Keep a short running ledger on the same page. For each launch record time, task,
 
 ## 2. Through the night
 
-- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, including preview requests to ops, as Night Shift. Nothing is merged, so a job that needs another one starts from that one's branch.
-- **Before each new job,** check the time (`date`), the count and the page. At or beyond the cutoff or total limit, start nothing new. If only concurrency is full, wait for a result. Reserve the final launch for verification. If the remaining allowance cannot cover the required checks, defer the job and explain why. Let running jobs finish.
+- **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. A job that needs another one starts from that one's branch, or from the feature's branch once it's joined there.
+- **Before each new job,** check the time (`date`), the count and the page. At or beyond the cutoff or total limit, start nothing new. If only concurrency is full, wait for a result. Keep the last two launches, for verification and for `ops`. If the remaining allowance cannot cover the required checks, defer the job and explain why. Let running jobs finish.
 - **When an agent reports,** do the next thing on the list. Don't wait in a loop.
 - **A question comes up:**
   - Already decided, or in the rules? Follow that.
@@ -46,7 +46,7 @@ Keep a short running ledger on the same page. For each launch record time, task,
   - On the waiting list, or you're unsure which kind it is? Write it down as a question with your recommendation, and go on with something else.
 - **Something decided turns out to be impossible?** Stop that job. Don't decide it again in the owner's place.
 - **The same thing fails twice?** Leave it for the morning, with what you know.
-- **A branch that's ready** waits for the owner like any merge question: no merge is prepared at night, however small and green it is.
+- **Finished and checked?** `ops` joins the jobs of one feature on that feature's own branch and prepares the merge into `main`: rebase, checks, files compared. One start of `ops` can do it for all of them. Write the merge question on this page, as in `brief`, with the tip and the line on the checks. Then it waits: at night `main` doesn't move and nothing is pushed. No launch left for `ops`? The report says that the merge isn't prepared.
 
 ## 3. Decision Log
 
@@ -61,10 +61,10 @@ Write under `## Decision Log` on the same page as each decision happens. An inde
 
 End the shift when the owner returns, the cutoff or agent limit is reached, or no approved job can continue. Start nothing new. Write **Ended** with the time and reason. Mark the matching backlog entry ended and link the report. List any work still running as unverified. If interrupted, reconcile the page with Git on return before reporting. Never infer completion from an elapsed deadline. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
 
-1. What's ready to try, the branch, one concrete action to check it, and which checks actually passed or were skipped.
+1. What's ready to try, the branch, one concrete action to check it, which checks actually passed or were skipped, and whether its merge is prepared.
 2. What you decided for them, by code, the most doubtful one first.
 3. What failed or was left out, plainly.
 4. How many agents ran, and how long.
-5. **The first question only.** The others follow one at a time.
+5. **The first question only.** The others follow one at a time. A prepared merge is asked once the owner has looked; their yes then goes the usual way, through `brief` and `ops`.
 
 If the owner changes one of your decisions, that's normal. Log it, and if it'll come up again, make it a rule.

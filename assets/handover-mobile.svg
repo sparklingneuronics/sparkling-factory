@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="530" viewBox="0 0 640 530" role="img" aria-labelledby="title summary">
-<title id="title">Checkout handover · 03:10 UTC</title>
-<desc id="summary">Eight starts and no merges. Both checkout issues were rechecked. The receipt date passed a regression test only. The owner decides what happens to unconfirmed payments.</desc>
+<title id="title">Checkout handover · 03:25 UTC</title>
+<desc id="summary">Nine starts, two merges prepared and none done. Both checkout issues were rechecked. The receipt date passed a regression test only. The owner decides what happens to unconfirmed payments.</desc>
 <defs><linearGradient id="ocean" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#08112b"/><stop offset="1" stop-color="#162e5c"/></linearGradient></defs>
 <g font-family="Arial, Liberation Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
 <rect x="0" y="0" width="640" height="530" rx="24" fill="url(#ocean)" stroke="none" stroke-width="1.6"/>
-<text x="32" y="47" fill="#f5fbff" font-weight="700" font-size="29" text-anchor="start">03:10 UTC   /   Checkout handover</text>
-<text x="32" y="85" fill="#54f5ec" font-weight="700" font-size="24" text-anchor="start">8 starts   ·   0 merges</text>
+<text x="32" y="47" fill="#f5fbff" font-weight="700" font-size="29" text-anchor="start">03:25 UTC   /   Checkout handover</text>
+<text x="32" y="85" fill="#54f5ec" font-weight="700" font-size="24" text-anchor="start">9 starts   ·   2 merges ready</text>
 <g transform="translate(59 141) scale(0.85)">
 <path d="M-5 -32Q0 -35 5 -32L26 -20Q30 -18 30 -12V12Q30 18 26 20L5 32Q0 35 -5 32L-26 20Q-30 18 -30 12V-12Q-30 -18 -26 -20Z" fill="#152e57" stroke="#54f5ec" stroke-width="2"/>
 <g transform="translate(0 0) scale(1)">
