@@ -40,7 +40,7 @@ List every file you'd add or change, and wait for a yes. Then:
 
 ### The guards
 
-After the owner approves the exact changes, add the [proposed permission rules](guards.md) to the project's `.claude/settings.json`: Claude Code then asks the person before a `git merge` written the usual way or with `-C <root>`, and before every push, and refuses a forced push, `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. The plugin manifest has no field for permission rules, so setup copies them.
+After the owner approves the exact changes, add the [proposed permission rules](guards.md) to the project's `.claude/settings.json`: Claude Code then asks the person before a `git merge` written the usual way or with `-C <root>`, and before every push, and refuses a forced push, a skipped hook (`--no-verify`), `git stash`, `git reset --hard`, `git clean`, `pkill` and `killall`. The plugin manifest has no field for permission rules, so setup copies them.
 
 - **`<root>`** in the rules is the full path of the main folder: write that path in its place. Merges into a feature branch, in its own worktree, then go without a question, as `ops` says.
 - **Keep what's there.** Read the file first. Add each rule to the matching list (`ask`, `deny`) only if it isn't in it already, and touch nothing else: not other keys, not other rules, not the order. If the file is missing, create it. Write it with the Write tool, nothing else. If it isn't valid JSON, stop and ask for a correction without displaying its contents. If Claude Code refuses the write (it does in print mode), say so and give the lines to paste; never write them another way.
