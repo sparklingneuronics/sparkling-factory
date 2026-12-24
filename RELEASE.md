@@ -9,7 +9,15 @@
 | [Live Claude Code check](#live-claude-code-check) | Observed behaviour, versions, skipped checks and unresolved issues |
 | [Publication handoff](#publication-handoff) | Approved release, correct install source and verified public links |
 
-## What’s new in 0.2.0-rc.3
+## What’s new in 0.2.0-rc.4
+
+- **A board for what’s going on now.** `docs/factory/board.md` has one row per unfinished job and question, with its state and what it waits for. The main chat keeps it and goes through it after every report and merge. `backlog.md` now holds only ideas for later. On its first start in a project set up earlier, the factory makes the board and moves the waiting and in-progress lines onto it.
+- **A check against reality.** A script that only reads lists branches, worktrees and ports that aren’t on the board, and previews that don’t serve what the board says. It uses `lsof` for the ports.
+- **One order for `ops`:** a broken main branch, then a ready release, then previews.
+
+Update as below, then restart Claude Code.
+
+## What was new in 0.2.0-rc.3
 
 If you installed 0.2.0-rc.2 on 15 December, your copy has stayed as it was: two later changes never raised the version. Update now and you get all of this.
 
@@ -47,7 +55,7 @@ Omit the environment variable to run the browser checks without recording. The R
 
 ## Repeatable checks
 
-- Run `python tests/release.py` with Python 3.10+, PyYAML and Git. It checks metadata, links, artwork, shift instructions and a clean Git worktree fixture.
+- Run `python tests/release.py` with Python 3.10+, PyYAML and Git. It checks metadata, links, artwork, shift instructions, a clean Git worktree fixture and the board check.
 - Run `node tests/examples.mjs` with Node 18+. It runs nine booking paths and six checkout paths in both layouts.
 - Run the browser checks above. Confirm C3 restores the original time and table, C2 removes Undo after seating Priya, and B1 in checkout recovers from a decline.
 

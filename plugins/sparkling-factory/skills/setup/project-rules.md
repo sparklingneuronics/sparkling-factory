@@ -8,6 +8,7 @@
 - **Start it:** `<command>`, then open <an address the owner's own device can open>
 - **Check it:** quick: `<command>` (the tests of what changed, types, style); full: `<command>`, once, before something big is merged
 - **A job's own database:** `<command that makes one and points the job's settings at it>`, `<command that drops it>`
+- **Listing the job databases** (for the board check): `<a command that only reads, one name per line>`, or none
 - **A job’s settings:** <approved test profile or none needed>. Disable timers, outbound messages and real payments. If the safe profile is missing, stop and ask the owner to configure it.
 - **How people use it:** <phone or desktop, size, browser>. **How an agent can use it:** <browser tool and test role>
 - **Off limits without a yes:** <running servers, real data, folders>

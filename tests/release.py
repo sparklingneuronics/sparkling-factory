@@ -34,6 +34,7 @@ expected = {
     manifest, "LICENSE", "README.md", "assets/logo.svg",
     "skills/setup/project-rules.md", "skills/setup/decisions.md", "skills/setup/guards.md",
     "skills/start/principles.md", "skills/night-shift/decision-log.md",
+    "skills/start/board-check.mjs", "skills/setup/board.md",
     "skills/mock/flow-scoring/rubric.md", "skills/mock/flow-scoring/scenarios.json", "skills/mock/flow-scoring/score.js",
     *(f.relative_to(package).as_posix() for f in skills + agents),
 }
@@ -166,6 +167,32 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (project/"CLAUDE.md").read_text() == "Existing instructions"
     assert git("rev-parse","main") == before and not git("status","--porcelain")
 print("Clean Git project and isolated branch fixture passed.")
+
+# The board check reports what the board leaves out, and changes nothing.
+with tempfile.TemporaryDirectory() as tmp:
+    project = Path(tmp) / "project"
+    project.mkdir()
+    def git(*args):
+        identity = ["-c", "user.name=Fixture", "-c", "user.email=test@example.invalid"]
+        return subprocess.check_output(["git", "-C", str(project), *identity, *args], text=True).strip()
+    git("init", "-q", "-b", "main")
+    git("commit", "-q", "--allow-empty", "-m", "Initial")
+    for branch in ["listed", "forgotten"]:
+        git("switch", "-q", "-c", branch, "main")
+        (project / f"{branch}.txt").write_text(branch)
+        git("add", f"{branch}.txt")
+        git("commit", "-qm", branch)
+    git("switch", "-q", "main")
+    board = project / "docs/factory/board.md"
+    board.parent.mkdir(parents=True)
+    board.write_text(read(package / "skills/setup/board.md") + "\n## Work\n\n| AB-1 | `listed` | READY | | | |\n")
+    before = git("status", "--porcelain", "--untracked-files=all"), git("for-each-ref")
+    checked = subprocess.check_output(
+        ["node", str(package / "skills/start/board-check.mjs"), "--root", str(project)], text=True)
+    assert "forgotten +1" in checked and "listed +1" not in checked, checked
+    assert "AB-1 is READY" in checked, checked
+    assert (git("status", "--porcelain", "--untracked-files=all"), git("for-each-ref")) == before
+print("Board check fixture passed.")
 
 print("Verified plugin icon and picture sources and text alternatives throughout the documentation.")
 

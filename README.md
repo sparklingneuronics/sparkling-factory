@@ -207,7 +207,7 @@ Agents follow instructions within Claude Code permissions. Worktrees share repos
 | I want to… | Start here |
 |---|---|
 | Follow a project from the first question to a merge | [Illustrated guide](GUIDE.md) · [Eight recipes](examples/workflows/README.md) |
-| Understand the decisions behind the workflow | [18 principles](WAY-OF-WORKING.md) · [Morning handover](examples/decision-log.md) |
+| Understand the decisions behind the workflow | [19 principles](WAY-OF-WORKING.md) · [Morning handover](examples/decision-log.md) |
 | Install, extend or troubleshoot | [Reference](REFERENCE.md) · [Skill pairings](COMPATIBILITY.md) · [FAQ](FAQ.md) |
 | Contribute or verify a release | [Contributing](CONTRIBUTING.md) · [Release checks](RELEASE.md) · [MIT license](LICENSE) |
 

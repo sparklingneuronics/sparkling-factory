@@ -9,7 +9,7 @@ You decide in the owner's place, inside the limits of one page. The test for eve
 
 ## 1. Shift Plan
 
-**Start when explicitly asked to work unattended.** The owner's words are the go, and they may be gone already. Use the local start date for `docs/factory/nights/<date>.md`. For another shift on that date, use the next unused suffix (`-02.md`, `-03.md`, …). Never overwrite a prior shift. Keep the same path across midnight. Record it in the backlog with the start time and time zone. Show the plan in one message and begin. If an answer still comes, it changes the page.
+**Start when explicitly asked to work unattended.** The owner's words are the go, and they may be gone already. Use the local start date for `docs/factory/nights/<date>.md`. For another shift on that date, use the next unused suffix (`-02.md`, `-03.md`, …). Never overwrite a prior shift. Keep the same path across midnight. Record it on the board with the start time and time zone. Show the plan in one message and begin. If an answer still comes, it changes the page.
 
 **Filter the work before starting.** If the owner restricts this shift to specific jobs, those are the entire list, even if other jobs were previously approved. Otherwise use approved or explicitly assigned work. A mention, a question or a request to preview the plan does not authorise execution. Respect exclusions and existing holds. If nothing qualifies, say so and start no agents.
 
@@ -41,7 +41,8 @@ Keep a short running ledger on the same page. For each launch record time, task,
 
 - **The same road as by day:** briefs, worktrees, walker, blind reviewer. Nobody looks over your shoulder, so nothing gets skipped. Mark each handoff, also to `ops`, as Night Shift. Jobs of one feature that don't need each other run side by side, each on its own branch. A job that needs another one starts from that one's branch.
 - **Before each new job,** check the time (`date`), the count and the page. At or beyond the cutoff or total limit, start nothing new. If only concurrency is full, wait for a result. Keep the last two launches, for verification and for `ops`. If the remaining allowance cannot cover the required checks, defer the job and explain why. Let running jobs finish.
-- **When an agent reports,** do the next thing on the list. Don't wait in a loop.
+- **When an agent reports,** update the board and do the next thing on the list. Don't wait in a loop.
+- **Sweep before you start, and on an hourly timer** if the session has one: at night nothing else may wake you. A timer is for the night only, and stops when the shift ends.
 - **A question comes up:**
   - Already decided, or in the rules? Follow that.
   - Can be undone, and fits the page? Take what the owner would most likely choose, the simplest if you can't tell, and log it.
@@ -61,7 +62,7 @@ Write under `## Decision Log` on the same page as each decision happens. An inde
 
 ## 4. Morning Report
 
-End the shift when the owner returns, the cutoff or agent limit is reached, or no approved job can continue. Start nothing new. Write **Ended** with the time and reason. Mark the matching backlog entry ended and link the report. List any work still running as unverified. If interrupted, reconcile the page with Git on return before reporting. Never infer completion from an elapsed deadline. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
+End the shift when the owner returns, the cutoff or agent limit is reached, or no approved job can continue. Start nothing new. Write **Ended** with the time and reason. Mark the matching board row DONE and link the report. List any work still running as unverified. If interrupted, reconcile the page with Git on return before reporting. Never infer completion from an elapsed deadline. Write `## Morning Report` above the Decision Log on the same page and show it to the owner in at most ten lines:
 
 1. What's ready to try, the branch, one concrete action to check it, which checks actually passed or were skipped, and whether its merge is prepared.
 2. What you decided for them, by code, the most doubtful one first.
