@@ -65,6 +65,8 @@
 
 **18. The repository is the memory.** When you correct something that will come up again, it's written down at once, goes into every brief from then on, and becomes a rule in `AGENTS.md`, with the date and the reason, as narrow as you said it, replacing any older rule on the same subject. A rule broken twice needs a command or a setting, not a louder sentence. And a rule isn't a wall: a good idea that breaks one comes to you with the rule named. A correction that stays in a chat is gone tomorrow. *Before this, every new chat had to be taught again.*
 
+**19. One board says what's going on now.** `docs/factory/board.md` has one row per unfinished commitment: waiting for you, ready to start, waiting for something named, running, or done today. Only the main chat writes it, in the same turn as the event. It goes through the board at the start of a chat, after the conversation was compacted, after every merge and every agent's report, and before a night. Nothing stays "ready": it starts, or the row says what it waits for. A check that only reads compares the board with the branches, worktrees and ports that are really there, and nothing it lists counts as approved. The journals say what happened. The board says what's left. *Finished work once sat unnoticed while the agent that ships it had nothing to do.*
+
 ## Only our taste
 
 These came from one person's habits. Change them freely in your `AGENTS.md`:

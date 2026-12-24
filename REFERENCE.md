@@ -54,7 +54,7 @@ A **skill** gives the main chat instructions for a task. An **agent** works on a
 | A bug, as you'd tell it: "my booking is gone!!" | The `debug` agent, then a builder | The cause, with evidence, before anyone writes a fix |
 | "I don't like it" | `decide` or `mock` again | Back to the decision or the mock, not a patch |
 | "merge?" | The main chat; on your yes, the `ops` agent | An answer, a question whether ops should prepare it (after a night it's prepared), then a merge question ("MRG-1") with the branch, the files, and which checks ran and which didn't |
-| "Pause", "stop everything for now" | The main chat | Where each job stopped and its next step, under "Paused" in `backlog.md`; a new chat goes on from there |
+| "Pause", "stop everything for now" | The main chat | Where each job stopped and its next step, on the board (`board.md`); a new chat goes on from there |
 | "Start the night shift", "I'm going to sleep, go on", "carry on without me", "dark mode" | `night-shift` | Approved or named work continues. Finished jobs are joined on their feature's branch and the merge is prepared; with "keep the branches separate", each job gets its own. `main` and every push wait for your yes. The Shift Plan, Decision Log and Morning Report share one file in `docs/factory/nights/`. Keep Claude Code open and your computer awake. Permissions or usage limits can pause work. |
 
 ## How it goes
@@ -136,14 +136,15 @@ Inside **`docs/factory/`**, the files grow as you work.
 | When you need… | Look in | What to inspect |
 |---|---|---|
 | The last decision | `decisions.md` | Your answer and its context |
-| The next action | `backlog.md` | Current jobs, holds and open questions |
+| What’s going on now | `board.md` | Each unfinished job and question, its state and what it waits for |
+| Ideas for later | `backlog.md` | What’s next and what’s on hold |
 | A prototype | `mocks/<topic>/index.html` | The paths you can try |
 | The approved approach | `plans/` | Scope, risks and rollback |
 | An original brief | `sources/` | A copy of the document you supplied |
 | Two independent readings | `minds/` | Agreements, disagreements and evidence |
 | An overnight handover | `nights/` | Limits, decisions, checks and remaining work |
 
-[How to remove the plugin](FAQ.md#how-do-i-leave) · [Adapt the 18 principles](WAY-OF-WORKING.md)
+[How to remove the plugin](FAQ.md#how-do-i-leave) · [Adapt the 19 principles](WAY-OF-WORKING.md)
 
 ## What it can't do
 

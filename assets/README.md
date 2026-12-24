@@ -10,7 +10,7 @@ The original navy and cyan mark appears in [logo.svg](logo.svg). The dark banner
 | [Why Sparkling Factory](capabilities.svg) and [phone version](capabilities-mobile.svg) | Six capabilities and the contents of one plugin. |
 | [Design conversation](guide-chat.svg) and [phone version](guide-chat-mobile.svg) | Illustration of the HOST-1 and UNDO-1 decisions. |
 | [Two outcomes for table 9](guide-undo.svg) and [phone version](guide-undo-mobile.svg) | Paths C2 and C3 from the booking prototype. |
-| [Five commitments](principles.svg) and [phone version](principles-mobile.svg) | Opening illustration for the 18 principles. |
+| [Five commitments](principles.svg) and [phone version](principles-mobile.svg) | Opening illustration for the 19 principles. |
 | [Checkout handover](handover.svg) and [phone version](handover-mobile.svg) | Fictional example with two reversible choices, an unverified path and a decision for the owner. |
 | [Review findings](review.svg) and [phone version](review-mobile.svg) | Four repairs from the [Night Shift record](../GUIDE.md#night-shift). |
 | [Specialist skills](specialists.svg) and [phone version](specialists-mobile.svg) | Examples of optional specialist assignments. See [pairing notes](../COMPATIBILITY.md). |

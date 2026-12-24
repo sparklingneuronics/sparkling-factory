@@ -44,7 +44,7 @@ A worktree needs an initial commit. Review the files setup proposes before commi
 ## What if a shift stops?
 
 1. **If the session is open**, read the outstanding prompt before granting a permission. Ask “What finished, what paused, and is the shift still within its limits?”
-2. **If it closed**, run `/sparkling-factory:start`. Check the backlog, the latest file under `docs/factory/nights/` and the branches. A stopped process cannot write its own report.
+2. **If it closed**, run `/sparkling-factory:start`. Check the board (`docs/factory/board.md`), the latest file under `docs/factory/nights/` and the branches. A stopped process cannot write its own report.
 3. **Check the remaining allowance.** Continuing a paused shift keeps the original limits. If it ended, approve the remaining work afresh. A second shift on the same day gets a new file, such as `2026-12-15-02.md`.
 
 Keep the computer awake and the session open. [Compare a sample handover](examples/decision-log.md).

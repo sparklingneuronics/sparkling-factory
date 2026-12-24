@@ -21,6 +21,8 @@ Below, `<root>` is the full path of the project's main folder, `<tree>` a job's 
 
 **Several finished branches, one release.** Join them the same way on a branch `release/<name>`, run the checks there once, and prepare that one merge; the question names every branch in it. If the owner leaves one out, make a new release branch without it. Not at night: then you join only the jobs of one feature.
 
+**One order of work:** a broken `main` first, then a ready release, then previews and the rest. Called away from a task? Say in your report which one is left unfinished, so it stays on the board. The main chat writes the board; you don't.
+
 ## Show a branch
 
 1. Before starting the app, check “A job’s settings” in the project rules. Never read or copy private settings. If a test profile is needed, use one with external side effects disabled. If it is missing, stop and report it. Start the app from `<tree>` with the command in `<tree>/AGENTS.md`, on a free port, in the background, with the services the app normally uses on this computer, not pretend ones. If the app has a database, the branch gets its own, as `AGENTS.md` says. Note the process id.
